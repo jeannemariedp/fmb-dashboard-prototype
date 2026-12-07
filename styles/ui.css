@@ -42,7 +42,7 @@ p { margin: 0; }
 .btn-secondary:hover { background: color-mix(in srgb, var(--secondary) 88%, var(--dark)); }
 .btn-outline { border-color: var(--border); background: var(--card); color: var(--foreground); }
 .btn-outline:hover { background: var(--muted); }
-.btn-outline-primary { border-color: var(--primary); background: var(--card); color: var(--primary); }
+.btn-outline-primary { border-color: var(--primary); background: var(--card); color: var(--primary-text); }
 .btn-outline-primary:hover { background: var(--accent); color: var(--secondary); border-color: var(--secondary); }
 .btn-ghost:hover { background: var(--muted); }
 .btn-destructive { background: var(--destructive); color: var(--destructive-foreground); }

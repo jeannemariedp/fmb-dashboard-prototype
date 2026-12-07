@@ -8,73 +8,177 @@
   <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/ui.css">
+  <link rel="stylesheet" href="styles/app.css">
   <link rel="stylesheet" href="styles/style-page.css">
   <script type="module" src="src/style-page.js"></script>
 </head>
 <body>
   <main class="sp">
     <header class="sp-intro">
-      <h1>Look and feel: three directions</h1>
-      <p class="lede">The same components, rendered from <code>data/dashboard.json</code>, in three directions. All three use the cookbook's tokens, Lora and Lato, and the Material Symbols icons. They differ only in density, card layout and chart treatment.</p>
-      <p>Everything is live: hover or tab through the cards, switch # / %, hover the bars and rows. Pick one direction, or name the parts you'd mix, and I'll set it in <code>styles/tokens.css</code> before building the dashboards.</p>
-      <nav class="sp-jump" aria-label="Directions">
-        <a class="btn btn-outline btn-sm" href="#open">A · Open</a>
-        <a class="btn btn-outline btn-sm" href="#compact">B · Compact</a>
-        <a class="btn btn-outline btn-sm" href="#editorial">C · Editorial</a>
+      <h1>Look and feel: Editorial</h1>
+      <p class="lede">Round 2. The Editorial direction is picked. This page breaks it into numbered sections so each part can be reviewed on its own before more screens are built.</p>
+      <p>Everything is rendered from <code>data/dashboard.json</code> and is live: hover, tab, switch # / %, toggle the nav group and the view switch. Feedback by section number works best, e.g. “5: drop the avatar”.</p>
+      <nav class="sp-toc" aria-label="Sections">
+        <a class="btn btn-outline btn-sm" href="#s0">0 · Together</a>
+        <a class="btn btn-outline btn-sm" href="#s1">1 · Colour</a>
+        <a class="btn btn-outline btn-sm" href="#s2">2 · Type</a>
+        <a class="btn btn-outline btn-sm" href="#s3">3 · Sidebar</a>
+        <a class="btn btn-outline btn-sm" href="#s4">4 · Page header</a>
+        <a class="btn btn-outline btn-sm" href="#s5">5 · Hero chart</a>
+        <a class="btn btn-outline btn-sm" href="#s6">6 · Insight cards</a>
+        <a class="btn btn-outline btn-sm" href="#s7">7 · Needs action</a>
+        <a class="btn btn-outline btn-sm" href="#s8">8 · Drawer header</a>
+        <a class="btn btn-outline btn-sm" href="#s9">9 · Tooltips and states</a>
       </nav>
     </header>
 
-    <table class="sp-compare">
-      <thead>
-        <tr><th scope="col"></th><th scope="col">A · Open</th><th scope="col">B · Compact</th><th scope="col">C · Editorial</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Density</th><td>Spacious: 24 px card padding and gaps, 32 px page margin</td><td>Tight: 16 px padding and gaps; more on screen at 1240 px</td><td>Spacious, like A, with a larger serif number</td></tr>
-        <tr><th scope="row">Insight card</th><td>Label, number, subject, meta, CTA. Round # / % button</td><td>Number and tag on one line; subject below a hairline; small CTA; square # / % button</td><td>Subject leads in Lora, then the number in Lora. The story first, then the figure</td></tr>
-        <tr><th scope="row">Action card</th><td>Rows separated by space only</td><td>Rows in a ruled list</td><td>Rows separated by hairlines</td></tr>
-        <tr><th scope="row">Chart</th><td>Soft grey bars with rounded tops, dashed grid, axis on the left</td><td>Thin square bars, axis on the right, value on the latest bar</td><td>Wide bars, no grid or axis, direct labels for the peak, the low and the latest</td></tr>
-        <tr><th scope="row">Drawer header</th><td>Lora title, outline Showing tags, three boxed numbers</td><td>Smaller title, grey Showing tags, numbers in one ruled strip</td><td>Burgundy brand band (one-hue gradient), white title and tags, numbers set off by rules</td></tr>
-        <tr><th scope="row">Sidebar</th><td>Active page as a teal pill</td><td>Active page as a teal edge bar, tighter rows</td><td>Active page as a burgundy pill</td></tr>
-      </tbody>
-    </table>
-
-    <aside class="sp-note" aria-labelledby="contrast-title">
-      <h3 id="contrast-title">For the designer: contrast against WCAG AA (spec §9)</h3>
-      <p>The tokens are used as the design system gives them. Four of them are below 4.5:1 for small text on a white card, and these apply to all three directions:</p>
-      <ul>
-        <li><code>--muted-foreground</code> #8e8983: 3.5:1 (card labels, meta lines, sub-lines)</li>
-        <li><code>--primary</code> #048b84: 4.2:1 (CTA text, row actions, “View all” links)</li>
-        <li><code>--status-success</code> #0a8f5c: 4.1:1 (+ deltas)</li>
-        <li><code>--status-warning</code> #e08a2b: 2.7:1 as text, so the tags put dark text on an orange fill (about 7:1) instead</li>
-      </ul>
-      <p>Do you want me to add darker text variants (for example <code>--muted-foreground</code> darkened for text only), or keep the cookbook values as they are?</p>
-    </aside>
-
-    <section class="sp-section" id="open" aria-labelledby="open-title">
+    <section class="sp-section" id="s0" aria-labelledby="s0-t">
       <div class="sp-section-head">
-        <span class="sp-eyebrow">Direction A</span>
-        <h2 id="open-title">Open</h2>
-        <p>Closest to the cookbook as it is: ShadCN spacing, calm cards and a soft chart. Easy to read in a review session, but the row of 5 cards on Recipe loading will be tight at 1240 px.</p>
+        <h2 class="sp-title" id="s0-t"><span class="sp-num">0</span> All together</h2>
+        <div class="sp-list"><h4>What this shows</h4><ul><li>Recipe popularity at 1240 px, Operational view, composed from the sections below</li></ul></div>
       </div>
-      <div data-board="open"></div>
+      <div data-section="overview"></div>
     </section>
 
-    <section class="sp-section" id="compact" aria-labelledby="compact-title">
+    <section class="sp-section" id="s1" aria-labelledby="s1-t">
       <div class="sp-section-head">
-        <span class="sp-eyebrow">Direction B</span>
-        <h2 id="compact-title">Compact</h2>
-        <p>The most information per screen: hairline structure, smaller labels, and a chart that reads like a report. The page title steps down to h2 size, which keeps the tracking. It feels the most like a working tool and the least like the cookbook.</p>
+        <h2 class="sp-title" id="s1-t"><span class="sp-num">1</span> Colour</h2>
+        <div class="sp-list"><h4>Set in this round</h4><ul>
+          <li>Four new text tokens, each its cookbook colour darkened with <code>--foreground</code> until it passes AA on card, page, <code>--muted</code> and <code>--accent</code></li>
+          <li>Used only for small text and chart labels. Fills, borders, icons, chart marks and big numbers keep the cookbook values</li>
+          <li><code>--destructive</code> already passes, so it has no variant. “Tracking to build” tags keep dark text on the orange fill (7:1)</li>
+        </ul></div>
+        <div class="sp-list is-decide"><h4>To decide</h4><ul>
+          <li>Are the token names right? (<code>--muted-foreground-text</code> etc.) They follow ShadCN's naming</li>
+          <li>Should the cookbook adopt these too, or are they prototype-only?</li>
+        </ul></div>
       </div>
-      <div data-board="compact"></div>
+      <div data-section="colours"></div>
     </section>
 
-    <section class="sp-section" id="editorial" aria-labelledby="editorial-title">
+    <section class="sp-section" id="s2" aria-labelledby="s2-t">
       <div class="sp-section-head">
-        <span class="sp-eyebrow">Direction C</span>
-        <h2 id="editorial-title">Editorial</h2>
-        <p>Story-led, like the cookbook's own pages. The recipe leads the card, the numbers are set in Lora (the design system allows it for short emphasis lines), and the chart labels the moments that matter instead of drawing a grid. The burgundy drawer header is the one large brand surface.</p>
+        <h2 class="sp-title" id="s2-t"><span class="sp-num">2</span> Type</h2>
+        <div class="sp-list"><h4>Set in this round</h4><ul>
+          <li>Design system scale as is: Lora for h1/h2, Lato for h3/h4, body and labels</li>
+          <li>Editorial adds Lora for big numbers and card subjects (“short emphasis lines”)</li>
+          <li>Lato has no 600 weight, so h3/h4 render at 700</li>
+        </ul></div>
+        <div class="sp-list is-decide"><h4>To decide</h4><ul>
+          <li>Big number size: 2.75rem holds in a row of 5 (section 6), but is it too loud next to the h1?</li>
+          <li>Lora sets numbers wide. Does “13 of 50” or “#1 of 214” feel too spaced out?</li>
+        </ul></div>
       </div>
-      <div data-board="editorial"></div>
+      <div data-section="type"></div>
+    </section>
+
+    <section class="sp-section" id="s3" aria-labelledby="s3-t">
+      <div class="sp-section-head">
+        <h2 class="sp-title" id="s3-t"><span class="sp-num">3</span> Sidebar</h2>
+        <div class="sp-list"><h4>Set in this round</h4><ul>
+          <li><code>--dark</code> surface, product name in Lora, no icons, no Settings</li>
+          <li>Current page is a <code>--brand</code> (burgundy) pill</li>
+        </ul></div>
+        <div class="sp-list is-decide"><h4>To decide</h4><ul>
+          <li>Burgundy on near-black is quiet. Keep it, or use a teal pill as in direction A?</li>
+          <li>Does the cookbook's own side nav use icons? If so, should these match?</li>
+        </ul></div>
+      </div>
+      <div data-section="sidebars"></div>
+    </section>
+
+    <section class="sp-section" id="s4" aria-labelledby="s4-t">
+      <div class="sp-section-head">
+        <h2 class="sp-title" id="s4-t"><span class="sp-num">4</span> Page header</h2>
+        <div class="sp-list"><h4>New in this round</h4><ul>
+          <li>Operational | Leadership as a round segmented switch, with the selected view in burgundy</li>
+          <li>Filters as <code>.select</code> dropdowns with a small label above. Recipe loading has the date only</li>
+          <li>Page icons: menu_book, search, favorite (Material Symbols)</li>
+        </ul></div>
+        <div class="sp-list is-decide"><h4>To decide</h4><ul>
+          <li>Are those the right page icons?</li>
+          <li>Should the filter labels show, or would the values alone be enough?</li>
+          <li>Selected view in burgundy or teal?</li>
+        </ul></div>
+      </div>
+      <div data-section="headers"></div>
+    </section>
+
+    <section class="sp-section" id="s5" aria-labelledby="s5-t">
+      <div class="sp-section-head">
+        <h2 class="sp-title" id="s5-t"><span class="sp-num">5</span> Hero chart</h2>
+        <div class="sp-list"><h4>Set in this round</h4><ul>
+          <li>Wide bars with rounded tops, no grid or y axis</li>
+          <li>Direct labels for the peak, the low and the latest month (teal), plus last year's value</li>
+          <li>Chart labels use the new text tokens. Hover a month for its tooltip</li>
+        </ul></div>
+        <div class="sp-list is-decide"><h4>To decide</h4><ul>
+          <li>Grey bars use <code>--muted</code> and are very pale. Keep them, or step them up a shade?</li>
+          <li>Without a y axis, are the direct labels enough for the COO session?</li>
+        </ul></div>
+      </div>
+      <div data-section="hero"></div>
+    </section>
+
+    <section class="sp-section" id="s6" aria-labelledby="s6-t">
+      <div class="sp-section-head">
+        <h2 class="sp-title" id="s6-t"><span class="sp-num">6</span> Insight cards</h2>
+        <div class="sp-list"><h4>Set in this round</h4><ul>
+          <li>Order: label and ⓘ, subject (Lora), number with the # / % button, meta and delta, tag, CTA</li>
+          <li>The CTA is pinned to the bottom so the buttons line up across a row</li>
+          <li>Hover gives a <code>--primary</code> border; focus gives a ring</li>
+        </ul></div>
+        <div class="sp-list is-decide"><h4>To decide</h4><ul>
+          <li>Recipe loading cards have no subject image, and long subjects wrap to 2 lines in a row of 5. Is that OK?</li>
+          <li>Subject before number (the story first), or number first as in the wireframes?</li>
+        </ul></div>
+      </div>
+      <div data-section="insights"></div>
+    </section>
+
+    <section class="sp-section" id="s7" aria-labelledby="s7-t">
+      <div class="sp-section-head">
+        <h2 class="sp-title" id="s7-t"><span class="sp-num">7</span> Needs action</h2>
+        <div class="sp-list"><h4>Set in this round</h4><ul>
+          <li>Heading with the only icon in the section (assignment_late, in the warning colour)</li>
+          <li>Count in Lora, rows split by hairlines; on hover the detail swaps for the action</li>
+        </ul></div>
+        <div class="sp-list is-decide"><h4>To decide</h4><ul>
+          <li>Is assignment_late the right icon?</li>
+          <li>Should rows show the age too (“New”, “12 days”)? It's in the data but not in the spec</li>
+        </ul></div>
+      </div>
+      <div data-section="actions"></div>
+    </section>
+
+    <section class="sp-section" id="s8" aria-labelledby="s8-t">
+      <div class="sp-section-head">
+        <h2 class="sp-title" id="s8-t"><span class="sp-num">8</span> Drawer header</h2>
+        <div class="sp-list"><h4>Set in this round</h4><ul>
+          <li>Burgundy band with a subtle one-hue vertical gradient: the one large brand surface</li>
+          <li>Read-only Showing tags as outline badges on the band</li>
+          <li>Tracking banner sits under the band, as a pale orange panel</li>
+        </ul></div>
+        <div class="sp-list is-decide"><h4>To decide</h4><ul>
+          <li>Banner style: pale panel as shown, or a solid orange strip?</li>
+          <li>On mobile, should the band also sit under the fixed top bar, or go plain?</li>
+        </ul></div>
+      </div>
+      <div data-section="drawers"></div>
+    </section>
+
+    <section class="sp-section" id="s9" aria-labelledby="s9-t">
+      <div class="sp-section-head">
+        <h2 class="sp-title" id="s9-t"><span class="sp-num">9</span> Tooltips and states</h2>
+        <div class="sp-list"><h4>Set in this round</h4><ul>
+          <li>Tooltips: <code>--dark</code> fill, white text, no shadow; open on hover and focus, close with Esc</li>
+          <li>Hover and focus states pinned here so they can be judged without a mouse</li>
+        </ul></div>
+        <div class="sp-list is-decide"><h4>To decide</h4><ul>
+          <li><code>--ring</code> is the grey <code>--muted-foreground</code>, which is quiet. Keep it, or use teal for focus?</li>
+        </ul></div>
+      </div>
+      <div data-section="states"></div>
     </section>
   </main>
 </body>

@@ -1,163 +1,126 @@
-// style.html · renders the same components from data/dashboard.json once per
-// look & feel direction. Directions share every token; they differ only in
-// density, card layout and chart treatment (spec §8).
+// style.html · the Editorial direction, one numbered section per part of the
+// look & feel, all rendered from data/dashboard.json.
 
 import { loadIcons, icon } from './icons.js';
-import { barsLine } from './charts/bars-line.js';
+import {
+  UI, esc, otherUnit, sidebar, pageHeader, infoButton, unitButton,
+  insightCard, actionRow, needsAction, heroCard, drawerHeader,
+} from './render/components.js';
 
-// Interface labels used across the dashboards. These move into
-// data/dashboard.json when the screens are built.
-const UI = {
-  needsAction: 'Needs action',
-  showing: 'Showing',
-  showAs: { number: 'Show as #', percent: 'Show as %' },
-  unitSymbol: { number: '#', percent: '%' },
-  aboutPrefix: 'About',
-  closeDrawer: 'Close',
-};
+// ---------- Section content ----------
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const tone = (s) => (/^\+/.test(s) ? 'is-up' : /^[−-]/.test(s) ? 'is-down' : '');
-const other = (u) => (u === 'number' ? 'percent' : 'number');
-
-// ---------- Components ----------
-
-function sidebar(meta, activeRoute) {
-  const items = meta.nav.map((item) => {
-    if (item.divider) return '<li class="nav-divider" role="separator"></li>';
-    if (item.group) {
-      const kids = item.children.map((c) => `
-        <li><a class="nav-link nav-child${c.route === activeRoute ? ' is-active' : ''}" href="#"${c.route === activeRoute ? ' aria-current="page"' : ''}>${esc(c.label)}</a></li>`).join('');
-      return `
-        <li class="nav-group is-open">
-          <button class="nav-link nav-group-toggle" aria-expanded="true">${esc(item.label)} ${icon('keyboard_arrow_down')}</button>
-          <ul class="nav-sub">${kids}</ul>
-        </li>`;
-    }
-    return `<li><a class="nav-link" href="${item.href}">${esc(item.label)}</a></li>`;
-  }).join('');
+function overview(data) {
+  const route = 'recipe-popularity';
+  const pop = data.dashboards[route];
   return `
-    <nav class="sidebar" aria-label="Main">
-      <p class="sidebar-product">${esc(meta.product)}</p>
-      <ul class="nav-list">${items}</ul>
-    </nav>`;
-}
-
-function infoButton(label, tip) {
-  return `<button class="info-btn" type="button" data-tip="${esc(tip)}" aria-label="${UI.aboutPrefix} ${esc(label)}">${icon('info')}</button>`;
-}
-
-function unitButton(unit) {
-  return `<button class="unit-btn" type="button" data-unit-toggle data-tip="${UI.showAs[other(unit)]}" aria-label="${UI.showAs[other(unit)]}">${UI.unitSymbol[unit]}</button>`;
-}
-
-function thumb(kind) {
-  return `<span class="thumb thumb-${kind}" aria-hidden="true"></span>`;
-}
-
-function insightCard(card, dir) {
-  const u = card.defaultUnit;
-  const head = `<div class="insight-head"><span class="insight-label">${esc(card.label)}</span>${infoButton(card.label, card.tooltip)}</div>`;
-  const value = `<div class="insight-value"><span class="insight-number" data-number="${esc(card.value.number)}" data-percent="${esc(card.value.percent)}">${esc(card.value[u])}</span>${unitButton(u)}</div>`;
-  const subject = `<div class="insight-subject">${card.image ? thumb(card.image) : ''}<span>${esc(card.subject)}</span></div>`;
-  const meta = `<p class="insight-meta"><span data-number="${esc(card.meta.number)}" data-percent="${esc(card.meta.percent)}">${esc(card.meta[u])}</span>${card.delta ? ` <span class="delta ${tone(card.delta)}">${esc(card.delta)}</span>` : ''}</p>`;
-  const tag = card.tag ? `<span class="badge badge-warning">${esc(card.tag)}</span>` : '';
-  const ctaSize = dir === 'compact' ? ' btn-sm' : '';
-  const cta = `<button class="btn btn-outline-primary btn-block${ctaSize} insight-cta" type="button">${esc(card.cta)} ${icon('chevron_right')}</button>`;
-
-  let body;
-  if (dir === 'compact') {
-    body = `${head}
-      <div class="insight-row">${value}${tag}</div>
-      ${meta}
-      <div class="insight-rule"></div>
-      ${subject}
-      ${cta}`;
-  } else if (dir === 'editorial') {
-    body = `${head}${subject}${value}${meta}${tag ? `<div>${tag}</div>` : ''}<div class="insight-spacer"></div>${cta}`;
-  } else {
-    body = `${head}${value}${subject}${meta}${tag ? `<div>${tag}</div>` : ''}<div class="insight-spacer"></div>${cta}`;
-  }
-  return `<article class="insight" tabindex="0" data-unit="${u}" aria-label="${esc(card.label)}: ${esc(card.cta)}">${body}</article>`;
-}
-
-function actionCard(action, dir) {
-  const rows = action.rows.map((r) => `
-    <li><button class="action-row" type="button">
-      <span class="row-name">${esc(r.name)}</span>
-      <span class="row-detail">${esc(r.detail)}</span>
-      <span class="row-action">${esc(action.rowAction)}</span>
-      <span class="row-chevron">${icon('chevron_right')}</span>
-    </button></li>`).join('');
-  return `
-    <div class="needs-action">
-      <h3 class="needs-action-title">${icon('assignment_late')} ${UI.needsAction}</h3>
-      <section class="action-card" aria-label="${esc(action.label)}">
-        <div class="action-head">
-          <span class="action-label">${esc(action.label)}</span>
-          <a class="action-viewall" href="#">${esc(action.viewAll)} ${icon('chevron_right')}</a>
+    <div class="frame frame-shell">
+      <div class="shell">
+        ${sidebar(data.meta, route)}
+        <div class="main">
+          ${pageHeader(data.meta, route, pop)}
+          ${heroCard(pop.hero)}
+          <div class="insight-row">${pop.insights.map(insightCard).join('')}</div>
+          ${needsAction(pop.actions)}
         </div>
-        <p class="action-count">${esc(action.count)}</p>
-        <ul class="action-rows">${rows}</ul>
-      </section>
-    </div>`;
-}
-
-function legend(items) {
-  return `<ul class="legend">${items.map(([name, kind]) => `<li><span class="key key-${kind}"></span>${esc(name)}</li>`).join('')}</ul>`;
-}
-
-function heroCard(hero, dir) {
-  const c = hero.chart;
-  const items = [[c.bars.name, 'neutral']];
-  if (c.bars.highlightLast) items.push([`${c.x[c.x.length - 1]} (latest)`, 'accent']);
-  if (c.line) items.push([c.line.name, c.line.dashed ? 'dashed' : 'line']);
-  return `
-    <section class="chart-card">
-      <div class="chart-card-head">
-        <h3 class="card-title">${esc(hero.title)}${infoButton(hero.title, hero.tooltip)}</h3>
-        ${legend(items)}
       </div>
-      ${barsLine(c, { treatment: dir })}
-    </section>`;
-}
-
-function drawerHeader(drawer, label, dir) {
-  const tags = drawer.showing.map((s) => `<span class="badge ${dir === 'editorial' ? 'badge-on-brand' : dir === 'compact' ? 'badge-secondary' : 'badge-outline'}">${esc(s)}</span>`).join('');
-  const kpis = drawer.kpis.map((k) => `
-    <div class="kpi">
-      <span class="kpi-label">${esc(k.label)}</span>
-      <span class="kpi-value">${esc(k.value)}</span>
-      ${k.note ? `<span class="kpi-note ${tone(k.note)}">${esc(k.note)}</span>` : ''}
-    </div>`).join('');
-  return `
-    <div class="drawer-frame">
-      <div class="drawer-scrim-sample" aria-hidden="true"></div>
-      <aside class="drawer" role="dialog" aria-label="${esc(drawer.title)}">
-        <header class="drawer-head">
-          <div class="drawer-titles">
-            <h2 class="drawer-title">${esc(drawer.title)}</h2>
-            <p class="drawer-subline">${esc(drawer.subline)}</p>
-          </div>
-          <button class="btn btn-ghost btn-icon drawer-close" type="button" aria-label="${UI.closeDrawer}">${icon('close')}</button>
-          <div class="showing"><span class="showing-label">${UI.showing}</span>${tags}</div>
-        </header>
-        <div class="drawer-body">
-          <div class="kpis">${kpis}</div>
-        </div>
-      </aside>
     </div>`;
 }
 
-function statesStrip(card, action) {
+const COLOUR_PAIRS = [
+  ['--muted-foreground', '--muted-foreground-text', 'Labels, meta lines, sub-lines, legend, chart labels'],
+  ['--primary', '--primary-text', 'CTA text, “View all”, row actions, chart callout'],
+  ['--status-success', '--status-success-text', '+ deltas and notes'],
+  ['--status-warning', '--status-warning-text', 'Warning text (no-result terms, table “Fail”)'],
+];
+
+function colours() {
+  const rows = COLOUR_PAIRS.map(([base, text, use]) => `
+    <tr>
+      <td><span class="swatch" style="background: var(${base})"></span><code>${base}</code><span class="hex" data-hex="${base}"></span></td>
+      <td class="ratio" data-fg="${base}"></td>
+      <td><span class="swatch" style="background: var(${text})"></span><code>${text}</code><span class="hex" data-hex="${text}"></span></td>
+      <td class="ratio" data-fg="${text}"></td>
+      <td>
+        <span class="sample" style="color: var(${base})">Sample 14px</span>
+        <span class="sample" style="color: var(${text})">Sample 14px</span>
+      </td>
+      <td class="use">${use}</td>
+    </tr>`).join('');
+  return `
+    <div class="frame frame-pad">
+      <table class="tokens-table">
+        <thead><tr><th>Cookbook value</th><th>On card · on page</th><th>Text variant</th><th>On card · on page</th><th>Side by side</th><th>Where the text variant is used</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+function type() {
+  return `
+    <div class="frame frame-pad type-specimen">
+      <div><span class="spec-tag">h1 · Lora 700 · 2.25rem</span><h1>Recipe popularity</h1></div>
+      <div><span class="spec-tag">h2 · Lora 600 · 1.875rem · drawer title</span><h2>Smoky bean chilli · downloads over time</h2></div>
+      <div><span class="spec-tag">h3 · Lato 600 · 1.5rem</span><h3>Downloads over time</h3></div>
+      <div><span class="spec-tag">h4 · Lato 600 · 1.25rem · card, chart and section titles</span><h4>Needs action</h4></div>
+      <div><span class="spec-tag">Big number · Lora 700 · 2.75rem</span><span class="insight-number">410 · 18% · 13 of 50</span></div>
+      <div><span class="spec-tag">Subject · Lora 600 · 1.125rem</span><span class="insight-subject">Harissa chicken traybake</span></div>
+      <div><span class="spec-tag">Body · Lato 400 · 1rem</span><p>How often this recipe was downloaded, month by month.</p></div>
+      <div><span class="spec-tag">Label and meta · Lato 400 · 0.875rem · --muted-foreground-text</span><p class="insight-meta">downloads <span class="delta is-up">+18%</span> · <span class="delta is-down">−3 pts</span></p></div>
+    </div>`;
+}
+
+function sidebars(data) {
+  return `
+    <div class="frame-row">
+      <div class="frame frame-nav">${sidebar(data.meta, 'recipe-popularity')}</div>
+      <div class="frame frame-nav">${sidebar(data.meta, 'recipe-popularity', { groupOpen: false })}</div>
+      <div class="frame-notes">
+        <p><strong>Left:</strong> Dashboard group open (the default), Recipe popularity current.</p>
+        <p><strong>Right:</strong> group collapsed. Both are live: click Dashboard to toggle. The other items show the “Not in this prototype” toast.</p>
+      </div>
+    </div>`;
+}
+
+function headers(data) {
+  return ['recipe-loading', 'search-findings'].map((route) => `
+    <div class="frame frame-pad">${pageHeader(data.meta, route, data.dashboards[route], route === 'search-findings' ? 'Leadership' : 'Operational')}</div>`).join('');
+}
+
+function hero(data) {
+  return `<div class="frame frame-pad">${heroCard(data.dashboards['recipe-popularity'].hero)}</div>`;
+}
+
+function insights(data) {
+  return `
+    <p class="frame-caption">Recipe popularity · 4 cards (recipe images and an expert avatar)</p>
+    <div class="frame frame-pad"><div class="insight-row">${data.dashboards['recipe-popularity'].insights.map(insightCard).join('')}</div></div>
+    <p class="frame-caption">Recipe loading · 5 cards, the tightest row at 1240 px</p>
+    <div class="frame frame-pad"><div class="insight-row">${data.dashboards['recipe-loading'].insights.map(insightCard).join('')}</div></div>`;
+}
+
+function actions(data) {
+  return `<div class="frame frame-pad">${needsAction(data.dashboards['recipe-loading'].actions)}</div>`;
+}
+
+function drawers(data) {
+  return `
+    <p class="frame-caption">Most downloaded</p>
+    <div class="frame frame-drawer">${drawerHeader(data.drawers['most-downloaded'])}</div>
+    <p class="frame-caption">Most added to menus · with the “Tracking to build” banner</p>
+    <div class="frame frame-drawer">${drawerHeader(data.drawers['most-added-to-menus'])}</div>`;
+}
+
+function states(data) {
+  const card = data.dashboards['recipe-popularity'].insights[0];
+  const action = data.dashboards['recipe-loading'].actions[0];
   const u = card.defaultUnit;
   return `
-    <div class="states" aria-label="Pinned states">
+    <div class="states">
       <div class="state">
-        <span class="state-caption"># / % button with its tooltip</span>
+        <span class="state-caption"># / % button, hover or focus</span>
         <div class="state-demo">
           <span class="insight-number">${esc(card.value[u])}</span>
-          <span class="pinned-wrap">${unitButton(u).replace('class="unit-btn"', 'class="unit-btn is-hover"')}<span class="tip is-pinned" role="tooltip">${UI.showAs[other(u)]}</span></span>
+          <span class="pinned-wrap">${unitButton(u, ' is-hover')}<span class="tip is-pinned" role="tooltip">${UI.showAs[otherUnit(u)]}</span></span>
         </div>
       </div>
       <div class="state">
@@ -168,44 +131,53 @@ function statesStrip(card, action) {
         </div>
       </div>
       <div class="state">
-        <span class="state-caption">Action row on hover</span>
-        <div class="state-demo state-row">
-          <button class="action-row is-hover" type="button" tabindex="-1">
-            <span class="row-name">${esc(action.rows[0].name)}</span>
-            <span class="row-detail">${esc(action.rows[0].detail)}</span>
-            <span class="row-action">${esc(action.rowAction)}</span>
-            <span class="row-chevron">${icon('chevron_right')}</span>
-          </button>
-        </div>
+        <span class="state-caption">Chart tooltip (hover a bar above)</span>
+        <div class="state-demo"><span class="tip">Dec · 2,800 downloads · same period last year 2,300</span></div>
+      </div>
+      <div class="state state-flush">
+        <span class="state-caption">Action row, hover or focus</span>
+        <div class="state-demo state-row">${actionRow(action.rows[0], action.rowAction, ' is-hover')}</div>
+      </div>
+      <div class="state">
+        <span class="state-caption">Card hover: --primary border, no shadow</span>
+        <div class="state-demo"><span class="mini-card is-hover"></span></div>
+      </div>
+      <div class="state">
+        <span class="state-caption">Keyboard focus: --ring outline</span>
+        <div class="state-demo"><span class="mini-card is-focus"></span></div>
       </div>
     </div>`;
 }
 
-function board(data, dir) {
-  const pop = data.dashboards['recipe-popularity'];
-  const load = data.dashboards['recipe-loading'];
-  const cards = [pop.insights.find((c) => c.id === 'most-downloaded'), pop.insights.find((c) => c.tag)];
-  const action = load.actions[0];
-  const drawer = data.drawers['most-downloaded'];
-  return `
-    <div class="board" data-dir="${dir}">
-      ${sidebar(data.meta, 'recipe-popularity')}
-      <div class="board-main">
-        <div class="page-head">
-          <span class="page-icon">${icon('favorite')}</span>
-          <div><h1 class="page-title">${esc(pop.title)}</h1><p class="page-subline">${esc(pop.subline)}</p></div>
-        </div>
-        ${heroCard(pop.hero, dir)}
-        <div class="row-cards">
-          ${cards.map((c) => insightCard(c, dir)).join('')}
-          ${actionCard(action, dir)}
-        </div>
-        <h4 class="board-subhead">Drawer header with Showing tags</h4>
-        ${drawerHeader(drawer, cards[0].label, dir)}
-        <h4 class="board-subhead">States</h4>
-        ${statesStrip(cards[0], action)}
-      </div>
-    </div>`;
+const SECTIONS = { overview, colours, type, sidebars, headers, hero, insights, actions, drawers, states };
+
+// ---------- Live contrast figures ----------
+
+function hexOf(cssVar) {
+  const probe = document.createElement('span');
+  probe.style.color = `var(${cssVar})`;
+  document.body.append(probe);
+  const [r, g, b] = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g).map(Number);
+  probe.remove();
+  return [r, g, b];
+}
+const lum = (c) => {
+  const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+const toHex = (c) => `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+
+function fillContrast() {
+  const card = hexOf('--card');
+  const page = hexOf('--background');
+  document.querySelectorAll('[data-hex]').forEach((el) => { el.textContent = toHex(hexOf(el.dataset.hex)); });
+  document.querySelectorAll('.ratio[data-fg]').forEach((el) => {
+    const fg = hexOf(el.dataset.fg);
+    const out = [ratio(fg, card), ratio(fg, page)];
+    const pass = Math.min(...out) >= 4.5;
+    el.innerHTML = `<span class="badge ${pass ? 'badge-pass' : 'badge-fail'}">${pass ? 'AA' : 'Below AA'}</span> ${out.map((r) => `${r.toFixed(2)}:1`).join(' · ')}`;
+  });
 }
 
 // ---------- Behaviour ----------
@@ -218,7 +190,6 @@ function wireTooltips() {
   tip.hidden = true;
   document.body.append(tip);
   let current = null;
-
   const show = (el) => {
     current = el;
     tip.textContent = el.dataset.tip;
@@ -231,12 +202,7 @@ function wireTooltips() {
     tip.style.left = `${left}px`;
     tip.style.top = `${r.top + window.scrollY - tr.height - 8}px`;
   };
-  const hide = () => {
-    if (current) current.removeAttribute('aria-describedby');
-    current = null;
-    tip.hidden = true;
-  };
-
+  const hide = () => { current?.removeAttribute('aria-describedby'); current = null; tip.hidden = true; };
   document.addEventListener('mouseover', (e) => { const el = e.target.closest('[data-tip]'); if (el) show(el); });
   document.addEventListener('mouseout', (e) => { if (e.target.closest('[data-tip]')) hide(); });
   document.addEventListener('focusin', (e) => { const el = e.target.closest('[data-tip]'); if (el) show(el); });
@@ -244,23 +210,7 @@ function wireTooltips() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 }
 
-function wireUnitToggles() {
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-unit-toggle]');
-    if (!btn || btn.closest('.states')) return;
-    e.stopPropagation();
-    const card = btn.closest('.insight');
-    const next = other(card.dataset.unit);
-    card.dataset.unit = next;
-    card.querySelectorAll('[data-number]').forEach((el) => { el.textContent = el.dataset[next]; });
-    btn.textContent = UI.unitSymbol[next];
-    btn.dataset.tip = UI.showAs[other(next)];
-    btn.setAttribute('aria-label', UI.showAs[other(next)]);
-    document.getElementById('floating-tip').textContent = btn.dataset.tip;
-  });
-}
-
-function wireToasts() {
+function wireInteractions() {
   const toast = document.createElement('div');
   toast.className = 'toast';
   toast.setAttribute('role', 'status');
@@ -272,22 +222,44 @@ function wireToasts() {
     clearTimeout(timer);
     timer = setTimeout(() => toast.classList.remove('is-shown'), 1800);
   };
+
   document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-unit-toggle], .info-btn, .states, .nav-group-toggle')) return;
-    if (e.target.closest('.insight')) say('Opens the insight drawer (built in step 2)');
+    const unit = e.target.closest('[data-unit-toggle]');
+    if (unit) {
+      if (unit.closest('.states')) return;
+      const card = unit.closest('.insight');
+      const next = otherUnit(card.dataset.unit);
+      card.dataset.unit = next;
+      card.querySelectorAll('[data-number]').forEach((el) => { el.textContent = el.dataset[next]; });
+      unit.textContent = UI.unitSymbol[next];
+      unit.dataset.tip = UI.showAs[otherUnit(next)];
+      unit.setAttribute('aria-label', unit.dataset.tip);
+      document.getElementById('floating-tip').textContent = unit.dataset.tip;
+      return;
+    }
+    const group = e.target.closest('.nav-group-toggle');
+    if (group) {
+      const open = group.getAttribute('aria-expanded') !== 'true';
+      group.setAttribute('aria-expanded', String(open));
+      group.parentElement.classList.toggle('is-open', open);
+      return;
+    }
+    const view = e.target.closest('.view-switch button');
+    if (view) {
+      view.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === view)));
+      return;
+    }
+    if (e.target.closest('.info-btn, .states, select')) return;
+    const link = e.target.closest('a[href^="#"]');
+    if (link) { e.preventDefault(); if (link.matches('[data-not-built]')) say('Not in this prototype'); return; }
+    if (e.target.closest('.insight')) say('Opens the insight drawer (step 2)');
     else if (e.target.closest('.action-row')) say('Would open the recipe editor');
-    else if (e.target.closest('a[href="#"]')) { e.preventDefault(); say('Not in this prototype'); }
   });
   document.addEventListener('keydown', (e) => {
-    const card = e.target.classList?.contains('insight') ? e.target : null;
-    if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); say('Opens the insight drawer (built in step 2)'); }
-  });
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest('.nav-group-toggle');
-    if (!t) return;
-    const open = t.getAttribute('aria-expanded') !== 'true';
-    t.setAttribute('aria-expanded', String(open));
-    t.parentElement.classList.toggle('is-open', open);
+    if (e.target.classList?.contains('insight') && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      say('Opens the insight drawer (step 2)');
+    }
   });
 }
 
@@ -296,14 +268,14 @@ function wireToasts() {
 async function start() {
   const [data] = await Promise.all([
     fetch('data/dashboard.json').then((r) => r.json()),
-    loadIcons(['info', 'keyboard_arrow_down', 'chevron_right', 'close', 'assignment_late', 'favorite']),
+    loadIcons(['info', 'keyboard_arrow_down', 'chevron_right', 'close', 'assignment_late', 'favorite', 'menu_book', 'search']),
   ]);
-  document.querySelectorAll('[data-board]').forEach((slot) => {
-    slot.innerHTML = board(data, slot.dataset.board);
+  document.querySelectorAll('[data-section]').forEach((slot) => {
+    slot.innerHTML = SECTIONS[slot.dataset.section](data);
   });
+  fillContrast();
   wireTooltips();
-  wireUnitToggles();
-  wireToasts();
+  wireInteractions();
 }
 
 start();

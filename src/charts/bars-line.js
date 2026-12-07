@@ -1,6 +1,6 @@
 // Monthly bars with an optional comparison line, as hand-written SVG.
-// Colours come from CSS custom properties; `treatment` picks one of the
-// look & feel directions on style.html (open | compact | editorial).
+// Colours come from CSS custom properties. Editorial treatment: wide bars,
+// no grid or y axis, direct labels for the peak, the low and the latest.
 
 const fmt = (n) => n.toLocaleString('en-GB');
 
@@ -14,8 +14,6 @@ const ROLE = {
 };
 
 const TREATMENTS = {
-  open: { h: 240, barShare: 0.56, radius: 4, grid: true, yAxis: 'left', neutral: 'var(--chart-neutral)', lineWidth: 2, labels: 'none' },
-  compact: { h: 200, barShare: 0.4, radius: 0, grid: true, yAxis: 'right', neutral: 'var(--chart-neutral-strong)', lineWidth: 1.5, labels: 'last' },
   editorial: { h: 260, barShare: 0.7, radius: 6, grid: false, yAxis: 'none', neutral: 'var(--chart-neutral)', lineWidth: 2, labels: 'story' },
 };
 
@@ -31,7 +29,7 @@ function roundedTopRect(x, y, w, h, r) {
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 }
 
-export function barsLine(chart, { treatment = 'open', width = 960, unit = '' } = {}) {
+export function barsLine(chart, { treatment = 'editorial', width = 960, unit = '' } = {}) {
   const t = TREATMENTS[treatment];
   const { x, bars, line } = chart;
   const padL = t.yAxis === 'left' ? 48 : 8;

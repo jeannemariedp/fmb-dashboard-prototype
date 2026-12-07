@@ -37,6 +37,17 @@
   --status-success: #0a8f5c;
   --status-warning: #e08a2b;
 
+  /* Colour · text variants for small text and chart labels only.
+     Each is its cookbook colour mixed with --foreground, darkened just
+     enough to pass WCAG AA (4.5:1) on --card, --background, --muted and
+     --accent. Everything else (fills, borders, icons, large numbers,
+     chart marks) keeps the cookbook value above. */
+  --muted-foreground-text: #706a66; /* --muted-foreground + 25% --foreground */
+  --primary-text: #077872;          /* --primary + 15% --foreground */
+  --status-success-text: #0c7a50;   /* --status-success + 16% --foreground */
+  --status-warning-text: #985d21;   /* --status-warning + 36% --foreground */
+  /* --destructive already passes (5.6:1 on --card), so it has no text variant. */
+
   /* Chart colour roles (spec §8) */
   --chart-accent: var(--primary);
   --chart-neutral: var(--muted);
@@ -46,6 +57,9 @@
   --chart-series-2: var(--secondary);
   --chart-series-3: var(--brand);
   --chart-grid: var(--border);
+  --chart-label: var(--muted-foreground-text);
+  --chart-label-strong: var(--foreground);
+  --chart-label-accent: var(--primary-text);
 
   /* Type */
   --font-serif: "Lora", Georgia, "Times New Roman", serif;
@@ -85,6 +99,18 @@
   /* Motion */
   --duration-drawer: 220ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Layout · Editorial direction (picked 7 Dec 2026) */
+  --page-padding: var(--space-8);
+  --section-gap: var(--space-5);
+  --card-padding: var(--space-6);
+  --card-radius: var(--radius-lg);
+  --card-gap: var(--space-3);
+  --number-font: var(--font-serif);
+  --number-size: 2.75rem;
+  --label-size: var(--text-sm);
+  --nav-item-padding-y: var(--space-2);
+  --row-padding-y: var(--space-3);
 
   /* Layout */
   --sidebar-width: 200px;
