@@ -80,12 +80,12 @@ How routing behaves:
 
 ## 4. Navigation (sidebar)
 
-The sidebar **matches the cookbook's own side nav**, so the dashboards feel like part of the cookbook, and it keeps the cookbook's **existing menu**, with the Dashboard group added. Order, labels and icons come from `meta.nav`:
+The sidebar **matches the cookbook's own side nav**, so the dashboards feel like part of the cookbook. It keeps the cookbook's **existing menu exactly as it reads today**, with the Dashboard group added at the end. Order, labels and icons come from `meta.nav`:
 - Home, Search, Menus
 - a divider
-- **Dashboard ▾**: Recipe loading, Search findings, Recipe popularity
 - **Food ▾**: Ingredients, Listed recipes
 - **Content ▾**: Experts, Impact areas
+- **Dashboard ▾** (new): Recipe loading, Search findings, Recipe popularity
 
 Look (from the cookbook):
 - `--dark` surface, 200 px wide, with the Baxter Storey logo at the top (`meta.logo`, white, 84 px wide). The logo has a text alternative.
@@ -130,13 +130,14 @@ Top to bottom:
 
 | Part | Behaviour |
 |---|---|
+| Top-right slot | Every card has one 36 px slot in its top-right corner, top-aligned with the label. It shows, in order of preference: the **recipe image** (`image: "recipe"`, a rounded placeholder), the **expert avatar** (`image: "avatar"`, round), or, as the fallback, the card's **icon** (`icon`, a Material Symbols name) in a **pale circle** (`--muted` fill, muted icon; not a solid fill like the heading icon). A card with neither falls back to `query_stats`. The label and subject wrap beside it |
 | Label | `label` in a muted colour. **No ⓘ icon and no icon in front of it.** The label itself carries `tooltip`. A **faint dotted underline** at rest shows it has one; on hover or keyboard focus it shows the tooltip and the underline turns **solid** to show it's active (on mobile it opens on tap and closes on the next tap). Esc closes it |
-| Subject | `subject` in Lora, semibold. On Recipe popularity there's a small 36 px image **right-aligned** on the same row: a rounded recipe photo for `image: "recipe"`, or a round avatar for `image: "avatar"`. The subject leads; long subjects wrap |
+| Subject | `subject` in Lora, semibold, directly under the label with a tight gap (`--space-1`). Long subjects wrap |
 | Big number | `value.number` or `value.percent`, depending on the unit currently selected. Large and bold, in Lora. **No charts on cards** |
-| Unit switch | One small round button, to the right of the number, that **shows the unit currently selected** (`#` or `%`). Clicking it swaps to the other unit and swaps the meta line. On hover or focus it shows a tooltip "Show as %" or "Show as #". The starting unit is `defaultUnit`. The choice is kept for the session |
-| Meta line | `meta[unit]` in a muted colour, then `delta` coloured green (+) or red (−) |
+| Unit switch | One small round button, to the right of the number and **bottom-aligned with the number's baseline**, that **shows the unit currently selected** (`#` or `%`). Clicking it swaps to the other unit and swaps the meta line. On hover or focus it shows a tooltip "Show as %" or "Show as #". The starting unit is `defaultUnit`. The choice is kept for the session |
+| Meta line | `meta[unit]` in a muted colour, then `delta` coloured green (+) or red (−). Directly under the number with a tight gap (`--space-1`) |
 | Tag | If `tag` is set, a small orange chip (e.g. "Tracking to build", "Target to confirm") |
-| Text button | `cta` followed by ›, e.g. "View monthly downloads ›", as a **text button** (`btn-link`), pinned to the bottom of the card so the buttons line up across a row. Underlines on hover; visible focus ring. **It's the only thing that opens the drawer** |
+| Text button | `cta` followed by ›, e.g. "View monthly downloads ›", as a **text button** (`btn-link`), pinned to the bottom of the card so the buttons line up across a row. The chevron is centred on the text and stays with the last word when the label wraps. Underlines on hover; visible focus ring. **It's the only thing that opens the drawer** |
 | Card | **Not clickable** and has no hover state or focus stop of its own. The target is the text button |
 
 ### 5.4 Needs action (Operational view only)
@@ -252,8 +253,8 @@ The tracking-gap banner appears on Top converting, Worst converting and Most add
   - Deltas: `+` uses `--status-success-text`, `−` uses `--destructive`
   - For Category mix, use an 11-step scale: teal shades (mixes of `--primary` and `--secondary` with `--card`), then greys, darkest to lightest. Don't add new hues.
 - **Chart treatment (Editorial):** wide bars with rounded tops, no grid or y axis; direct labels for the peak, the low and the latest value, and the comparison line's latest value. Every chart keeps its tooltip and text alternative (section 9).
-- **Icons:** only in the sidebar nav (section 4), on the page title and on the "Needs action" heading. Not on chart titles, insight cards or action cards.
-- **Images:** recipe images on Recipe popularity are small (36 px), rounded placeholders, right-aligned beside the subject.
+- **Icons:** in the sidebar nav (section 4), on the page title, on the "Needs action" heading, and in the insight cards' top-right slot when a card has no image (section 5.3). Never in front of a title, and not on chart titles or action cards.
+- **Images:** recipe images and expert avatars on Recipe popularity are small (36 px) placeholders in the insight cards' top-right slot.
 - **Prototype panel:** uses its own neutral `--proto-*` tokens and the system font, so it never reads as part of the cookbook (section 5.6).
 
 ## 9. Accessibility (minimum)

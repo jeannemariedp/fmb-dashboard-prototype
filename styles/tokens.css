@@ -109,6 +109,8 @@
   --number-font: var(--font-serif);
   --number-size: 2.75rem;
   --label-size: var(--text-sm);
+  --card-media-size: 36px;
+  --card-media-icon: 1.25rem;
   --nav-item-padding-y: var(--space-2);
   --row-padding-y: var(--space-3);
 

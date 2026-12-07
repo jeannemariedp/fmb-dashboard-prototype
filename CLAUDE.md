@@ -24,7 +24,7 @@ Keep changes small and show progress often. After each step, tell the designer w
 - **Data and copy:** all numbers and copy come from `data/dashboard.json`. If copy needs to change, change it there.
 - **Styling:** colours, spacing and type only come from CSS custom properties in `styles/tokens.css`. No raw hex values elsewhere.
 - **Drawers are read-only.** They show the filters already applied and never offer filtering, comparing or a week/month switch. The one exception is the Bar/Donut switch on Category mix.
-- **Insight cards:** no charts on the cards, and no icon in front of card, chart or action-card titles. Icons only go in the sidebar nav (which matches the cookbook's), on page titles and on the "Needs action" heading.
+- **Insight cards:** no charts on the cards, and no icon in front of card, chart or action-card titles. Each insight card has a top-right slot: recipe image, avatar, or its icon in a pale circle (spec §5.3). Otherwise icons only go in the sidebar nav (which matches the cookbook's), on page titles and on the "Needs action" heading.
 - **Mobile:** drawers become **full-screen modals with a fixed top bar and a ‹ back button**, not bottom sheets.
 - **Accessibility:** keyboard access, focus rings and focus trapping in drawers are part of "done", not extras (spec §9).
 - **Public repo:** it's public, so keep it to sample data and design files. No client documents, names of real people or anything confidential.

@@ -93,8 +93,10 @@ function hero(data) {
 
 function insights(data) {
   return `
-    <p class="frame-caption">Recipe popularity · 4 cards (recipe images and an expert avatar)</p>
+    <p class="frame-caption">Recipe popularity · 4 cards: recipe images and an expert avatar in the top-right slot</p>
     <div class="frame frame-pad"><div class="insight-row">${data.dashboards['recipe-popularity'].insights.map(insightCard).join('')}</div></div>
+    <p class="frame-caption">Search findings · 3 cards: no image, so the fallback icon in a pale circle</p>
+    <div class="frame frame-pad"><div class="insight-row">${data.dashboards['search-findings'].insights.map(insightCard).join('')}</div></div>
     <p class="frame-caption">Recipe loading · 5 cards, the tightest row at 1240 px</p>
     <div class="frame frame-pad"><div class="insight-row">${data.dashboards['recipe-loading'].insights.map(insightCard).join('')}</div></div>`;
 }
@@ -275,7 +277,8 @@ function wirePrototypePanel(meta, scope) {
 async function start() {
   const [data] = await Promise.all([
     fetch('data/dashboard.json').then((r) => r.json()),
-    loadIcons(['keyboard_arrow_down', 'chevron_right', 'close', 'assignment_late', 'favorite', 'menu_book', 'search', 'home', 'flatware', 'person', 'spa', 'info']),
+    loadIcons(['keyboard_arrow_down', 'chevron_right', 'close', 'assignment_late', 'favorite', 'menu_book', 'search', 'home', 'flatware', 'person', 'spa', 'info',
+      'donut_large', 'nutrition', 'eco', 'campaign', 'trending_up', 'trending_down', 'local_fire_department', 'query_stats']),
     loadIcons(['baxterstorey-logo'], 'assets/'),
   ]);
   document.querySelectorAll('[data-section]').forEach((slot) => {

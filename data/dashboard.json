@@ -60,27 +60,6 @@
         "divider": true
       },
       {
-        "label": "Dashboard",
-        "group": true,
-        "children": [
-          {
-            "label": "Recipe loading",
-            "route": "recipe-loading",
-            "icon": "menu_book"
-          },
-          {
-            "label": "Search findings",
-            "route": "search-findings",
-            "icon": "search"
-          },
-          {
-            "label": "Recipe popularity",
-            "route": "recipe-popularity",
-            "icon": "favorite"
-          }
-        ]
-      },
-      {
         "label": "Food",
         "group": true,
         "children": [
@@ -109,6 +88,27 @@
             "label": "Impact areas",
             "href": "#",
             "icon": "spa"
+          }
+        ]
+      },
+      {
+        "label": "Dashboard",
+        "group": true,
+        "children": [
+          {
+            "label": "Recipe loading",
+            "route": "recipe-loading",
+            "icon": "menu_book"
+          },
+          {
+            "label": "Search findings",
+            "route": "search-findings",
+            "icon": "search"
+          },
+          {
+            "label": "Recipe popularity",
+            "route": "recipe-popularity",
+            "icon": "favorite"
           }
         ]
       }
@@ -182,6 +182,7 @@
       "insights": [
         {
           "id": "category-mix",
+          "icon": "donut_large",
           "label": "Category mix",
           "tooltip": "How complete recipes split across the 11 categories. Shows the largest one.",
           "value": {
@@ -199,6 +200,7 @@
         },
         {
           "id": "bnf",
+          "icon": "nutrition",
           "label": "BNF",
           "tooltip": "Recipes whose nutrients fall within BNF margins.",
           "value": {
@@ -217,6 +219,7 @@
         },
         {
           "id": "plant-based",
+          "icon": "eco",
           "label": "Plant-based",
           "tooltip": "Vegan recipes, against the company target.",
           "value": {
@@ -236,6 +239,7 @@
         },
         {
           "id": "impact-areas",
+          "icon": "spa",
           "label": "Impact areas",
           "tooltip": "The impact tag used on the most recipes. A recipe can carry several tags.",
           "value": {
@@ -253,6 +257,7 @@
         },
         {
           "id": "beans-is-how",
+          "icon": "campaign",
           "label": "Beans is How",
           "tooltip": "Recipes in the Beans is How campaign and their share of the library.",
           "value": {
@@ -474,6 +479,7 @@
       "insights": [
         {
           "id": "top-converting",
+          "icon": "trending_up",
           "label": "Top converting",
           "tooltip": "The term (20+ searches) most likely to lead to a recipe being opened.",
           "value": {
@@ -492,6 +498,7 @@
         },
         {
           "id": "worst-converting",
+          "icon": "trending_down",
           "label": "Worst converting",
           "tooltip": "The term (20+ searches) least likely to lead to a recipe being opened.",
           "value": {
@@ -510,6 +517,7 @@
         },
         {
           "id": "trending",
+          "icon": "local_fire_department",
           "label": "Trending",
           "tooltip": "The term with the biggest rise compared with the previous period.",
           "value": {

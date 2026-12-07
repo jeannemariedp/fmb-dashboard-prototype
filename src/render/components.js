@@ -88,21 +88,44 @@ export function unitButton(unit, extra = '') {
   return `<button class="unit-btn${extra}" type="button" data-unit-toggle data-tip="${UI.showAs[otherUnit(unit)]}" aria-label="${UI.showAs[otherUnit(unit)]}">${UI.unitSymbol[unit]}</button>`;
 }
 
+// Top-right slot (spec §5.3): the recipe image or expert avatar where the
+// card has one, otherwise its icon in a pale circle.
+const FALLBACK_CARD_ICON = 'query_stats';
+
+function cardMedia(card) {
+  if (card.image === 'recipe') return '<span class="media media-recipe" aria-hidden="true"></span>';
+  if (card.image === 'avatar') return '<span class="media media-avatar" aria-hidden="true"></span>';
+  return `<span class="media media-icon" aria-hidden="true">${icon(card.icon) || icon(FALLBACK_CARD_ICON)}</span>`;
+}
+
+// Keeps the chevron with the last word, so it never wraps onto a line alone
+function ctaLabel(text) {
+  const i = text.lastIndexOf(' ');
+  const head = i < 0 ? '' : `${esc(text.slice(0, i))} `;
+  return `${head}<span class="nowrap">${esc(text.slice(i + 1))}${icon('chevron_right')}</span>`;
+}
+
 export function insightCard(card) {
   const u = card.defaultUnit;
-  const thumb = card.image ? `<span class="thumb${card.image === 'avatar' ? ' thumb-avatar' : ''}" aria-hidden="true"></span>` : '';
   return `
     <article class="insight" data-unit="${u}" aria-label="${esc(card.label)}">
-      <div class="insight-head">${labelTip(card.label, card.tooltip)}</div>
-      <div class="insight-subject"><span>${esc(card.subject)}</span>${thumb}</div>
-      <div class="insight-value">
-        <span class="insight-number" data-number="${esc(card.value.number)}" data-percent="${esc(card.value.percent)}">${esc(card.value[u])}</span>
-        ${unitButton(u)}
+      <div class="insight-top">
+        <div class="insight-titles">
+          ${labelTip(card.label, card.tooltip)}
+          <p class="insight-subject">${esc(card.subject)}</p>
+        </div>
+        ${cardMedia(card)}
       </div>
-      <p class="insight-meta"><span data-number="${esc(card.meta.number)}" data-percent="${esc(card.meta.percent)}">${esc(card.meta[u])}</span>${card.delta ? ` <span class="delta ${tone(card.delta)}">${esc(card.delta)}</span>` : ''}</p>
+      <div class="insight-figure">
+        <div class="insight-value">
+          <span class="insight-number" data-number="${esc(card.value.number)}" data-percent="${esc(card.value.percent)}">${esc(card.value[u])}</span>
+          ${unitButton(u)}
+        </div>
+        <p class="insight-meta"><span data-number="${esc(card.meta.number)}" data-percent="${esc(card.meta.percent)}">${esc(card.meta[u])}</span>${card.delta ? ` <span class="delta ${tone(card.delta)}">${esc(card.delta)}</span>` : ''}</p>
+      </div>
       ${card.tag ? `<div><span class="badge badge-warning">${esc(card.tag)}</span></div>` : ''}
       <div class="insight-spacer"></div>
-      <button class="btn btn-link insight-cta" type="button" data-drawer="${esc(card.drawer)}">${esc(card.cta)} ${icon('chevron_right')}</button>
+      <button class="btn btn-link insight-cta" type="button" data-drawer="${esc(card.drawer)}">${ctaLabel(card.cta)}</button>
     </article>`;
 }
 
