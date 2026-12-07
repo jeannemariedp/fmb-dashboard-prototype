@@ -130,7 +130,7 @@ Top to bottom:
 
 | Part | Behaviour |
 |---|---|
-| Top-right slot | Every card has one 36 px slot in its top-right corner, top-aligned with the label. It shows, in order of preference: the **recipe image** (`image: "recipe"`, a rounded placeholder), the **expert avatar** (`image: "avatar"`, round), or, as the fallback, the card's **icon** (`icon`, a Material Symbols name) in a **pale circle** (`--muted` fill, muted icon; not a solid fill like the heading icon). A card with neither falls back to `query_stats`. The label and subject wrap beside it |
+| Top-right slot | Every card has one 36 px slot in its top-right corner, top-aligned with the label. It shows, in order of preference: the **recipe image** (`image: "recipe"`, a rounded placeholder), the **expert avatar** (`image: "avatar"`, round), or, as the fallback, the card's **icon** (`icon`, a Material Symbols name) in a **pale burgundy circle** (`--brand-pale` fill, `--brand` icon; the pale partner of the solid burgundy heading icon). A card with neither falls back to `query_stats`. The label and subject wrap beside it |
 | Label | `label` in a muted colour. **No ⓘ icon and no icon in front of it.** The label itself carries `tooltip`. A **faint dotted underline** at rest shows it has one; on hover or keyboard focus it shows the tooltip and the underline turns **solid** to show it's active (on mobile it opens on tap and closes on the next tap). Esc closes it |
 | Subject | `subject` in Lora, semibold, directly under the label with a tight gap (`--space-1`). Long subjects wrap |
 | Big number | `value.number` or `value.percent`, depending on the unit currently selected. Large and bold, in Lora. **No charts on cards** |

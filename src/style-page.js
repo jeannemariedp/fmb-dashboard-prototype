@@ -95,7 +95,7 @@ function insights(data) {
   return `
     <p class="frame-caption">Recipe popularity · 4 cards: recipe images and an expert avatar in the top-right slot</p>
     <div class="frame frame-pad"><div class="insight-row">${data.dashboards['recipe-popularity'].insights.map(insightCard).join('')}</div></div>
-    <p class="frame-caption">Search findings · 3 cards: no image, so the fallback icon in a pale circle</p>
+    <p class="frame-caption">Search findings · 3 cards: no image, so the fallback icon in a pale burgundy circle</p>
     <div class="frame frame-pad"><div class="insight-row">${data.dashboards['search-findings'].insights.map(insightCard).join('')}</div></div>
     <p class="frame-caption">Recipe loading · 5 cards, the tightest row at 1240 px</p>
     <div class="frame frame-pad"><div class="insight-row">${data.dashboards['recipe-loading'].insights.map(insightCard).join('')}</div></div>`;

@@ -122,7 +122,7 @@
 .media { display: inline-flex; align-items: center; justify-content: center; width: var(--card-media-size); height: var(--card-media-size); flex: none; }
 .media-recipe { border-radius: var(--radius-md); background: var(--accent); border: 1px solid var(--border); }
 .media-avatar { border-radius: var(--radius-full); background: var(--brand); }
-.media-icon { border-radius: var(--radius-full); background: var(--muted); color: var(--muted-foreground-text); font-size: var(--card-media-icon); }
+.media-icon { border-radius: var(--radius-full); background: var(--brand-pale); color: var(--brand); font-size: var(--card-media-icon); }
 
 .unit-btn {
   display: inline-flex; align-items: center; justify-content: center;
