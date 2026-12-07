@@ -103,7 +103,7 @@ The sidebar **matches the cookbook's own side nav**, so the dashboards feel like
 Look (from the cookbook):
 - `--dark` surface, 200 px wide, with the Baxter Storey logo at the top (`meta.logo`, white, 84 px wide). The logo has a text alternative.
 - Each item is a Material Symbols icon and a label in white Lato. Icons: `home`, `search`, `menu_book`, `flatware` (Ingredients), `menu_book` (Listed recipes), `person` (Experts), `spa` (Impact areas); the dashboards use their page icons (`menu_book`, `search`, `favorite`).
-- Group headings are plain labels with a chevron on the right; their items sit at the same indent as the top items.
+- Group headings are toned back to read as headings: small, bold, muted (`--nav-heading`), with a chevron on the right. Their items are indented under them (`--nav-indent`).
 - The current page is a light pill (`--nav-active`, white mixed 16% into `--dark`) with a bold label. Hover is a fainter pill.
 - A hairline divider (`--nav-divider`) under Menus.
 
@@ -207,7 +207,7 @@ From `drawers[<id>]`, top to bottom:
 ### 6.3 Mobile: full-screen modal
 - Opens full screen over the page. Not a bottom sheet.
 - **Fixed top bar**, which stays at the top while scrolling:
-  - a **‹ back** button on the left
+  - a **back** button on the left: a ← arrow (`arrow_back`) in a 44 px `--muted` circle, so it reads clearly as a button
   - next to it, the dashboard name (small, muted) above the insight name (`label` of the card, semibold)
   - a bottom border when the content has scrolled under it (no shadow)
 - **Under the bar:** the same content as desktop, stacked.
@@ -246,7 +246,7 @@ The tracking-gap banner appears on Top converting, Worst converting and Most add
   - **Type:** the dashboard title is an h1 in Lora, and the drawer title an h2 in Lora. Card, chart and section titles are h3/h4 in Lato. Big numbers, action counts, drawer summary numbers and card subjects are in Lora (the design system's "short emphasis lines"). Sentence case throughout.
   - **Heading icons:** the brand heading style, a white icon in a 40 px `--brand` circle (section 5.1).
   - **Buttons:** the card CTA is a text button (`btn-link`); Export CSV is `btn-outline`; the empty-state Close is `btn-primary`. Tags and Showing chips are `.badge` variants.
-  - **Drawer header:** a `--brand` band with a subtle one-hue vertical gradient (the one large brand surface, per the design system's gradient rules), white title and outline Showing tags. The tracking banner sits under it as a pale orange panel.
+  - **Drawer header:** a `--brand` band with a subtle one-hue vertical gradient (the one large brand surface, per the design system's gradient rules), white title and Showing tags on a soft translucent white fill (`--on-brand-soft`), no outline. The tracking banner sits under it as a pale orange panel.
   - **Elevation:** shadows only on the drawer and mobile modal. Insight cards have no hover state (section 5.3). The mobile top bar uses a bottom border, not a shadow.
   - **Icons:** Material Symbols Outlined, inlined SVG.
 - **Text colours for small text (WCAG AA).** Four cookbook colours are below 4.5:1 for small text, so each has a text-only variant, darkened with `--foreground` just enough to pass on `--card`, `--background`, `--muted` and `--accent`:

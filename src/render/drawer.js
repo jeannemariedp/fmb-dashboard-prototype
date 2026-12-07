@@ -48,7 +48,7 @@ export function drawerContent(drawer, ctx) {
     </div>`).join('');
   return `
     <div class="modal-bar">
-      <button class="btn btn-icon modal-back" type="button" data-drawer-close aria-label="${esc(UI.back)}">${icon('chevron_left')}</button>
+      <button class="btn btn-icon modal-back" type="button" data-drawer-close aria-label="${esc(UI.back)}">${icon('arrow_back')}</button>
       <p class="modal-bar-titles">
         <span class="modal-bar-dashboard">${esc(ctx.dashboardTitle)}</span>
         <span class="modal-bar-insight">${esc(ctx.insightLabel)}</span>

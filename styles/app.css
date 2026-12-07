@@ -7,7 +7,7 @@
 .main { padding: var(--page-padding); display: grid; gap: var(--section-gap); align-content: start; min-width: 0; }
 
 /* ---------- Sidebar · matches the cookbook's own side nav ---------- */
-.sidebar { background: var(--dark); color: var(--dark-foreground); padding: var(--space-4) var(--space-3) var(--space-6); }
+.sidebar { background: var(--dark); color: var(--dark-foreground); padding: var(--space-4) var(--space-2) var(--space-6); }
 .sidebar-logo { display: block; width: var(--nav-logo-width); margin: 0 0 var(--space-4) var(--space-3); color: var(--dark-foreground); }
 .sidebar-logo .icon { width: 100%; height: auto; }
 .nav-list, .nav-sub { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
@@ -24,11 +24,13 @@
 .nav-link.is-active { background: var(--nav-active); font-weight: 700; }
 .nav-group { margin-top: var(--space-3); }
 .nav-divider + .nav-group { margin-top: 0; }
-.nav-group-toggle { justify-content: space-between; }
+.nav-group-toggle { justify-content: space-between; color: var(--nav-heading); font-size: var(--nav-heading-size); font-weight: 700; letter-spacing: 0.02em; }
+.nav-group-toggle:hover { color: var(--dark-foreground); }
 .nav-group-toggle .icon { font-size: var(--nav-icon-size); transition: transform 150ms; }
 .nav-group:not(.is-open) .nav-sub { display: none; }
 .nav-group:not(.is-open) .nav-group-toggle .icon { transform: rotate(-90deg); }
-.nav-sub { margin-top: 2px; }
+.nav-sub { margin-top: 2px; padding-left: var(--nav-indent); }
+.nav-sub .nav-link { padding-right: var(--space-2); }
 .nav-divider { height: 1px; margin: var(--space-3) 0 var(--space-1); background: var(--nav-divider); }
 
 /* ---------- Page header ---------- */
@@ -177,7 +179,7 @@
 .drawer-close:focus-visible { outline-color: var(--brand-foreground); }
 .showing { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .showing-label { font-size: var(--text-sm); color: var(--on-brand-muted); margin-right: var(--space-1); }
-.badge-on-brand { border-color: var(--on-brand-border); color: var(--brand-foreground); background: transparent; }
+.badge-on-brand { border-color: transparent; color: var(--brand-foreground); background: var(--on-brand-soft); }
 .drawer-banner { display: flex; gap: var(--space-2); align-items: flex-start; margin: var(--space-5) var(--space-6) 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: color-mix(in srgb, var(--status-warning) 14%, var(--card)); border: 1px solid color-mix(in srgb, var(--status-warning) 45%, var(--card)); font-size: var(--text-sm); }
 .drawer-banner .icon { color: var(--status-warning-text); font-size: 1.125rem; margin-top: 1px; }
 .drawer-body { padding: var(--space-5) var(--space-6) var(--space-6); }
@@ -280,8 +282,9 @@ html.is-locked { overflow: hidden; }
     background: var(--card); border-bottom: 1px solid transparent;
   }
   .drawer.is-scrolled .modal-bar { border-bottom-color: var(--border); }
-  .modal-back { width: var(--tap-target); height: var(--tap-target); font-size: var(--h3-size); color: var(--foreground); }
-  .modal-back:hover { background: var(--muted); }
+  .modal-back { width: var(--tap-target); height: var(--tap-target); font-size: var(--h3-size); color: var(--foreground); background: var(--muted); }
+  .modal-back:hover { background: color-mix(in srgb, var(--muted-foreground) 24%, var(--card)); }
+  .modal-bar { gap: var(--space-3); }
   .modal-bar-titles { display: grid; min-width: 0; line-height: 1.25; }
   .modal-bar-dashboard { font-size: var(--text-xs); color: var(--muted-foreground-text); }
   .modal-bar-insight { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

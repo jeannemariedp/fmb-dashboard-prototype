@@ -148,6 +148,9 @@
   --nav-icon-size: 1.125rem;
   --nav-item-height: 2rem;
   --nav-logo-width: 84px;
+  --nav-indent: var(--space-3);   /* nested items sit in from their group heading */
+  --nav-heading: color-mix(in srgb, var(--dark-foreground) 62%, var(--dark)); /* group headings, toned back (7:1 on --dark) */
+  --nav-heading-size: var(--text-sm);
 
   /* Layout */
   --sidebar-width: 200px;
@@ -172,6 +175,7 @@
   --drawer-band: linear-gradient(180deg, var(--brand), color-mix(in srgb, var(--brand) 78%, var(--dark)));
   --on-brand-muted: color-mix(in srgb, var(--brand-foreground) 82%, transparent);
   --on-brand-border: color-mix(in srgb, var(--brand-foreground) 40%, transparent);
+  --on-brand-soft: color-mix(in srgb, var(--brand-foreground) 16%, transparent); /* Showing tags on the band */
   --on-brand-hover: color-mix(in srgb, var(--brand-foreground) 12%, transparent);
   /* The insight card whose button opened the drawer */
   --opener-ring: var(--primary);

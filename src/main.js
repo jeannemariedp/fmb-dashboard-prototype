@@ -255,7 +255,7 @@ function wireEvents() {
 async function start() {
   [data] = await Promise.all([
     fetch('data/dashboard.json').then((r) => r.json()),
-    loadIcons(['keyboard_arrow_down', 'chevron_right', 'chevron_left', 'close', 'bolt', 'favorite', 'menu_book', 'search', 'home',
+    loadIcons(['keyboard_arrow_down', 'chevron_right', 'arrow_back', 'close', 'bolt', 'favorite', 'menu_book', 'search', 'home',
       'flatware', 'person', 'spa', 'info', 'menu', 'download', 'query_stats']),
     loadIcons(['baxterstorey-logo'], 'assets/'),
   ]);

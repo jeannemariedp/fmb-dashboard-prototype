@@ -110,8 +110,7 @@ p { margin: 0; }
 /* Table: hairline rows, numbers right-aligned, an optional highlighted row */
 .table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .table th, .table td { padding: var(--space-2) var(--space-3); text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
-.table th:first-child, .table td:first-child { text-align: left; padding-left: 0; }
-.table th:last-child, .table td:last-child { padding-right: 0; }
+.table th:first-child, .table td:first-child { text-align: left; }
 .table thead th { font-weight: 700; font-size: var(--text-xs); color: var(--muted-foreground-text); }
 .table tbody th { font-weight: 400; }
 .table tbody tr:last-child > * { border-bottom: 0; }
