@@ -95,7 +95,8 @@ Rules:
 ## 5. Dashboard page
 
 ### 5.1 Header
-- **Left:** a 36 px icon (from the design system), the dashboard title, and the **sub-line** under it in a muted colour. There is **no tooltip** on the page title; the sub-line does that job.
+- **Left:** the page icon, the dashboard title (h1), and the **sub-line** under it in a muted colour. There is **no tooltip** on the page title; the sub-line does that job.
+  - **Page icon:** the brand heading style. A white Material Symbols icon in a **40 px `--brand` (burgundy) circle**, centred on the h1, with the sub-line lined up under the title. Icons: Recipe loading `menu_book`, Search findings `search`, Recipe popularity `favorite`.
 - **Right:** the filters. Recipe loading has the date range only; Search findings and Recipe popularity have region and date range.
 - **No Operational | Leadership switch in the header.** In the product, the view comes from the user's permissions, so it isn't a control on the page. The prototype switches it from the Prototype panel (section 5.6).
 - **Filters:** dropdowns with the values from `meta.regions` and `meta.dateRanges`.
@@ -115,18 +116,20 @@ Rules:
 - **Hover on a bar or point:** shows a tooltip with the value.
 
 ### 5.3 Insight card
-One per item in `insights`, in a single row on desktop.
+One per item in `insights`, in a single row on desktop. Kept uncluttered: no icons, no charts, and one control that opens the drawer.
+
+Top to bottom:
 
 | Part | Behaviour |
 |---|---|
-| Title | `label` in a muted colour, followed by an **ⓘ** that shows `tooltip` on hover and focus (on mobile it opens on tap and closes on the next tap). **No icon** in front of the title |
-| Big number | `value.number` or `value.percent`, depending on the unit currently selected. Large and bold. **No charts on cards** |
-| Unit switch | One small button, to the right of the number, that **shows the unit currently selected** (`#` or `%`). Clicking it swaps to the other unit and swaps the meta line. On hover or focus it shows a tooltip "Show as %" or "Show as #". The starting unit is `defaultUnit`. The choice is kept for the session |
-| Subject | `subject` in semibold. On Recipe popularity there's a small 36 px image to its left: a recipe photo for `image: "recipe"`, or a round avatar for `image: "avatar"` |
+| Label | `label` in a muted colour. **No ⓘ icon and no icon in front of it.** The label itself carries `tooltip`: on hover or keyboard focus it shows the tooltip and **underlines** to show it's active (on mobile it opens on tap and closes on the next tap). Esc closes it |
+| Subject | `subject` in Lora, semibold. On Recipe popularity there's a small 36 px image **right-aligned** on the same row: a rounded recipe photo for `image: "recipe"`, or a round avatar for `image: "avatar"`. The subject leads; long subjects wrap |
+| Big number | `value.number` or `value.percent`, depending on the unit currently selected. Large and bold, in Lora. **No charts on cards** |
+| Unit switch | One small round button, to the right of the number, that **shows the unit currently selected** (`#` or `%`). Clicking it swaps to the other unit and swaps the meta line. On hover or focus it shows a tooltip "Show as %" or "Show as #". The starting unit is `defaultUnit`. The choice is kept for the session |
 | Meta line | `meta[unit]` in a muted colour, then `delta` coloured green (+) or red (−) |
 | Tag | If `tag` is set, a small orange chip (e.g. "Tracking to build", "Target to confirm") |
-| CTA | A full-width outlined button, `cta` followed by ›, e.g. "View monthly downloads ›". It opens the drawer |
-| Whole card | Clickable; opens the same drawer. Hover: `--primary` border (no shadow, per the design system). Visible keyboard focus ring. Enter or Space opens the drawer |
+| Text button | `cta` followed by ›, e.g. "View monthly downloads ›", as a **text button** (`btn-link`), pinned to the bottom of the card so the buttons line up across a row. Underlines on hover; visible focus ring. **It's the only thing that opens the drawer** |
+| Card | **Not clickable** and has no hover state or focus stop of its own. The target is the text button |
 
 ### 5.4 Needs action (Operational view only)
 - **Section heading:** an icon followed by "Needs action". This is the only icon in the section.
@@ -173,8 +176,8 @@ From `drawers[<id>]`, top to bottom:
 
 ### 6.2 Desktop: wide drawer from the right
 - **Size:** 760 px wide, full height. The page behind is dimmed by a scrim.
-- **Clicked card:** keeps an accent outline while its drawer is open.
-- **Closing:** ×, Esc, a click on the scrim, or the browser back button. Focus goes back to the card that opened the drawer.
+- **Opening card:** the card whose button opened the drawer keeps an accent outline while the drawer is open.
+- **Closing:** ×, Esc, a click on the scrim, or the browser back button. Focus goes back to the card button that opened the drawer.
 - **Focus:** stays trapped inside the drawer while it's open.
 - **Animation:** the drawer slides in from the right (200–250 ms) and the scrim fades in. Respect `prefers-reduced-motion`.
 
@@ -213,40 +216,42 @@ The tracking-gap banner appears on Top converting, Worst converting and Most add
 
 ## 8. Look and feel
 
-- Use **`docs/design-system.md`** (the cookbook's own brand and design system). All colours, type, spacing, radii and icons come from there, as its semantic tokens in `styles/tokens.css`, with shared component classes in `styles/ui.css`. The dashboard should feel like part of the cookbook, not a separate BI tool.
-- **Key choices from the design system:**
-  - Sidebar uses the `--dark` surface, like the cookbook's side nav. Page canvas is `--background`; cards are `--card`.
-  - Dashboard title is an h1 in Lora. Card, chart and drawer section titles are h3/h4 in Lato. Sentence case throughout.
-  - Buttons: the card CTA is `btn-outline-primary`; Export CSV is `btn-outline`; the empty-state Close is `btn-primary`. Tags and Showing chips are `.badge` variants.
-  - Shadows only on the drawer and mobile modal. Card hover is a `--primary` border, not a shadow. The mobile top bar uses a bottom border, not a shadow.
-  - Icons: Material Symbols Outlined, inlined SVG.
-- **Before building the screens,** make a style page (`style.html`) with 2–3 directions. Each direction shows:
-  - one insight card
-  - one action card
-  - one drawer header with Showing tags
-  - one chart
-  - the sidebar nav
-  - the # / % button and a tooltip
+- Use **`docs/design-system.md`** (the cookbook's own brand and design system). All colours, type, spacing, radii and icons come from there, as its semantic tokens in `styles/tokens.css`, with shared component classes in `styles/ui.css` and the dashboard components in `styles/app.css`. The dashboard should feel like part of the cookbook, not a separate BI tool.
+- **Direction: Editorial** (picked from three on `style.html`, 7 Dec 2026). Story-led, like the cookbook's own pages: spacious cards, Lora for the moments that matter, charts that label what matters instead of drawing a grid. `style.html` now shows Editorial only, one numbered section per part, and is the reference for the look and feel.
+- **Key choices:**
+  - **Surfaces:** the sidebar uses the `--dark` surface, like the cookbook's side nav. Page canvas is `--background`; cards are `--card`. The current nav item is a `--brand` pill.
+  - **Type:** the dashboard title is an h1 in Lora, and the drawer title an h2 in Lora. Card, chart and section titles are h3/h4 in Lato. Big numbers, action counts, drawer summary numbers and card subjects are in Lora (the design system's "short emphasis lines"). Sentence case throughout.
+  - **Heading icons:** the brand heading style, a white icon in a 40 px `--brand` circle (section 5.1).
+  - **Buttons:** the card CTA is a text button (`btn-link`); Export CSV is `btn-outline`; the empty-state Close is `btn-primary`. Tags and Showing chips are `.badge` variants.
+  - **Drawer header:** a `--brand` band with a subtle one-hue vertical gradient (the one large brand surface, per the design system's gradient rules), white title and outline Showing tags. The tracking banner sits under it as a pale orange panel.
+  - **Elevation:** shadows only on the drawer and mobile modal. Insight cards have no hover state (section 5.3). The mobile top bar uses a bottom border, not a shadow.
+  - **Icons:** Material Symbols Outlined, inlined SVG.
+- **Text colours for small text (WCAG AA).** Four cookbook colours are below 4.5:1 for small text, so each has a text-only variant, darkened with `--foreground` just enough to pass on `--card`, `--background`, `--muted` and `--accent`:
+  - `--muted-foreground-text` (#706a66): labels, meta lines, sub-lines, legends, chart labels
+  - `--primary-text` (#077872): text buttons, "View all", row actions, chart callouts
+  - `--status-success-text` (#0c7a50): + deltas and notes
+  - `--status-warning-text` (#985d21): warning text, e.g. no-result terms, "Fail" in tables
 
-  All directions stay inside the design system: same tokens and type. They differ in density, card layout and chart treatment.
-
-  Pick one direction with the designer, then build.
+  Use them **only for small text and chart labels**. Fills, borders, icons, chart marks and big numbers keep the cookbook values. `--destructive` already passes and has no variant. Tags keep dark text on the orange fill.
 - **Chart colour roles used in the data, mapped to tokens:**
   - `accent` → `--primary` (teal): the highlighted series
   - `neutral` → `--muted` / `--border`: grey bars
   - `muted` → `--muted-foreground`: comparison and dashed lines
   - `warning` → `--status-warning`: no results, worse-than-average, tracking gaps
   - `series-2` → `--secondary` (dark teal), `series-3` → `--brand` (burgundy): extra lines
-  - Deltas: `+` uses `--status-success`, `−` uses `--destructive`
+  - Chart labels and axis text use `--muted-foreground-text`; the latest-value callout uses `--primary-text`
+  - Deltas: `+` uses `--status-success-text`, `−` uses `--destructive`
   - For Category mix, use an 11-step scale: teal shades (mixes of `--primary` and `--secondary` with `--card`), then greys, darkest to lightest. Don't add new hues.
+- **Chart treatment (Editorial):** wide bars with rounded tops, no grid or y axis; direct labels for the peak, the low and the latest value, and the comparison line's latest value. Every chart keeps its tooltip and text alternative (section 9).
 - **Icons:** only on the page title and the "Needs action" heading. Not on chart titles, insight cards or action cards.
-- **Images:** recipe images on Recipe popularity are small (36 px), rounded placeholders.
+- **Images:** recipe images on Recipe popularity are small (36 px), rounded placeholders, right-aligned beside the subject.
+- **Prototype panel:** uses its own neutral `--proto-*` tokens and the system font, so it never reads as part of the cookbook (section 5.6).
 
 ## 9. Accessibility (minimum)
 
 - **Keyboard and focus:**
   - Everything clickable works with the keyboard and shows a visible focus ring.
-  - Drawers and modals trap focus and return it to the card that opened them.
+  - Drawers and modals trap focus and return it to the card button that opened them.
 - **Tooltips:** open on focus as well as hover, and close with Esc.
 - **Colour:**
   - Colour is never the only signal: deltas keep their + or − sign, and no-result terms are listed in the drawer table.
@@ -306,8 +311,8 @@ These go onto a separate FigJam page, "Prototype v1 · screenshots". Re-run the 
 ## 13. Done when
 
 - [ ] All 3 dashboards render from `dashboard.json` at desktop, tablet and mobile widths
-- [ ] All 12 insight cards open their drawer (desktop) or full-screen modal (mobile), from the card and from its button
-- [ ] Drawer URLs can be shared; back, Esc and × close them; focus returns to the card
+- [ ] All 12 insight cards open their drawer (desktop) or full-screen modal (mobile) from their text button
+- [ ] Drawer URLs can be shared; back, Esc and × close them; focus returns to the card's button
 - [ ] The # / % button swaps the number and meta line on every card
 - [ ] The header has no view switch, on desktop or mobile
 - [ ] The Prototype panel's View switch hides and shows Needs action, and `?view=leadership` opens the Leadership view
