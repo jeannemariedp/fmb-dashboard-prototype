@@ -81,6 +81,10 @@ export function infoButton(label, tip) {
   return `<button class="info-btn" type="button" data-tip="${esc(tip)}" aria-label="${UI.aboutPrefix} ${esc(label)}">${icon('info')}</button>`;
 }
 
+export function labelTip(label, tip, extra = '') {
+  return `<button class="label-tip${extra}" type="button" data-tip="${esc(tip)}">${esc(label)}</button>`;
+}
+
 export function unitButton(unit, extra = '') {
   return `<button class="unit-btn${extra}" type="button" data-unit-toggle data-tip="${UI.showAs[otherUnit(unit)]}" aria-label="${UI.showAs[otherUnit(unit)]}">${UI.unitSymbol[unit]}</button>`;
 }
@@ -89,9 +93,9 @@ export function insightCard(card) {
   const u = card.defaultUnit;
   const thumb = card.image ? `<span class="thumb${card.image === 'avatar' ? ' thumb-avatar' : ''}" aria-hidden="true"></span>` : '';
   return `
-    <article class="insight" tabindex="0" data-unit="${u}" aria-label="${esc(card.label)}: ${esc(card.cta)}">
-      <div class="insight-head"><span class="insight-label">${esc(card.label)}</span>${infoButton(card.label, card.tooltip)}</div>
-      <div class="insight-subject">${thumb}<span>${esc(card.subject)}</span></div>
+    <article class="insight" data-unit="${u}" aria-label="${esc(card.label)}">
+      <div class="insight-head">${labelTip(card.label, card.tooltip)}</div>
+      <div class="insight-subject"><span>${esc(card.subject)}</span>${thumb}</div>
       <div class="insight-value">
         <span class="insight-number" data-number="${esc(card.value.number)}" data-percent="${esc(card.value.percent)}">${esc(card.value[u])}</span>
         ${unitButton(u)}
@@ -99,7 +103,7 @@ export function insightCard(card) {
       <p class="insight-meta"><span data-number="${esc(card.meta.number)}" data-percent="${esc(card.meta.percent)}">${esc(card.meta[u])}</span>${card.delta ? ` <span class="delta ${tone(card.delta)}">${esc(card.delta)}</span>` : ''}</p>
       ${card.tag ? `<div><span class="badge badge-warning">${esc(card.tag)}</span></div>` : ''}
       <div class="insight-spacer"></div>
-      <button class="btn btn-outline-primary btn-block insight-cta" type="button">${esc(card.cta)} ${icon('chevron_right')}</button>
+      <button class="btn btn-link insight-cta" type="button" data-drawer="${esc(card.drawer)}">${esc(card.cta)} ${icon('chevron_right')}</button>
     </article>`;
 }
 

@@ -59,6 +59,6 @@
 .pinned-wrap { position: relative; display: inline-flex; }
 .tip.is-pinned { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; }
 .tip.is-pinned.is-wide { white-space: normal; width: 240px; }
-.mini-card { display: block; width: 100%; height: var(--space-12); border-radius: var(--card-radius); border: 1px solid var(--border); background: var(--card); }
-.mini-card.is-hover { border-color: var(--primary); }
-.mini-card.is-focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+.tip.is-pinned.is-left { left: 0; transform: none; }
+.btn-link.is-hover { color: var(--secondary); text-decoration: underline; }
+.btn-link.is-focus { outline: 2px solid var(--ring); outline-offset: 2px; }

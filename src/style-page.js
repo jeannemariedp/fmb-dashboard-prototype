@@ -3,7 +3,7 @@
 
 import { loadIcons, icon } from './icons.js';
 import {
-  UI, esc, otherUnit, sidebar, pageHeader, infoButton, unitButton,
+  UI, esc, otherUnit, sidebar, pageHeader, labelTip, unitButton,
   insightCard, actionRow, needsAction, heroCard, drawerHeader,
 } from './render/components.js';
 
@@ -124,10 +124,9 @@ function states(data) {
         </div>
       </div>
       <div class="state">
-        <span class="state-caption">ⓘ tooltip on a card title</span>
+        <span class="state-caption">Card label, hover or focus: underline and tooltip</span>
         <div class="state-demo">
-          <span class="insight-label">${esc(card.label)}</span>
-          <span class="pinned-wrap">${infoButton(card.label, card.tooltip)}<span class="tip is-pinned is-wide" role="tooltip">${esc(card.tooltip)}</span></span>
+          <span class="pinned-wrap">${labelTip(card.label, card.tooltip, ' is-active')}<span class="tip is-pinned is-wide is-left" role="tooltip">${esc(card.tooltip)}</span></span>
         </div>
       </div>
       <div class="state">
@@ -139,12 +138,12 @@ function states(data) {
         <div class="state-demo state-row">${actionRow(action.rows[0], action.rowAction, ' is-hover')}</div>
       </div>
       <div class="state">
-        <span class="state-caption">Card hover: --primary border, no shadow</span>
-        <div class="state-demo"><span class="mini-card is-hover"></span></div>
+        <span class="state-caption">Card text button, hover</span>
+        <div class="state-demo"><span class="btn btn-link is-hover">${esc(card.cta)} ${icon('chevron_right')}</span></div>
       </div>
       <div class="state">
-        <span class="state-caption">Keyboard focus: --ring outline</span>
-        <div class="state-demo"><span class="mini-card is-focus"></span></div>
+        <span class="state-caption">Card text button, keyboard focus (--ring)</span>
+        <div class="state-demo"><span class="btn btn-link is-focus">${esc(card.cta)} ${icon('chevron_right')}</span></div>
       </div>
     </div>`;
 }
@@ -249,17 +248,11 @@ function wireInteractions() {
       view.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === view)));
       return;
     }
-    if (e.target.closest('.info-btn, .states, select')) return;
+    if (e.target.closest('.info-btn, .label-tip, .states, select')) return;
     const link = e.target.closest('a[href^="#"]');
     if (link) { e.preventDefault(); if (link.matches('[data-not-built]')) say('Not in this prototype'); return; }
-    if (e.target.closest('.insight')) say('Opens the insight drawer (step 2)');
+    if (e.target.closest('[data-drawer]')) say('Opens the insight drawer (step 2)');
     else if (e.target.closest('.action-row')) say('Would open the recipe editor');
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.target.classList?.contains('insight') && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      say('Opens the insight drawer (step 2)');
-    }
   });
 }
 

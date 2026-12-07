@@ -45,6 +45,8 @@ p { margin: 0; }
 .btn-outline-primary { border-color: var(--primary); background: var(--card); color: var(--primary-text); }
 .btn-outline-primary:hover { background: var(--accent); color: var(--secondary); border-color: var(--secondary); }
 .btn-ghost:hover { background: var(--muted); }
+.btn-link { height: auto; min-height: 2rem; padding: var(--space-1) 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--primary-text); text-underline-offset: 3px; }
+.btn-link:hover { color: var(--secondary); text-decoration: underline; }
 .btn-destructive { background: var(--destructive); color: var(--destructive-foreground); }
 .btn-sm { height: 2rem; padding: 0 var(--space-3); font-size: var(--text-xs); }
 .btn-lg { height: 2.75rem; padding: 0 var(--space-6); font-size: var(--text-base); }
