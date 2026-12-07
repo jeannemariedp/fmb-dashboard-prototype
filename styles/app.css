@@ -28,8 +28,13 @@
 
 /* ---------- Page header ---------- */
 .page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-4) var(--space-6); }
-.page-head { display: flex; gap: var(--space-3); align-items: flex-start; }
-.page-icon { font-size: 36px; color: var(--primary); line-height: 1; display: inline-flex; }
+.page-head { display: grid; grid-template-columns: var(--heading-icon-size) 1fr; column-gap: var(--space-4); align-items: center; }
+.page-head .page-subline { grid-column: 2; }
+.heading-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--heading-icon-size); height: var(--heading-icon-size); border-radius: var(--radius-full);
+  background: var(--brand); color: var(--brand-foreground); font-size: var(--heading-icon-glyph);
+}
 .page-subline { color: var(--muted-foreground-text); margin-top: var(--space-1); }
 .page-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 

@@ -66,8 +66,9 @@ export function pageHeader(meta, route, dash, view = 'Operational') {
   return `
     <header class="page-header">
       <div class="page-head">
-        <span class="page-icon">${icon(PAGE_ICON[route])}</span>
-        <div><h1>${esc(dash.title)}</h1><p class="page-subline">${esc(dash.subline)}</p></div>
+        <span class="heading-icon" aria-hidden="true">${icon(PAGE_ICON[route])}</span>
+        <h1>${esc(dash.title)}</h1>
+        <p class="page-subline">${esc(dash.subline)}</p>
       </div>
       <div class="page-controls">
         <div class="view-switch" role="group" aria-label="${UI.view}">${views}</div>

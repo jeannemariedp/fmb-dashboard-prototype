@@ -112,6 +112,10 @@
   --nav-item-padding-y: var(--space-2);
   --row-padding-y: var(--space-3);
 
+  /* Heading icon: brand treatment, a white icon in a burgundy circle */
+  --heading-icon-size: 40px;
+  --heading-icon-glyph: 1.375rem;
+
   /* Layout */
   --sidebar-width: 200px;
   --drawer-width: 760px;
