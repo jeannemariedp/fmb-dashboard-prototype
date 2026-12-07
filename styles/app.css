@@ -253,6 +253,8 @@ html.is-locked { overflow: hidden; }
   .nav-scrim.is-shown { opacity: 1; }
 
   .app .insight-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The nav panel is used by touch: 44 px rows */
+  .app .nav-link { min-height: var(--tap-target); }
 }
 
 /* ---------- Mobile (below 768 px) ---------- */
@@ -263,7 +265,14 @@ html.is-locked { overflow: hidden; }
   /* Filters become chips on one row */
   .app .page-controls { flex-wrap: nowrap; gap: var(--space-2); }
   .app .filter-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .app .filter-control .select { border-radius: var(--radius-full); padding-left: var(--space-4); font-weight: 700; }
+  /* 16 px stops iOS zooming in when a filter is tapped; 44 px touch height */
+  .app .filter-control .select { height: var(--tap-target); border-radius: var(--radius-full); padding-left: var(--space-4); font-size: var(--text-base); font-weight: 700; }
+  /* Touch targets: at least 44 px tall, with the extra space taken back by
+     negative margins so the layout looks the same */
+  .app .insight-cta { min-height: var(--tap-target); padding-block: var(--space-2); margin-block: calc(var(--space-2) * -1); }
+  .app .unit-btn { padding: var(--space-3) var(--space-2); margin: calc(var(--space-3) * -1) calc(var(--space-2) * -1); }
+  .app .insight .label-tip, .app .card-title .label-tip { padding-block: var(--space-3); margin-block: calc(var(--space-3) * -1); }
+  .app .action-viewall { padding-block: var(--space-3); margin-block: calc(var(--space-3) * -1); }
   .app .chart-card { padding: var(--space-4); }
   .app .insight-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .app .action-grid { grid-template-columns: minmax(0, 1fr); }
