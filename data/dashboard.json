@@ -2,6 +2,8 @@
   "_readme": "Sample data for the FMB culinary dashboard prototype. All names and numbers are made up. Copy (titles, sub-lines, tooltips, CTAs) is draft and comes from the FigJam wireframes (Updates page, 7 Dec 2026). Colour values are roles, mapped to tokens from the design system.",
   "meta": {
     "product": "FMB cookbook",
+    "logo": "assets/baxterstorey-logo.svg",
+    "logoAlt": "Baxter Storey",
     "dataComplete": "87%",
     "minimumVolume": 20,
     "regions": [
@@ -41,15 +43,18 @@
     "nav": [
       {
         "label": "Home",
-        "href": "#"
+        "href": "#",
+        "icon": "home"
       },
       {
         "label": "Search",
-        "href": "#"
+        "href": "#",
+        "icon": "search"
       },
       {
         "label": "Menus",
-        "href": "#"
+        "href": "#",
+        "icon": "menu_book"
       },
       {
         "divider": true
@@ -60,33 +65,52 @@
         "children": [
           {
             "label": "Recipe loading",
-            "route": "recipe-loading"
+            "route": "recipe-loading",
+            "icon": "menu_book"
           },
           {
             "label": "Search findings",
-            "route": "search-findings"
+            "route": "search-findings",
+            "icon": "search"
           },
           {
             "label": "Recipe popularity",
-            "route": "recipe-popularity"
+            "route": "recipe-popularity",
+            "icon": "favorite"
           }
         ]
       },
       {
-        "label": "Experts",
-        "href": "#"
+        "label": "Food",
+        "group": true,
+        "children": [
+          {
+            "label": "Ingredients",
+            "href": "#",
+            "icon": "flatware"
+          },
+          {
+            "label": "Listed recipes",
+            "href": "#",
+            "icon": "menu_book"
+          }
+        ]
       },
       {
-        "label": "Impact areas",
-        "href": "#"
-      },
-      {
-        "label": "Ingredients",
-        "href": "#"
-      },
-      {
-        "label": "Listed recipes",
-        "href": "#"
+        "label": "Content",
+        "group": true,
+        "children": [
+          {
+            "label": "Experts",
+            "href": "#",
+            "icon": "person"
+          },
+          {
+            "label": "Impact areas",
+            "href": "#",
+            "icon": "spa"
+          }
+        ]
       }
     ]
   },

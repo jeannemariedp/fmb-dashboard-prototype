@@ -80,16 +80,24 @@ How routing behaves:
 
 ## 4. Navigation (sidebar)
 
-Order and labels come from `meta.nav`:
+The sidebar **matches the cookbook's own side nav**, so the dashboards feel like part of the cookbook, and it keeps the cookbook's **existing menu**, with the Dashboard group added. Order, labels and icons come from `meta.nav`:
 - Home, Search, Menus
 - a divider
-- **Dashboard ▾**, a group that can collapse, with Recipe loading, Search findings and Recipe popularity under it
-- Experts, Impact areas, Ingredients, Listed recipes
+- **Dashboard ▾**: Recipe loading, Search findings, Recipe popularity
+- **Food ▾**: Ingredients, Listed recipes
+- **Content ▾**: Experts, Impact areas
+
+Look (from the cookbook):
+- `--dark` surface, 200 px wide, with the Baxter Storey logo at the top (`meta.logo`, white, 84 px wide). The logo has a text alternative.
+- Each item is a Material Symbols icon and a label in white Lato. Icons: `home`, `search`, `menu_book`, `flatware` (Ingredients), `menu_book` (Listed recipes), `person` (Experts), `spa` (Impact areas); the dashboards use their page icons (`menu_book`, `search`, `favorite`).
+- Group headings are plain labels with a chevron on the right; their items sit at the same indent as the top items.
+- The current page is a light pill (`--nav-active`, white mixed 16% into `--dark`) with a bold label. Hover is a fainter pill.
+- A hairline divider (`--nav-divider`) under Menus.
 
 Rules:
 - Only the three Dashboard pages are live in the prototype. The other items link to `#` and show a small "Not in this prototype" toast.
 - The current dashboard is highlighted.
-- The Dashboard group is open by default.
+- All groups are open by default and can collapse.
 - There's no Settings item.
 
 ## 5. Dashboard page
@@ -220,7 +228,7 @@ The tracking-gap banner appears on Top converting, Worst converting and Most add
 - Use **`docs/design-system.md`** (the cookbook's own brand and design system). All colours, type, spacing, radii and icons come from there, as its semantic tokens in `styles/tokens.css`, with shared component classes in `styles/ui.css` and the dashboard components in `styles/app.css`. The dashboard should feel like part of the cookbook, not a separate BI tool.
 - **Direction: Editorial** (picked from three on `style.html`, 7 Dec 2026). Story-led, like the cookbook's own pages: spacious cards, Lora for the moments that matter, charts that label what matters instead of drawing a grid. `style.html` now shows Editorial only, one numbered section per part, and is the reference for the look and feel.
 - **Key choices:**
-  - **Surfaces:** the sidebar uses the `--dark` surface, like the cookbook's side nav. Page canvas is `--background`; cards are `--card`. The current nav item is a `--brand` pill.
+  - **Surfaces:** the sidebar uses the `--dark` surface, like the cookbook's side nav. Page canvas is `--background`; cards are `--card`. The sidebar matches the cookbook's side nav: logo, icon + label items, collapsible groups, and a light `--nav-active` pill for the current page (section 4).
   - **Type:** the dashboard title is an h1 in Lora, and the drawer title an h2 in Lora. Card, chart and section titles are h3/h4 in Lato. Big numbers, action counts, drawer summary numbers and card subjects are in Lora (the design system's "short emphasis lines"). Sentence case throughout.
   - **Heading icons:** the brand heading style, a white icon in a 40 px `--brand` circle (section 5.1).
   - **Buttons:** the card CTA is a text button (`btn-link`); Export CSV is `btn-outline`; the empty-state Close is `btn-primary`. Tags and Showing chips are `.badge` variants.
@@ -244,7 +252,7 @@ The tracking-gap banner appears on Top converting, Worst converting and Most add
   - Deltas: `+` uses `--status-success-text`, `−` uses `--destructive`
   - For Category mix, use an 11-step scale: teal shades (mixes of `--primary` and `--secondary` with `--card`), then greys, darkest to lightest. Don't add new hues.
 - **Chart treatment (Editorial):** wide bars with rounded tops, no grid or y axis; direct labels for the peak, the low and the latest value, and the comparison line's latest value. Every chart keeps its tooltip and text alternative (section 9).
-- **Icons:** only on the page title and the "Needs action" heading. Not on chart titles, insight cards or action cards.
+- **Icons:** only in the sidebar nav (section 4), on the page title and on the "Needs action" heading. Not on chart titles, insight cards or action cards.
 - **Images:** recipe images on Recipe popularity are small (36 px), rounded placeholders, right-aligned beside the subject.
 - **Prototype panel:** uses its own neutral `--proto-*` tokens and the system font, so it never reads as part of the cookbook (section 5.6).
 
@@ -323,7 +331,7 @@ These go onto a separate FigJam page, "Prototype v1 · screenshots". Re-run the 
 - [ ] Tooltips work on hover, focus and tap
 - [ ] Export CSV downloads the drawer table
 - [ ] The empty state can be reached (Ireland, Last 30 days, Most downloaded), by hand or from the Prototype panel
-- [ ] Nav: Dashboard group collapses; other items show the "Not in this prototype" toast
+- [ ] Nav matches the cookbook's side nav; groups collapse; items outside Dashboard show the "Not in this prototype" toast
 - [ ] No console errors; keyboard-only run-through passes
 - [ ] Screenshot script runs and produces the full set, with the Prototype panel hidden except in its own shot
 - [ ] Published to GitHub Pages and the link works

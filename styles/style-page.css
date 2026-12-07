@@ -25,7 +25,7 @@
 .frame-row { display: flex; gap: var(--space-6); align-items: flex-start; }
 .frame-nav { width: var(--sidebar-width); flex: none; }
 .frame-row .frame { margin-top: 0; }
-.frame-nav .sidebar { min-height: 560px; }
+.frame-nav .sidebar { min-height: 640px; }
 .frame-notes { display: grid; gap: var(--space-2); max-width: 360px; font-size: var(--text-sm); }
 .frame-drawer { display: flex; justify-content: flex-end; padding: var(--space-6) 0 0 var(--space-12); background: var(--scrim); }
 .frame-drawer .drawer { border-top-left-radius: var(--radius-lg); overflow: hidden; }

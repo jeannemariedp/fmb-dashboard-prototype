@@ -19,25 +19,30 @@ export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '
 export const tone = (s) => (/^\+/.test(s) ? 'is-up' : /^[−-]/.test(s) ? 'is-down' : '');
 export const otherUnit = (u) => (u === 'number' ? 'percent' : 'number');
 
-export function sidebar(meta, activeRoute, { groupOpen = true } = {}) {
+// Matches the cookbook's side nav: logo, icon + label items, collapsible
+// groups. The structure comes from meta.nav (the cookbook's existing menu,
+// with the Dashboard group added).
+function navItem(item, activeRoute) {
+  const active = item.route && item.route === activeRoute;
+  const href = item.route ? `#/${item.route}` : item.href;
+  return `<li><a class="nav-link${active ? ' is-active' : ''}" href="${href}"${active ? ' aria-current="page"' : ''}${item.route ? '' : ' data-not-built'}>${icon(item.icon)}<span>${esc(item.label)}</span></a></li>`;
+}
+
+export function sidebar(meta, activeRoute, { groupsOpen = true } = {}) {
   const items = meta.nav.map((item) => {
     if (item.divider) return '<li class="nav-divider" role="separator"></li>';
     if (item.group) {
-      const kids = item.children.map((c) => {
-        const active = c.route === activeRoute;
-        return `<li><a class="nav-link nav-child${active ? ' is-active' : ''}" href="#/${c.route}"${active ? ' aria-current="page"' : ''}>${esc(c.label)}</a></li>`;
-      }).join('');
       return `
-        <li class="nav-group${groupOpen ? ' is-open' : ''}">
-          <button class="nav-link nav-group-toggle" type="button" aria-expanded="${groupOpen}">${esc(item.label)} ${icon('keyboard_arrow_down')}</button>
-          <ul class="nav-sub">${kids}</ul>
+        <li class="nav-group${groupsOpen ? ' is-open' : ''}">
+          <button class="nav-link nav-group-toggle" type="button" aria-expanded="${groupsOpen}"><span>${esc(item.label)}</span>${icon('keyboard_arrow_down')}</button>
+          <ul class="nav-sub">${item.children.map((c) => navItem(c, activeRoute)).join('')}</ul>
         </li>`;
     }
-    return `<li><a class="nav-link" href="${item.href}" data-not-built>${esc(item.label)}</a></li>`;
+    return navItem(item, activeRoute);
   }).join('');
   return `
     <nav class="sidebar" aria-label="Main">
-      <p class="sidebar-product">${esc(meta.product)}</p>
+      <a class="sidebar-logo" href="#" data-not-built>${icon('baxterstorey-logo')}<span class="visually-hidden">${esc(meta.logoAlt)} · ${esc(meta.product)}</span></a>
       <ul class="nav-list">${items}</ul>
     </nav>`;
 }

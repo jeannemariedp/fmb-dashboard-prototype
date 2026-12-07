@@ -74,10 +74,10 @@ function sidebars(data) {
   return `
     <div class="frame-row">
       <div class="frame frame-nav">${sidebar(data.meta, 'recipe-popularity')}</div>
-      <div class="frame frame-nav">${sidebar(data.meta, 'recipe-popularity', { groupOpen: false })}</div>
+      <div class="frame frame-nav">${sidebar(data.meta, 'recipe-popularity', { groupsOpen: false })}</div>
       <div class="frame-notes">
-        <p><strong>Left:</strong> Dashboard group open (the default), Recipe popularity current.</p>
-        <p><strong>Right:</strong> group collapsed. Both are live: click Dashboard to toggle. The other items show the “Not in this prototype” toast.</p>
+        <p><strong>Left:</strong> all groups open (the default), Recipe popularity current.</p>
+        <p><strong>Right:</strong> groups collapsed. Both are live: click a group to toggle it. Items outside the Dashboard group show the “Not in this prototype” toast.</p>
       </div>
     </div>`;
 }
@@ -275,7 +275,8 @@ function wirePrototypePanel(meta, scope) {
 async function start() {
   const [data] = await Promise.all([
     fetch('data/dashboard.json').then((r) => r.json()),
-    loadIcons(['info', 'keyboard_arrow_down', 'chevron_right', 'close', 'assignment_late', 'favorite', 'menu_book', 'search']),
+    loadIcons(['keyboard_arrow_down', 'chevron_right', 'close', 'assignment_late', 'favorite', 'menu_book', 'search', 'home', 'flatware', 'person', 'spa', 'info']),
+    loadIcons(['baxterstorey-logo'], 'assets/'),
   ]);
   document.querySelectorAll('[data-section]').forEach((slot) => {
     slot.innerHTML = SECTIONS[slot.dataset.section](data);

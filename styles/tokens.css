@@ -128,6 +128,15 @@
   --proto-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --proto-z: 1000;
 
+  /* Sidebar · matches the cookbook's own side nav */
+  --nav-active: color-mix(in srgb, var(--dark-foreground) 16%, var(--dark));
+  --nav-hover: color-mix(in srgb, var(--dark-foreground) 8%, var(--dark));
+  --nav-divider: color-mix(in srgb, var(--dark-foreground) 14%, var(--dark));
+  --nav-font-size: 0.9375rem;
+  --nav-icon-size: 1.125rem;
+  --nav-item-height: 2rem;
+  --nav-logo-width: 84px;
+
   /* Layout */
   --sidebar-width: 200px;
   --drawer-width: 760px;
