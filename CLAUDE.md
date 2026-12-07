@@ -1,0 +1,39 @@
+# CLAUDE.md · FMB culinary dashboard prototype
+
+## What this repo is
+A clickable prototype of the culinary reporting dashboard for BaxterStorey's FMB (Feed Me Baxter) cookbook. It has three dashboards (Recipe loading, Search findings, Recipe popularity), and each insight card opens a drawer with the wider data behind it. The prototype is used in review sessions with the client. It uses **sample data only**; nothing connects to a real system.
+
+## Read first
+1. `docs/spec.md`: what to build, screen by screen, with the behaviour and the "done when" list. **This is the source of truth.**
+2. `data/dashboard.json`: every number and every piece of copy (titles, sub-lines, tooltips, button labels, table rows). Don't put numbers or copy in the code.
+3. `docs/brand.md` and `docs/design-system.md`: the look and feel (colours, type, spacing, icons). If either is missing, stop and ask the designer for them; don't invent a brand.
+
+Reference: the low-fi wireframes are on the FigJam board "Reporting", page "Wireframes • 1 Dec [Updates]" (desktop and mobile lanes). If the spec and the wireframes disagree, follow the spec and mention the difference.
+
+## How we work, in order
+1. **Look & feel first.** Build `style.html` with 2–3 directions from the brand and design system docs (spec §8). Show them, wait for a pick, then set the tokens in `styles/tokens.css`.
+2. **Build the desktop dashboards**, then the drawers, then the toggles, tooltips and states.
+3. **Build tablet and mobile** (spec §3.2–3.3, §6.3).
+4. **Check against "done when"** (spec §13). Run the screenshot script (spec §12).
+5. **Publish to GitHub Pages** and share the link.
+
+Keep changes small and show progress often. After each step, tell the designer what changed and what to look at.
+
+## Rules
+- **Stack:** plain HTML, CSS and JS (ES modules). No build step, no framework, so GitHub Pages can serve the repo as it is.
+- **Data and copy:** all numbers and copy come from `data/dashboard.json`. If copy needs to change, change it there.
+- **Styling:** colours, spacing and type only come from CSS custom properties in `styles/tokens.css`. No raw hex values elsewhere.
+- **Drawers are read-only.** They show the filters already applied and never offer filtering, comparing or a week/month switch. The one exception is the Bar/Donut switch on Category mix.
+- **Insight cards:** no charts on the cards, and no icon in front of card, chart or action-card titles. Icons only go on page titles and the "Needs action" heading.
+- **Mobile:** drawers become **full-screen modals with a fixed top bar and a ‹ back button**, not bottom sheets.
+- **Accessibility:** keyboard access, focus rings and focus trapping in drawers are part of "done", not extras (spec §9).
+- **Public repo:** it's public, so keep it to sample data and design files. No client documents, names of real people or anything confidential.
+- **Language:** UK English in all copy (e.g. "colour", "categorise").
+
+## Commands
+- **Run locally:** `npx serve .` (or `python3 -m http.server`), then open `http://localhost:3000/#/recipe-loading`
+- **Screenshots:** `node scripts/screenshots.mjs`, which writes to `screenshots/` (spec §12)
+- **Publish:** push to `main`. Pages serves from `main` / root.
+
+## Open questions
+These are listed in spec §11 with the default to build. Build the default, and say so when you show the result.

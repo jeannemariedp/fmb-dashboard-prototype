@@ -1,0 +1,2500 @@
+{
+  "_readme": "Sample data for the FMB culinary dashboard prototype. All names and numbers are made up. Copy (titles, sub-lines, tooltips, CTAs) is draft and comes from the FigJam wireframes (Updates page, 7 Dec 2026). Colour values are roles, mapped to tokens from the design system.",
+  "meta": {
+    "product": "FMB cookbook",
+    "dataComplete": "87%",
+    "minimumVolume": 20,
+    "regions": [
+      "All regions",
+      "London",
+      "South East",
+      "Midlands",
+      "North",
+      "Scotland",
+      "Ireland"
+    ],
+    "dateRanges": [
+      "Last 30 days",
+      "Last 90 days",
+      "Last 12 months"
+    ],
+    "views": [
+      "Operational",
+      "Leadership"
+    ],
+    "nav": [
+      {
+        "label": "Home",
+        "href": "#"
+      },
+      {
+        "label": "Search",
+        "href": "#"
+      },
+      {
+        "label": "Menus",
+        "href": "#"
+      },
+      {
+        "divider": true
+      },
+      {
+        "label": "Dashboard",
+        "group": true,
+        "children": [
+          {
+            "label": "Recipe loading",
+            "route": "recipe-loading"
+          },
+          {
+            "label": "Search findings",
+            "route": "search-findings"
+          },
+          {
+            "label": "Recipe popularity",
+            "route": "recipe-popularity"
+          }
+        ]
+      },
+      {
+        "label": "Experts",
+        "href": "#"
+      },
+      {
+        "label": "Impact areas",
+        "href": "#"
+      },
+      {
+        "label": "Ingredients",
+        "href": "#"
+      },
+      {
+        "label": "Listed recipes",
+        "href": "#"
+      }
+    ]
+  },
+  "dashboards": {
+    "recipe-loading": {
+      "title": "Recipe loading",
+      "subline": "How the recipe library is growing",
+      "filters": {
+        "date": "Last 12 months"
+      },
+      "hero": {
+        "title": "Recipes loaded over time",
+        "tooltip": "Bars show recipes added each month. The line is the running total in the library.",
+        "chart": {
+          "type": "bars+line",
+          "x": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+          ],
+          "bars": {
+            "name": "Loaded per month",
+            "values": [
+              12,
+              18,
+              15,
+              22,
+              20,
+              25,
+              19,
+              14,
+              21,
+              28,
+              30,
+              26
+            ],
+            "color": "neutral"
+          },
+          "line": {
+            "name": "Total in library",
+            "values": [
+              12,
+              30,
+              45,
+              67,
+              87,
+              112,
+              131,
+              145,
+              166,
+              194,
+              224,
+              250
+            ],
+            "color": "accent",
+            "axis": "right"
+          }
+        }
+      },
+      "insights": [
+        {
+          "id": "category-mix",
+          "label": "Category mix",
+          "tooltip": "How complete recipes split across the 11 categories. Shows the largest one.",
+          "value": {
+            "number": "85",
+            "percent": "34%"
+          },
+          "defaultUnit": "percent",
+          "subject": "Mains",
+          "meta": {
+            "number": "recipes · largest of 11",
+            "percent": "of library · largest of 11"
+          },
+          "cta": "View categories",
+          "drawer": "category-mix"
+        },
+        {
+          "id": "bnf",
+          "label": "BNF",
+          "tooltip": "Recipes whose nutrients fall within BNF margins.",
+          "value": {
+            "number": "180",
+            "percent": "72%"
+          },
+          "defaultUnit": "percent",
+          "subject": "Within margins",
+          "meta": {
+            "number": "of 250 recipes",
+            "percent": "of 250 recipes"
+          },
+          "cta": "View BNF by recipe",
+          "drawer": "bnf",
+          "delta": "+4 pts"
+        },
+        {
+          "id": "plant-based",
+          "label": "Plant-based",
+          "tooltip": "Vegan recipes, against the company target.",
+          "value": {
+            "number": "95",
+            "percent": "38%"
+          },
+          "defaultUnit": "percent",
+          "subject": "Vegan",
+          "meta": {
+            "number": "recipes",
+            "percent": "target 50%"
+          },
+          "cta": "View by category",
+          "drawer": "plant-based",
+          "delta": "+5 pts",
+          "tag": "Target to confirm"
+        },
+        {
+          "id": "impact-areas",
+          "label": "Impact areas",
+          "tooltip": "The impact tag used on the most recipes. A recipe can carry several tags.",
+          "value": {
+            "number": "64",
+            "percent": "26%"
+          },
+          "defaultUnit": "number",
+          "subject": "Gut health",
+          "meta": {
+            "number": "recipes tagged",
+            "percent": "of library"
+          },
+          "cta": "View all areas",
+          "drawer": "impact-areas"
+        },
+        {
+          "id": "beans-is-how",
+          "label": "Beans is How",
+          "tooltip": "Recipes in the Beans is How campaign and their share of the library.",
+          "value": {
+            "number": "7",
+            "percent": "3%"
+          },
+          "defaultUnit": "number",
+          "subject": "Campaign recipes",
+          "meta": {
+            "number": "recipes",
+            "percent": "of library"
+          },
+          "cta": "View campaign",
+          "drawer": "beans-is-how"
+        }
+      ],
+      "actions": [
+        {
+          "id": "incomplete",
+          "label": "Incomplete recipes",
+          "count": "13 of 50",
+          "viewAll": "View all 13",
+          "rowAction": "Complete recipe",
+          "rows": [
+            {
+              "name": "Jackfruit bao",
+              "detail": "No BNF data",
+              "age": "New"
+            },
+            {
+              "name": "Squash & feta galette",
+              "detail": "No photo",
+              "age": "12 days"
+            },
+            {
+              "name": "Lentil dal",
+              "detail": "No expert",
+              "age": "20 days"
+            }
+          ]
+        },
+        {
+          "id": "no-expert",
+          "label": "No expert",
+          "count": "8 recipes",
+          "viewAll": "View all 8",
+          "rowAction": "Assign expert",
+          "rows": [
+            {
+              "name": "Lentil dal",
+              "detail": "Mains"
+            },
+            {
+              "name": "Kimchi fried rice",
+              "detail": "Mains"
+            },
+            {
+              "name": "Oat & date bar",
+              "detail": "Snacks"
+            }
+          ]
+        }
+      ]
+    },
+    "search-findings": {
+      "title": "Search findings",
+      "subline": "What chefs search for",
+      "filters": {
+        "region": "London",
+        "date": "Last 90 days"
+      },
+      "hero": {
+        "title": "Top search terms",
+        "tooltip": "Each word is a search term. Bigger means more searches; orange means the search found nothing.",
+        "chart": {
+          "type": "wordcloud",
+          "legend": [
+            [
+              "Bigger word = more searches",
+              "neutral"
+            ],
+            [
+              "No results",
+              "warning"
+            ]
+          ],
+          "highlightTop": 3,
+          "mobileLimit": 12,
+          "terms": [
+            {
+              "term": "vegan brunch",
+              "searches": 1420,
+              "noResults": false,
+              "change": "+12%"
+            },
+            {
+              "term": "curry",
+              "searches": 1100,
+              "noResults": false,
+              "change": "+4%"
+            },
+            {
+              "term": "traybake",
+              "searches": 980,
+              "noResults": false,
+              "change": "+140%"
+            },
+            {
+              "term": "chilli",
+              "searches": 860,
+              "noResults": false,
+              "change": "+1%"
+            },
+            {
+              "term": "salad",
+              "searches": 820,
+              "noResults": false,
+              "change": "−32%"
+            },
+            {
+              "term": "high protein",
+              "searches": 720,
+              "noResults": false,
+              "change": "+60%"
+            },
+            {
+              "term": "soup",
+              "searches": 640,
+              "noResults": false,
+              "change": "−6%"
+            },
+            {
+              "term": "one pot",
+              "searches": 620,
+              "noResults": false,
+              "change": "+88%"
+            },
+            {
+              "term": "healthy",
+              "searches": 560,
+              "noResults": false,
+              "change": "+3%"
+            },
+            {
+              "term": "quick lunch",
+              "searches": 410,
+              "noResults": false,
+              "change": "+2%"
+            },
+            {
+              "term": "dessert",
+              "searches": 380,
+              "noResults": false,
+              "change": "−1%"
+            },
+            {
+              "term": "lentil",
+              "searches": 300,
+              "noResults": false,
+              "change": "+9%"
+            },
+            {
+              "term": "pasta bake",
+              "searches": 290,
+              "noResults": false,
+              "change": "+5%"
+            },
+            {
+              "term": "tofu",
+              "searches": 260,
+              "noResults": false,
+              "change": "+11%"
+            },
+            {
+              "term": "jacket potato",
+              "searches": 220,
+              "noResults": false,
+              "change": "0%"
+            },
+            {
+              "term": "pizza",
+              "searches": 200,
+              "noResults": false,
+              "change": "−4%"
+            },
+            {
+              "term": "gluten free cake",
+              "searches": 180,
+              "noResults": true,
+              "change": "+100%"
+            },
+            {
+              "term": "mezze",
+              "searches": 150,
+              "noResults": false,
+              "change": "+7%"
+            },
+            {
+              "term": "ramen",
+              "searches": 140,
+              "noResults": false,
+              "change": "+20%"
+            },
+            {
+              "term": "halal curry",
+              "searches": 64,
+              "noResults": true,
+              "change": "+12%"
+            },
+            {
+              "term": "nut free granola",
+              "searches": 41,
+              "noResults": true,
+              "change": "+5%"
+            }
+          ]
+        }
+      },
+      "insights": [
+        {
+          "id": "top-converting",
+          "label": "Top converting",
+          "tooltip": "The term (20+ searches) most likely to lead to a recipe being opened.",
+          "value": {
+            "number": "909",
+            "percent": "64%"
+          },
+          "defaultUnit": "percent",
+          "subject": "vegan brunch",
+          "meta": {
+            "number": "searches led to a view",
+            "percent": "led to a view"
+          },
+          "cta": "View recipes it led to",
+          "drawer": "top-converting",
+          "delta": "+5 pts"
+        },
+        {
+          "id": "worst-converting",
+          "label": "Worst converting",
+          "tooltip": "The term (20+ searches) least likely to lead to a recipe being opened.",
+          "value": {
+            "number": "51",
+            "percent": "8%"
+          },
+          "defaultUnit": "percent",
+          "subject": "soup",
+          "meta": {
+            "number": "searches led to a view",
+            "percent": "led to a view"
+          },
+          "cta": "View weakest terms",
+          "drawer": "worst-converting",
+          "delta": "−3 pts"
+        },
+        {
+          "id": "trending",
+          "label": "Trending",
+          "tooltip": "The term with the biggest rise compared with the previous period.",
+          "value": {
+            "number": "980",
+            "percent": "+140%"
+          },
+          "defaultUnit": "number",
+          "subject": "traybake",
+          "meta": {
+            "number": "searches",
+            "percent": "vs previous 90 days"
+          },
+          "cta": "View rising terms",
+          "drawer": "trending",
+          "delta": "+140%"
+        }
+      ],
+      "actions": [
+        {
+          "id": "no-results",
+          "label": "Searches with no results",
+          "count": "12 terms",
+          "viewAll": "View all 12",
+          "rowAction": "Add a recipe",
+          "rows": [
+            {
+              "name": "gluten free cake",
+              "detail": "180 searches"
+            },
+            {
+              "name": "halal curry",
+              "detail": "64 searches"
+            },
+            {
+              "name": "nut free granola",
+              "detail": "41 searches"
+            }
+          ]
+        }
+      ]
+    },
+    "recipe-popularity": {
+      "title": "Recipe popularity",
+      "subline": "Which recipes and experts chefs use most",
+      "filters": {
+        "region": "London",
+        "date": "Last 12 months"
+      },
+      "hero": {
+        "title": "Downloads over time",
+        "tooltip": "Downloads per month in the region and period picked. The dashed line is the same period last year.",
+        "chart": {
+          "type": "bars+line",
+          "x": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+          ],
+          "bars": {
+            "name": "Downloads",
+            "values": [
+              2100,
+              1900,
+              1600,
+              1400,
+              1200,
+              1000,
+              900,
+              1100,
+              1500,
+              1900,
+              2400,
+              2800
+            ],
+            "color": "neutral",
+            "highlightLast": true
+          },
+          "line": {
+            "name": "Same period last year",
+            "values": [
+              1800,
+              1700,
+              1500,
+              1300,
+              1100,
+              1000,
+              900,
+              1000,
+              1300,
+              1600,
+              2000,
+              2300
+            ],
+            "color": "muted",
+            "dashed": true
+          }
+        }
+      },
+      "insights": [
+        {
+          "id": "most-downloaded",
+          "label": "Most downloaded",
+          "tooltip": "The recipe downloaded most often. Switch to % to see its share of all downloads.",
+          "value": {
+            "number": "410",
+            "percent": "3.1%"
+          },
+          "defaultUnit": "number",
+          "subject": "Smoky bean chilli",
+          "meta": {
+            "number": "downloads",
+            "percent": "of all downloads"
+          },
+          "cta": "View monthly downloads",
+          "drawer": "most-downloaded",
+          "delta": "+18%",
+          "image": "recipe"
+        },
+        {
+          "id": "most-viewed",
+          "label": "Most viewed",
+          "tooltip": "The recipe opened most often. Compare it with downloads to spot recipes people look at but don't use.",
+          "value": {
+            "number": "820",
+            "percent": "4.2%"
+          },
+          "defaultUnit": "number",
+          "subject": "Miso roast cauliflower",
+          "meta": {
+            "number": "views",
+            "percent": "of all views"
+          },
+          "cta": "View most viewed",
+          "drawer": "most-viewed",
+          "delta": "+24%",
+          "image": "recipe"
+        },
+        {
+          "id": "most-added-to-menus",
+          "label": "Most added to menus",
+          "tooltip": "The recipe added to the most site menus. Sample data until menu tracking is built.",
+          "value": {
+            "number": "12",
+            "percent": "18%"
+          },
+          "defaultUnit": "percent",
+          "subject": "Harissa chicken traybake",
+          "meta": {
+            "number": "menus",
+            "percent": "of menu adds"
+          },
+          "cta": "View sites",
+          "drawer": "most-added-to-menus",
+          "image": "recipe",
+          "tag": "Tracking to build"
+        },
+        {
+          "id": "top-expert",
+          "label": "Top expert",
+          "tooltip": "The expert whose recipes were downloaded most.",
+          "value": {
+            "number": "1,240",
+            "percent": "9%"
+          },
+          "defaultUnit": "number",
+          "subject": "Priya N.",
+          "meta": {
+            "number": "downloads",
+            "percent": "of all downloads"
+          },
+          "cta": "View expert's recipes",
+          "drawer": "top-expert",
+          "delta": "+11%",
+          "image": "avatar"
+        }
+      ],
+      "actions": [
+        {
+          "id": "low-view-to-download",
+          "label": "Low view-to-download",
+          "count": "8 recipes",
+          "viewAll": "View all 8",
+          "rowAction": "Open recipe",
+          "rows": [
+            {
+              "name": "Miso roast cauliflower",
+              "detail": "7%"
+            },
+            {
+              "name": "Jackfruit bao",
+              "detail": "19%"
+            },
+            {
+              "name": "Squash & feta galette",
+              "detail": "21%"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "drawers": {
+    "category-mix": {
+      "title": "Category mix",
+      "subline": "How the library splits across the 11 categories",
+      "showing": [
+        "Last 12 months",
+        "Complete recipes"
+      ],
+      "kpis": [
+        {
+          "label": "Categories",
+          "value": "11"
+        },
+        {
+          "label": "Largest",
+          "value": "Mains 34%",
+          "note": "−2 pts"
+        },
+        {
+          "label": "Smallest",
+          "value": "Sauces 1%"
+        }
+      ],
+      "chart": {
+        "toggle": [
+          "Bar",
+          "Donut"
+        ],
+        "default": "Bar",
+        "bar": {
+          "title": "Recipes loaded per month, by category",
+          "type": "stacked-bars",
+          "x": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+          ],
+          "yMax": 30,
+          "series": [
+            {
+              "name": "Mains",
+              "values": [
+                4.08,
+                6.12,
+                5.1,
+                7.48,
+                6.8,
+                8.5,
+                6.46,
+                4.76,
+                7.14,
+                9.52,
+                10.2,
+                8.84
+              ]
+            },
+            {
+              "name": "Sides",
+              "values": [
+                2.16,
+                3.24,
+                2.7,
+                3.96,
+                3.6,
+                4.5,
+                3.42,
+                2.52,
+                3.78,
+                5.04,
+                5.4,
+                4.68
+              ]
+            },
+            {
+              "name": "Breakfast",
+              "values": [
+                1.68,
+                2.52,
+                2.1,
+                3.08,
+                2.8,
+                3.5,
+                2.66,
+                1.96,
+                2.94,
+                3.92,
+                4.2,
+                3.64
+              ]
+            },
+            {
+              "name": "Soups",
+              "values": [
+                1.44,
+                2.16,
+                1.8,
+                2.64,
+                2.4,
+                3.0,
+                2.28,
+                1.68,
+                2.52,
+                3.36,
+                3.6,
+                3.12
+              ]
+            },
+            {
+              "name": "Salads",
+              "values": [
+                1.2,
+                1.8,
+                1.5,
+                2.2,
+                2.0,
+                2.5,
+                1.9,
+                1.4,
+                2.1,
+                2.8,
+                3.0,
+                2.6
+              ]
+            },
+            {
+              "name": "Desserts",
+              "values": [
+                0.48,
+                0.72,
+                0.6,
+                0.88,
+                0.8,
+                1.0,
+                0.76,
+                0.56,
+                0.84,
+                1.12,
+                1.2,
+                1.04
+              ]
+            },
+            {
+              "name": "Snacks",
+              "values": [
+                0.29,
+                0.43,
+                0.36,
+                0.53,
+                0.48,
+                0.6,
+                0.46,
+                0.34,
+                0.5,
+                0.67,
+                0.72,
+                0.62
+              ]
+            },
+            {
+              "name": "Sandwiches",
+              "values": [
+                0.24,
+                0.36,
+                0.3,
+                0.44,
+                0.4,
+                0.5,
+                0.38,
+                0.28,
+                0.42,
+                0.56,
+                0.6,
+                0.52
+              ]
+            },
+            {
+              "name": "Bakery",
+              "values": [
+                0.19,
+                0.29,
+                0.24,
+                0.35,
+                0.32,
+                0.4,
+                0.3,
+                0.22,
+                0.34,
+                0.45,
+                0.48,
+                0.42
+              ]
+            },
+            {
+              "name": "Drinks",
+              "values": [
+                0.14,
+                0.22,
+                0.18,
+                0.26,
+                0.24,
+                0.3,
+                0.23,
+                0.17,
+                0.25,
+                0.34,
+                0.36,
+                0.31
+              ]
+            },
+            {
+              "name": "Sauces & dressings",
+              "values": [
+                0.1,
+                0.14,
+                0.12,
+                0.18,
+                0.16,
+                0.2,
+                0.15,
+                0.11,
+                0.17,
+                0.22,
+                0.24,
+                0.21
+              ]
+            }
+          ]
+        },
+        "donut": {
+          "title": "Share of library by category",
+          "type": "donut",
+          "centre": [
+            "250",
+            "complete recipes"
+          ],
+          "slices": [
+            {
+              "name": "Mains",
+              "recipes": 85,
+              "share": "34%"
+            },
+            {
+              "name": "Sides",
+              "recipes": 45,
+              "share": "18%"
+            },
+            {
+              "name": "Breakfast",
+              "recipes": 35,
+              "share": "14%"
+            },
+            {
+              "name": "Soups",
+              "recipes": 30,
+              "share": "12%"
+            },
+            {
+              "name": "Salads",
+              "recipes": 25,
+              "share": "10%"
+            },
+            {
+              "name": "Desserts",
+              "recipes": 10,
+              "share": "4%"
+            },
+            {
+              "name": "Snacks",
+              "recipes": 6,
+              "share": "2%"
+            },
+            {
+              "name": "Sandwiches",
+              "recipes": 5,
+              "share": "2%"
+            },
+            {
+              "name": "Bakery",
+              "recipes": 4,
+              "share": "2%"
+            },
+            {
+              "name": "Drinks",
+              "recipes": 3,
+              "share": "1%"
+            },
+            {
+              "name": "Sauces & dressings",
+              "recipes": 2,
+              "share": "1%"
+            }
+          ]
+        }
+      },
+      "table": {
+        "columns": [
+          "Category",
+          "Recipes",
+          "Share",
+          "Δ share",
+          "Plant-based",
+          "BNF in margins"
+        ],
+        "rows": [
+          [
+            "Mains",
+            "85",
+            "34%",
+            "−2 pts",
+            "31%",
+            "68%"
+          ],
+          [
+            "Sides",
+            "45",
+            "18%",
+            "+1 pt",
+            "62%",
+            "80%"
+          ],
+          [
+            "Breakfast",
+            "35",
+            "14%",
+            "+3 pts",
+            "40%",
+            "66%"
+          ],
+          [
+            "Soups",
+            "30",
+            "12%",
+            "0 pts",
+            "57%",
+            "83%"
+          ],
+          [
+            "Salads",
+            "25",
+            "10%",
+            "+1 pt",
+            "72%",
+            "88%"
+          ],
+          [
+            "Desserts",
+            "10",
+            "4%",
+            "0 pts",
+            "30%",
+            "40%"
+          ],
+          [
+            "Snacks",
+            "6",
+            "2%",
+            "0 pts",
+            "67%",
+            "50%"
+          ],
+          [
+            "Sandwiches",
+            "5",
+            "2%",
+            "−1 pt",
+            "40%",
+            "60%"
+          ],
+          [
+            "Bakery",
+            "4",
+            "2%",
+            "0 pts",
+            "25%",
+            "25%"
+          ],
+          [
+            "Drinks",
+            "3",
+            "1%",
+            "+1 pt",
+            "100%",
+            "67%"
+          ],
+          [
+            "Sauces & dressings",
+            "2",
+            "1%",
+            "0 pts",
+            "100%",
+            "50%"
+          ]
+        ]
+      }
+    },
+    "bnf": {
+      "title": "BNF · recipes within margins",
+      "subline": "Which recipes fall within BNF margins, and which nutrient fails",
+      "showing": [
+        "Last 12 months",
+        "Complete recipes"
+      ],
+      "kpis": [
+        {
+          "label": "Within margins",
+          "value": "72%",
+          "note": "+4 pts"
+        },
+        {
+          "label": "Most common fail",
+          "value": "Salt"
+        },
+        {
+          "label": "No BNF data",
+          "value": "14"
+        }
+      ],
+      "chart": {
+        "title": "% of recipes within BNF margins",
+        "type": "line",
+        "x": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "yMin": 50,
+        "yMax": 80,
+        "unit": "%",
+        "series": [
+          {
+            "name": "Within margins",
+            "values": [
+              64,
+              65,
+              66,
+              66,
+              67,
+              68,
+              69,
+              70,
+              70,
+              71,
+              72,
+              72
+            ],
+            "color": "accent"
+          }
+        ]
+      },
+      "table": {
+        "columns": [
+          "Recipe",
+          "Category",
+          "Status",
+          "Fails on",
+          "Last checked"
+        ],
+        "rows": [
+          [
+            "Lentil cottage pie",
+            "Mains",
+            "Fail",
+            "Salt",
+            "02 Dec"
+          ],
+          [
+            "Harissa chicken traybake",
+            "Mains",
+            "Fail",
+            "Saturated fat",
+            "28 Nov"
+          ],
+          [
+            "Jackfruit bao",
+            "Mains",
+            "Missing data",
+            "—",
+            "—"
+          ],
+          [
+            "Chickpea frittata",
+            "Breakfast",
+            "Pass",
+            "—",
+            "25 Nov"
+          ],
+          [
+            "Beetroot hummus",
+            "Snacks",
+            "Pass",
+            "—",
+            "19 Nov"
+          ]
+        ]
+      }
+    },
+    "plant-based": {
+      "title": "Plant-based · share against target",
+      "subline": "Progress against the target, and which categories hold it back",
+      "showing": [
+        "Last 12 months",
+        "Complete recipes"
+      ],
+      "kpis": [
+        {
+          "label": "Plant-based",
+          "value": "38%",
+          "note": "+5 pts"
+        },
+        {
+          "label": "Target",
+          "value": "50%",
+          "note": "to confirm"
+        },
+        {
+          "label": "Gap to target",
+          "value": "30 recipes"
+        }
+      ],
+      "chart": {
+        "title": "Plant-based share of library",
+        "type": "line",
+        "x": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "yMax": 60,
+        "unit": "%",
+        "series": [
+          {
+            "name": "Plant-based %",
+            "values": [
+              30,
+              31,
+              32,
+              33,
+              33,
+              34,
+              35,
+              35,
+              36,
+              37,
+              38,
+              38
+            ],
+            "color": "accent"
+          }
+        ],
+        "targetLine": {
+          "name": "Target",
+          "value": 50
+        }
+      },
+      "table": {
+        "columns": [
+          "Category",
+          "Recipes",
+          "Plant-based",
+          "Share",
+          "To reach 50%"
+        ],
+        "rows": [
+          [
+            "Mains",
+            "85",
+            "26",
+            "31%",
+            "17 more"
+          ],
+          [
+            "Breakfast",
+            "35",
+            "14",
+            "40%",
+            "4 more"
+          ],
+          [
+            "Desserts",
+            "10",
+            "3",
+            "30%",
+            "2 more"
+          ],
+          [
+            "Soups",
+            "30",
+            "17",
+            "57%",
+            "On target"
+          ],
+          [
+            "Sides",
+            "45",
+            "28",
+            "62%",
+            "On target"
+          ]
+        ],
+        "highlightRow": 0
+      }
+    },
+    "impact-areas": {
+      "title": "Impact areas · tagged recipes",
+      "subline": "How many recipes carry each impact tag",
+      "showing": [
+        "Last 12 months",
+        "Complete recipes"
+      ],
+      "kpis": [
+        {
+          "label": "Most tagged",
+          "value": "Gut health"
+        },
+        {
+          "label": "Recipes with a tag",
+          "value": "142 of 250"
+        },
+        {
+          "label": "Untagged",
+          "value": "108"
+        }
+      ],
+      "chart": {
+        "title": "Tagged recipes over time (running total)",
+        "type": "line",
+        "x": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "yMax": 75,
+        "series": [
+          {
+            "name": "Gut health",
+            "values": [
+              30,
+              33,
+              36,
+              40,
+              43,
+              47,
+              50,
+              52,
+              55,
+              58,
+              61,
+              64
+            ],
+            "color": "accent"
+          },
+          {
+            "name": "Climate",
+            "values": [
+              20,
+              22,
+              25,
+              27,
+              30,
+              32,
+              35,
+              37,
+              40,
+              43,
+              46,
+              48
+            ],
+            "color": "series-2"
+          },
+          {
+            "name": "Animal welfare",
+            "values": [
+              10,
+              11,
+              12,
+              14,
+              15,
+              17,
+              18,
+              20,
+              21,
+              23,
+              25,
+              27
+            ],
+            "color": "series-3"
+          }
+        ]
+      },
+      "table": {
+        "columns": [
+          "Area",
+          "Recipes",
+          "Share of library",
+          "Views",
+          "Downloads"
+        ],
+        "rows": [
+          [
+            "Gut health",
+            "64",
+            "26%",
+            "5,800",
+            "2,140"
+          ],
+          [
+            "Climate",
+            "48",
+            "19%",
+            "4,100",
+            "1,520"
+          ],
+          [
+            "Animal welfare",
+            "27",
+            "11%",
+            "2,050",
+            "690"
+          ],
+          [
+            "Heart health",
+            "22",
+            "9%",
+            "1,700",
+            "610"
+          ],
+          [
+            "Local sourcing",
+            "15",
+            "6%",
+            "980",
+            "300"
+          ]
+        ],
+        "highlightRow": 0
+      }
+    },
+    "beans-is-how": {
+      "title": "Beans is How · campaign recipes",
+      "subline": "How the campaign recipes are being used",
+      "showing": [
+        "Last 12 months",
+        "Campaign tag"
+      ],
+      "kpis": [
+        {
+          "label": "Campaign recipes",
+          "value": "7",
+          "note": "3% of library"
+        },
+        {
+          "label": "Downloads",
+          "value": "1,320",
+          "note": "+40%"
+        },
+        {
+          "label": "All bean recipes",
+          "value": "46",
+          "note": "by ingredient"
+        }
+      ],
+      "chart": {
+        "title": "Downloads of campaign recipes",
+        "type": "bars",
+        "x": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "yMax": 240,
+        "series": [
+          {
+            "name": "Downloads",
+            "values": [
+              40,
+              45,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              130,
+              170,
+              210,
+              215
+            ],
+            "color": "neutral",
+            "highlight": [
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "marker": {
+          "name": "Campaign push",
+          "atIndex": 8
+        }
+      },
+      "table": {
+        "columns": [
+          "Recipe",
+          "Added",
+          "Views",
+          "Downloads",
+          "View → download"
+        ],
+        "rows": [
+          [
+            "Smoky bean chilli",
+            "14 Mar",
+            "640",
+            "410",
+            "64%"
+          ],
+          [
+            "Butter bean mash",
+            "02 Sep",
+            "420",
+            "260",
+            "62%"
+          ],
+          [
+            "Black bean tacos",
+            "09 Sep",
+            "510",
+            "240",
+            "47%"
+          ],
+          [
+            "Cannellini & kale soup",
+            "16 Sep",
+            "380",
+            "190",
+            "50%"
+          ],
+          [
+            "White bean hummus",
+            "23 Sep",
+            "300",
+            "120",
+            "40%"
+          ]
+        ]
+      }
+    },
+    "top-converting": {
+      "title": "vegan brunch · search conversion",
+      "subline": "How often this search leads to a recipe, and which ones",
+      "banner": "Tracking to build: search isn't linked to the next view or download yet.",
+      "showing": [
+        "London",
+        "Last 90 days",
+        "vegan brunch"
+      ],
+      "kpis": [
+        {
+          "label": "Searches",
+          "value": "1,420",
+          "note": "+12%"
+        },
+        {
+          "label": "Led to a view",
+          "value": "64%",
+          "note": "+5 pts"
+        },
+        {
+          "label": "Led to a download",
+          "value": "31%",
+          "note": "+2 pts"
+        }
+      ],
+      "chart": {
+        "title": "Conversion by week",
+        "type": "line",
+        "x": [
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5",
+          "W6",
+          "W7",
+          "W8",
+          "W9",
+          "W10",
+          "W11",
+          "W12"
+        ],
+        "yMax": 75,
+        "unit": "%",
+        "series": [
+          {
+            "name": "vegan brunch",
+            "values": [
+              52,
+              54,
+              55,
+              58,
+              57,
+              60,
+              61,
+              63,
+              62,
+              64,
+              65,
+              64
+            ],
+            "color": "accent"
+          },
+          {
+            "name": "All terms",
+            "values": [
+              28,
+              29,
+              29,
+              30,
+              30,
+              31,
+              31,
+              30,
+              31,
+              32,
+              32,
+              31
+            ],
+            "color": "muted",
+            "dashed": true
+          }
+        ]
+      },
+      "table": {
+        "columns": [
+          "Recipe opened",
+          "Views",
+          "Downloads",
+          "View → download"
+        ],
+        "rows": [
+          [
+            "Chickpea frittata",
+            "210",
+            "118",
+            "56%"
+          ],
+          [
+            "Tofu scramble",
+            "180",
+            "92",
+            "51%"
+          ],
+          [
+            "Miso porridge",
+            "96",
+            "40",
+            "42%"
+          ],
+          [
+            "Shakshuka",
+            "80",
+            "37",
+            "46%"
+          ],
+          [
+            "Oat pancakes",
+            "52",
+            "20",
+            "38%"
+          ]
+        ]
+      },
+      "footnote": "Terms under 20 searches are skipped · Conversion = searches that led to a recipe ÷ all searches"
+    },
+    "worst-converting": {
+      "title": "soup · search conversion",
+      "subline": "Searches that rarely lead to a recipe being opened",
+      "banner": "Tracking to build: search isn't linked to the next view or download yet.",
+      "showing": [
+        "London",
+        "Last 90 days",
+        "soup"
+      ],
+      "kpis": [
+        {
+          "label": "Searches",
+          "value": "640",
+          "note": "+4%"
+        },
+        {
+          "label": "Led to a view",
+          "value": "8%",
+          "note": "−3 pts"
+        },
+        {
+          "label": "Results shown",
+          "value": "112",
+          "note": "avg"
+        }
+      ],
+      "chart": {
+        "title": "Conversion by week",
+        "type": "line",
+        "x": [
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5",
+          "W6",
+          "W7",
+          "W8",
+          "W9",
+          "W10",
+          "W11",
+          "W12"
+        ],
+        "yMax": 45,
+        "unit": "%",
+        "series": [
+          {
+            "name": "soup",
+            "values": [
+              12,
+              11,
+              11,
+              10,
+              10,
+              9,
+              9,
+              9,
+              8,
+              8,
+              8,
+              8
+            ],
+            "color": "warning"
+          },
+          {
+            "name": "All terms",
+            "values": [
+              28,
+              29,
+              29,
+              30,
+              30,
+              31,
+              31,
+              30,
+              31,
+              32,
+              32,
+              31
+            ],
+            "color": "muted",
+            "dashed": true
+          }
+        ]
+      },
+      "table": {
+        "columns": [
+          "Term",
+          "Searches",
+          "Results shown",
+          "Conversion"
+        ],
+        "rows": [
+          [
+            "soup",
+            "640",
+            "112",
+            "8%"
+          ],
+          [
+            "salad",
+            "820",
+            "140",
+            "12%"
+          ],
+          [
+            "healthy",
+            "560",
+            "230",
+            "14%"
+          ],
+          [
+            "quick lunch",
+            "410",
+            "96",
+            "17%"
+          ],
+          [
+            "dessert",
+            "380",
+            "64",
+            "19%"
+          ]
+        ],
+        "highlightRow": 0
+      },
+      "footnote": "Terms under 20 searches are skipped · Too many results can be as unhelpful as none"
+    },
+    "trending": {
+      "title": "Trending searches",
+      "subline": "Search terms rising fastest against the previous period",
+      "showing": [
+        "London",
+        "Last 90 days",
+        "vs previous 90 days"
+      ],
+      "kpis": [
+        {
+          "label": "Fastest rising",
+          "value": "traybake",
+          "note": "+140%"
+        },
+        {
+          "label": "New terms",
+          "value": "23"
+        },
+        {
+          "label": "Falling fastest",
+          "value": "salad",
+          "note": "−32%"
+        }
+      ],
+      "chart": {
+        "title": "Weekly searches, top rising terms",
+        "type": "line",
+        "x": [
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5",
+          "W6",
+          "W7",
+          "W8",
+          "W9",
+          "W10",
+          "W11",
+          "W12"
+        ],
+        "yMax": 75,
+        "series": [
+          {
+            "name": "traybake",
+            "values": [
+              20,
+              22,
+              25,
+              30,
+              34,
+              40,
+              46,
+              52,
+              58,
+              62,
+              66,
+              70
+            ],
+            "color": "accent"
+          },
+          {
+            "name": "one pot",
+            "values": [
+              15,
+              16,
+              18,
+              20,
+              22,
+              25,
+              27,
+              30,
+              32,
+              35,
+              37,
+              40
+            ],
+            "color": "series-2"
+          },
+          {
+            "name": "high protein",
+            "values": [
+              18,
+              19,
+              19,
+              21,
+              22,
+              22,
+              24,
+              25,
+              27,
+              28,
+              30,
+              32
+            ],
+            "color": "series-3"
+          }
+        ]
+      },
+      "table": {
+        "columns": [
+          "Term",
+          "This period",
+          "Previous",
+          "Change",
+          "Conversion"
+        ],
+        "rows": [
+          [
+            "traybake",
+            "980",
+            "410",
+            "+140%",
+            "60%"
+          ],
+          [
+            "gluten free cake",
+            "180",
+            "90",
+            "+100%",
+            "No results"
+          ],
+          [
+            "one pot",
+            "620",
+            "330",
+            "+88%",
+            "52%"
+          ],
+          [
+            "high protein",
+            "720",
+            "450",
+            "+60%",
+            "54%"
+          ],
+          [
+            "salad",
+            "560",
+            "820",
+            "−32%",
+            "12%"
+          ]
+        ],
+        "highlightRow": 0
+      },
+      "footnote": "Terms under 20 searches are skipped"
+    },
+    "most-downloaded": {
+      "title": "Smoky bean chilli · downloads over time",
+      "subline": "How often this recipe was downloaded, month by month",
+      "showing": [
+        "London",
+        "Last 12 months",
+        "Smoky bean chilli"
+      ],
+      "kpis": [
+        {
+          "label": "Downloads",
+          "value": "410",
+          "note": "+18%"
+        },
+        {
+          "label": "View → download",
+          "value": "64%",
+          "note": "+3 pts"
+        },
+        {
+          "label": "Rank in London",
+          "value": "#1 of 214",
+          "note": "was #3"
+        }
+      ],
+      "chart": {
+        "title": "Monthly downloads",
+        "type": "line",
+        "x": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "yMax": 75,
+        "bands": [
+          {
+            "name": "Winter season",
+            "from": 0,
+            "to": 1.5
+          },
+          {
+            "from": 9.5,
+            "to": 11
+          }
+        ],
+        "series": [
+          {
+            "name": "Smoky bean chilli · London",
+            "values": [
+              48,
+              44,
+              30,
+              22,
+              18,
+              15,
+              14,
+              17,
+              26,
+              38,
+              52,
+              66
+            ],
+            "color": "accent"
+          },
+          {
+            "name": "Average, all regions",
+            "values": [
+              30,
+              29,
+              24,
+              20,
+              17,
+              15,
+              15,
+              16,
+              21,
+              27,
+              33,
+              38
+            ],
+            "color": "muted",
+            "dashed": true
+          }
+        ]
+      },
+      "table": {
+        "columns": [
+          "Month",
+          "Downloads",
+          "Δ vs last year",
+          "Views",
+          "View → download"
+        ],
+        "rows": [
+          [
+            "Dec",
+            "66",
+            "+22%",
+            "104",
+            "63%"
+          ],
+          [
+            "Nov",
+            "52",
+            "+15%",
+            "84",
+            "62%"
+          ],
+          [
+            "Oct",
+            "38",
+            "+9%",
+            "62",
+            "61%"
+          ],
+          [
+            "Sep",
+            "26",
+            "−4%",
+            "44",
+            "59%"
+          ],
+          [
+            "Aug",
+            "17",
+            "−6%",
+            "30",
+            "57%"
+          ]
+        ],
+        "highlightRow": 0
+      }
+    },
+    "most-viewed": {
+      "title": "Most viewed recipes",
+      "subline": "The recipes opened most, and how many views turn into downloads",
+      "showing": [
+        "London",
+        "Last 12 months"
+      ],
+      "kpis": [
+        {
+          "label": "Views (top recipe)",
+          "value": "820",
+          "note": "+24%"
+        },
+        {
+          "label": "Downloads",
+          "value": "57",
+          "note": "+2%"
+        },
+        {
+          "label": "View → download",
+          "value": "7%",
+          "note": "−2 pts"
+        }
+      ],
+      "chart": {
+        "title": "Miso roast cauliflower · views vs downloads",
+        "type": "line",
+        "x": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "yMax": 105,
+        "series": [
+          {
+            "name": "Views",
+            "values": [
+              40,
+              45,
+              52,
+              60,
+              66,
+              70,
+              72,
+              75,
+              80,
+              84,
+              86,
+              90
+            ],
+            "color": "accent"
+          },
+          {
+            "name": "Downloads",
+            "values": [
+              5,
+              4,
+              5,
+              5,
+              4,
+              5,
+              5,
+              4,
+              5,
+              5,
+              5,
+              5
+            ],
+            "color": "warning"
+          }
+        ]
+      },
+      "table": {
+        "columns": [
+          "Recipe",
+          "Views",
+          "Downloads",
+          "View → download",
+          "Δ views"
+        ],
+        "rows": [
+          [
+            "Miso roast cauliflower",
+            "820",
+            "57",
+            "7%",
+            "+24%"
+          ],
+          [
+            "Smoky bean chilli",
+            "640",
+            "410",
+            "64%",
+            "+12%"
+          ],
+          [
+            "Harissa chicken traybake",
+            "590",
+            "233",
+            "39%",
+            "+5%"
+          ],
+          [
+            "Jackfruit bao",
+            "512",
+            "96",
+            "19%",
+            "+31%"
+          ],
+          [
+            "Lentil cottage pie",
+            "488",
+            "201",
+            "41%",
+            "−3%"
+          ]
+        ],
+        "highlightRow": 0
+      }
+    },
+    "most-added-to-menus": {
+      "title": "Harissa chicken traybake · menu adds",
+      "subline": "Which sites added this recipe to their menus",
+      "banner": "Tracking to build: \"added to menu\" isn't recorded yet. Sample numbers.",
+      "showing": [
+        "London",
+        "Last 12 months",
+        "Harissa chicken traybake"
+      ],
+      "kpis": [
+        {
+          "label": "Menu adds",
+          "value": "12",
+          "note": "+4"
+        },
+        {
+          "label": "Sites",
+          "value": "9"
+        },
+        {
+          "label": "Still on menu",
+          "value": "7 of 12"
+        }
+      ],
+      "chart": {
+        "title": "Menu adds per month",
+        "type": "bars",
+        "x": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "yMax": 3,
+        "series": [
+          {
+            "name": "Menu adds",
+            "values": [
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              2,
+              1,
+              1,
+              2,
+              2,
+              1
+            ],
+            "color": "neutral",
+            "highlight": [
+              11
+            ]
+          }
+        ]
+      },
+      "table": {
+        "columns": [
+          "Site",
+          "Site type",
+          "Date added",
+          "Still on menu"
+        ],
+        "rows": [
+          [
+            "Site 014",
+            "Workplace",
+            "12 Dec",
+            "Yes"
+          ],
+          [
+            "Site 102",
+            "Education",
+            "28 Nov",
+            "Yes"
+          ],
+          [
+            "Site 037",
+            "Workplace",
+            "14 Nov",
+            "Yes"
+          ],
+          [
+            "Site 221",
+            "Hospitality",
+            "30 Oct",
+            "No longer"
+          ],
+          [
+            "Site 058",
+            "Workplace",
+            "19 Oct",
+            "Yes"
+          ]
+        ]
+      }
+    },
+    "top-expert": {
+      "title": "Priya N. · expert performance",
+      "subline": "How this expert's recipes are being downloaded",
+      "showing": [
+        "London",
+        "Last 12 months",
+        "Priya N."
+      ],
+      "kpis": [
+        {
+          "label": "Downloads",
+          "value": "1,240",
+          "note": "+11%"
+        },
+        {
+          "label": "Recipes credited",
+          "value": "18"
+        },
+        {
+          "label": "Downloads per recipe",
+          "value": "69",
+          "note": "+6"
+        }
+      ],
+      "chart": {
+        "title": "Monthly downloads",
+        "type": "line",
+        "x": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "yMax": 150,
+        "series": [
+          {
+            "name": "Priya N.",
+            "values": [
+              80,
+              84,
+              90,
+              96,
+              100,
+              104,
+              108,
+              112,
+              118,
+              124,
+              128,
+              136
+            ],
+            "color": "accent"
+          },
+          {
+            "name": "Average expert",
+            "values": [
+              52,
+              54,
+              55,
+              58,
+              60,
+              60,
+              62,
+              64,
+              66,
+              68,
+              70,
+              72
+            ],
+            "color": "muted",
+            "dashed": true
+          }
+        ]
+      },
+      "table": {
+        "columns": [
+          "Recipe",
+          "Category",
+          "Downloads",
+          "Views",
+          "View → download"
+        ],
+        "rows": [
+          [
+            "Smoky bean chilli",
+            "Mains",
+            "410",
+            "640",
+            "64%"
+          ],
+          [
+            "Lentil cottage pie",
+            "Mains",
+            "201",
+            "488",
+            "41%"
+          ],
+          [
+            "Charred hispi cabbage",
+            "Sides",
+            "164",
+            "300",
+            "55%"
+          ],
+          [
+            "Chickpea frittata",
+            "Breakfast",
+            "132",
+            "260",
+            "51%"
+          ],
+          [
+            "Beetroot hummus",
+            "Snacks",
+            "98",
+            "215",
+            "46%"
+          ]
+        ]
+      }
+    }
+  },
+  "emptyState": {
+    "example": {
+      "drawer": "most-downloaded",
+      "showing": [
+        "Ireland",
+        "Last 30 days",
+        "Smoky bean chilli"
+      ],
+      "title": "No downloads to show",
+      "body": "Smoky bean chilli has no downloads in Ireland in the last 30 days. Close this and widen the date range or region on the page.",
+      "button": "Close"
+    }
+  }
+}

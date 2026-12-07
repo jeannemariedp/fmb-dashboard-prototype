@@ -1,0 +1,305 @@
+# FMB culinary dashboard · prototype spec
+
+> The build spec for the clickable prototype. It describes what to build. The sample numbers and all copy live in `data/dashboard.json`.
+>
+> Source: FigJam board "Reporting", page "Wireframes • 1 Dec [Updates]" (low-fi desktop and mobile, updated 7 Dec 2026). Status: ready to build. Open questions are in section 11, each with the default to build.
+
+---
+
+## 1. What this prototype is for
+
+The FMB cookbook is BaxterStorey's recipe platform. Chefs search for recipes, view them and download them as PDFs. The culinary team curates the library.
+
+This dashboard shows the culinary team three things:
+- what's in the library
+- what chefs search for
+- what chefs use
+
+It also gives them numbers to prove adoption and impact to operations and leadership.
+
+The prototype is for review sessions, including with the COO in January 2027, so people can click through:
+- **3 dashboards:** Recipe loading, Search findings, Recipe popularity
+- **12 insight drawers**, one per insight card
+- **Desktop and mobile**
+- **Operational and Leadership views**
+
+It uses sample data only. Nothing connects to a backend.
+
+## 2. Screens and routes
+
+Use hash routing, so the site works on GitHub Pages with no server.
+
+| Route | Screen |
+|---|---|
+| `#/recipe-loading` | Recipe loading dashboard (default route) |
+| `#/search-findings` | Search findings dashboard |
+| `#/recipe-popularity` | Recipe popularity dashboard |
+| `#/<dashboard>/<insight-id>` | That dashboard with the insight drawer open, e.g. `#/recipe-popularity/most-downloaded` |
+| `?view=leadership` | Leadership view (works on every route). Operational is the default |
+
+How routing behaves:
+- The browser back button closes an open drawer.
+- Opening a drawer pushes a history entry.
+- A drawer link can be shared.
+
+## 3. Layout
+
+### 3.1 Desktop (1240 px and wider; frames in FigJam are 1240 × 860)
+
+```
+┌───────────┬──────────────────────────────────────────────────────────┐
+│ Sidebar   │ [icon] Title                [Operational|Leadership] [filters] │
+│ 200 px    │        Sub-line                                           │
+│           ├──────────────────────────────────────────────────────────┤
+│           │ Hero chart card (full width)                              │
+│           ├──────────┬──────────┬──────────┬──────────┬───────────────┤
+│           │ Insight  │ Insight  │ Insight  │ Insight  │ (3–5 cards)   │
+│           ├──────────┴──────────┴──────────┴──────────┴───────────────┤
+│           │ [icon] Needs action  (Operational view only)              │
+│           │ Action card(s)                                            │
+└───────────┴──────────────────────────────────────────────────────────┘
+```
+
+### 3.2 Tablet (768–1239 px)
+
+- The sidebar collapses to a ☰ menu, the same as on mobile.
+- Insight cards sit in a 2-column grid.
+
+### 3.3 Mobile (below 768 px; FigJam phone frames are 390 wide)
+
+- **Top bar:** ☰ and "FMB cookbook". Tapping ☰ opens the nav as a panel from the left over a dimmed page, with × to close.
+- **Order on the page, in one column:**
+  1. Icon, title and sub-line
+  2. Operational/Leadership switch
+  3. Filter chips on one row
+  4. Hero chart
+  5. Insight cards, stacked
+  6. Needs action
+- **Search findings hero:** the word cloud shows the top 12 terms only (`mobileLimit`).
+- **Insight drawers** open as **full-screen modals**, not bottom sheets (section 6.3).
+
+## 4. Navigation (sidebar)
+
+Order and labels come from `meta.nav`:
+- Home, Search, Menus
+- a divider
+- **Dashboard ▾**, a group that can collapse, with Recipe loading, Search findings and Recipe popularity under it
+- Experts, Impact areas, Ingredients, Listed recipes
+
+Rules:
+- Only the three Dashboard pages are live in the prototype. The other items link to `#` and show a small "Not in this prototype" toast.
+- The current dashboard is highlighted.
+- The Dashboard group is open by default.
+- There's no Settings item.
+
+## 5. Dashboard page
+
+### 5.1 Header
+- **Left:** a 36 px icon (from the design system), the dashboard title, and the **sub-line** under it in a muted colour. There is **no tooltip** on the page title; the sub-line does that job.
+- **Right:**
+  - the **Operational | Leadership** switch
+  - the filters: Recipe loading has the date range only; Search findings and Recipe popularity have region and date range
+- **Filters:** dropdowns with the values from `meta.regions` and `meta.dateRanges`.
+  - In the prototype, changing a filter updates the chip labels and the "Showing" tags in drawers only. The numbers don't change; this is sample data.
+  - Show a small "Sample data" note in the footer so nobody is misled.
+
+### 5.2 Hero card
+- **Title and ⓘ tooltip:** no icon in front of the title.
+- **Legend:** under the title.
+- **Chart:** as described in `hero.chart`.
+  - **Recipe loading:** monthly bars, plus a line for the running total on its own scale.
+  - **Search findings:** a word cloud.
+    - Word size scales with the number of searches.
+    - The top 3 terms use the accent colour; terms with no results use the warning colour.
+    - Hovering a word shows a tooltip such as "vegan brunch · 1,420 searches · +12%".
+  - **Recipe popularity:** monthly bars, with the last month highlighted, and a dashed line for the same period last year.
+- **Hover on a bar or point:** shows a tooltip with the value.
+
+### 5.3 Insight card
+One per item in `insights`, in a single row on desktop.
+
+| Part | Behaviour |
+|---|---|
+| Title | `label` in a muted colour, followed by an **ⓘ** that shows `tooltip` on hover and focus (on mobile it opens on tap and closes on the next tap). **No icon** in front of the title |
+| Big number | `value.number` or `value.percent`, depending on the unit currently selected. Large and bold. **No charts on cards** |
+| Unit switch | One small button, to the right of the number, that **shows the unit currently selected** (`#` or `%`). Clicking it swaps to the other unit and swaps the meta line. On hover or focus it shows a tooltip "Show as %" or "Show as #". The starting unit is `defaultUnit`. The choice is kept for the session |
+| Subject | `subject` in semibold. On Recipe popularity there's a small 36 px image to its left: a recipe photo for `image: "recipe"`, or a round avatar for `image: "avatar"` |
+| Meta line | `meta[unit]` in a muted colour, then `delta` coloured green (+) or red (−) |
+| Tag | If `tag` is set, a small orange chip (e.g. "Tracking to build", "Target to confirm") |
+| CTA | A full-width outlined button, `cta` followed by ›, e.g. "View monthly downloads ›". It opens the drawer |
+| Whole card | Clickable; opens the same drawer. Hover: `--primary` border (no shadow, per the design system). Visible keyboard focus ring. Enter or Space opens the drawer |
+
+### 5.4 Needs action (Operational view only)
+- **Section heading:** an icon followed by "Needs action". This is the only icon in the section.
+- **Action cards:** one card per item in `actions`.
+  - **Card header:** `label` in a muted colour on the left, and a "`viewAll` ›" link on the right. **No icon.**
+  - **Count:** `count`, large.
+  - **Rows:** 3 rows that are clearly clickable, each with a full-width hover background and a › at the end.
+    - At rest, a row shows the name and the detail (on desktop the detail sits on the right; on mobile it goes on a second line).
+    - On hover or focus, the detail is replaced by the row action in the accent colour (`rowAction`, e.g. "Complete recipe", "Assign expert", "Add a recipe", "Open recipe").
+    - Clicking a row shows a toast "Would open the recipe editor". The editor isn't part of this prototype.
+
+### 5.5 Leadership view
+- Hides the whole **Needs action** section. Everything else stays the same, including cards and drawers.
+- The switch is in the header on desktop and under the title on mobile.
+
+## 6. Insight drawer
+
+### 6.1 Content (the same on desktop and mobile)
+From `drawers[<id>]`, top to bottom:
+1. **Title** (`title`) and **sub-line** (`subline`). **No breadcrumb.**
+2. **Banner:** if `banner` is set, an orange "Tracking to build" banner.
+3. **Showing:** the label "Showing" followed by read-only tags. These are the page filters in force plus the card's subject (`showing`). **No filtering inside the drawer.** There are no dropdowns or × on the tags. To see other data, you close the drawer and change the page filters.
+4. **Summary numbers:** three numbers (`kpis`), each with an optional note. Notes starting with + are green and notes starting with − are red.
+5. **Chart card:** title, legend and chart (`chart`). There's **no Week/Month/Quarter switch.**
+   - **Exception: Category mix** has a **Bar | Donut** switch in the top-right of the chart card. It opens on Bar.
+     - Bar shows the 11 categories as stacked bars per month.
+     - Donut shows the share of the library, with "250 complete recipes" in the centre and a list of all 11 categories with their share and count beside it.
+     - Hovering a slice shows a tooltip. Only the chart changes.
+6. **Table:** `table`, with `highlightRow` highlighted. Values starting with + are green and values starting with − are red; "Fail", "Missing data" and "No results" use the warning colour.
+7. **Footer:** `footnote` (or the default "Counts complete recipes only · Data complete 87%") and an **Export CSV** button.
+   - Export CSV really downloads the table as a CSV. This is cheap to build and makes the demo feel real.
+
+### 6.2 Desktop: wide drawer from the right
+- **Size:** 760 px wide, full height. The page behind is dimmed by a scrim.
+- **Clicked card:** keeps an accent outline while its drawer is open.
+- **Closing:** ×, Esc, a click on the scrim, or the browser back button. Focus goes back to the card that opened the drawer.
+- **Focus:** stays trapped inside the drawer while it's open.
+- **Animation:** the drawer slides in from the right (200–250 ms) and the scrim fades in. Respect `prefers-reduced-motion`.
+
+### 6.3 Mobile: full-screen modal
+- Opens full screen over the page. Not a bottom sheet.
+- **Fixed top bar**, which stays at the top while scrolling:
+  - a **‹ back** button on the left
+  - next to it, the dashboard name (small, muted) above the insight name (`label` of the card, semibold)
+  - a bottom border when the content has scrolled under it (no shadow)
+- **Under the bar:** the same content as desktop, stacked.
+  - The three summary numbers become full-width rows (label on the left, value and note on the right).
+  - The chart card goes full width, with the legend wrapping.
+  - **Tables show the first 3 columns.** The rest are available by swiping sideways (horizontal scroll), with a note "Swipe the table for N more columns →".
+  - Export CSV becomes a full-width button.
+- **Back:** ‹ and the browser back button both close the modal.
+
+### 6.4 Empty state
+When the current page filters give no data:
+- The drawer keeps the title, sub-line and Showing tags.
+- The rest is replaced by an empty message: a picture slot, the title "No downloads to show", one or two sentences, and a "Close" button. See `emptyState.example`.
+- Export CSV is disabled.
+
+**To trigger it in the prototype:** set Region to **Ireland** and Date to **Last 30 days** on Recipe popularity, then open Most downloaded.
+
+## 7. Content per dashboard
+
+All copy and numbers are in `data/dashboard.json`. The table below is a summary only.
+
+| Dashboard | Filters | Hero | Insights (→ drawer) | Needs action |
+|---|---|---|---|---|
+| Recipe loading | Date | Recipes loaded over time | Category mix, BNF, Plant-based, Impact areas, Beans is How | Incomplete recipes, No expert |
+| Search findings | Region, date | Top search terms (word cloud) | Top converting, Worst converting, Trending | Searches with no results |
+| Recipe popularity | Region, date | Downloads over time | Most downloaded, Most viewed, Most added to menus, Top expert | Low view-to-download |
+
+The tracking-gap banner appears on Top converting, Worst converting and Most added to menus.
+
+## 8. Look and feel
+
+- Use **`docs/design-system.md`** (the cookbook's own brand and design system). All colours, type, spacing, radii and icons come from there, as its semantic tokens in `styles/tokens.css`, with shared component classes in `styles/ui.css`. The dashboard should feel like part of the cookbook, not a separate BI tool.
+- **Key choices from the design system:**
+  - Sidebar uses the `--dark` surface, like the cookbook's side nav. Page canvas is `--background`; cards are `--card`.
+  - Dashboard title is an h1 in Lora. Card, chart and drawer section titles are h3/h4 in Lato. Sentence case throughout.
+  - Buttons: the card CTA is `btn-outline-primary`; Export CSV is `btn-outline`; the empty-state Close is `btn-primary`. Tags and Showing chips are `.badge` variants.
+  - Shadows only on the drawer and mobile modal. Card hover is a `--primary` border, not a shadow. The mobile top bar uses a bottom border, not a shadow.
+  - Icons: Material Symbols Outlined, inlined SVG.
+- **Before building the screens,** make a style page (`style.html`) with 2–3 directions. Each direction shows:
+  - one insight card
+  - one action card
+  - one drawer header with Showing tags
+  - one chart
+  - the sidebar nav
+  - the # / % button and a tooltip
+
+  All directions stay inside the design system: same tokens and type. They differ in density, card layout and chart treatment.
+
+  Pick one direction with the designer, then build.
+- **Chart colour roles used in the data, mapped to tokens:**
+  - `accent` → `--primary` (teal): the highlighted series
+  - `neutral` → `--muted` / `--border`: grey bars
+  - `muted` → `--muted-foreground`: comparison and dashed lines
+  - `warning` → `--status-warning`: no results, worse-than-average, tracking gaps
+  - `series-2` → `--secondary` (dark teal), `series-3` → `--brand` (burgundy): extra lines
+  - Deltas: `+` uses `--status-success`, `−` uses `--destructive`
+  - For Category mix, use an 11-step scale: teal shades (mixes of `--primary` and `--secondary` with `--card`), then greys, darkest to lightest. Don't add new hues.
+- **Icons:** only on the page title and the "Needs action" heading. Not on chart titles, insight cards or action cards.
+- **Images:** recipe images on Recipe popularity are small (36 px), rounded placeholders.
+
+## 9. Accessibility (minimum)
+
+- **Keyboard and focus:**
+  - Everything clickable works with the keyboard and shows a visible focus ring.
+  - Drawers and modals trap focus and return it to the card that opened them.
+- **Tooltips:** open on focus as well as hover, and close with Esc.
+- **Colour:**
+  - Colour is never the only signal: deltas keep their + or − sign, and no-result terms are listed in the drawer table.
+  - Text contrast meets WCAG AA.
+- **Charts:** each chart has a text alternative. The drawer table counts as the text alternative for the drawer chart. The hero chart gets an `aria-label` summary.
+
+## 10. Tech
+
+Plain HTML, CSS and JavaScript (ES modules), with no build step, so GitHub Pages can serve the repo as it is.
+- Charts are small hand-written SVG modules (bars, stacked bars, line, donut, word cloud), so they follow the design tokens exactly. A small library is OK if it saves real time, but loaded from a pinned CDN version with no build step.
+- One `data/dashboard.json`, loaded at start-up. Don't put numbers in the HTML.
+
+Suggested structure:
+```
+index.html
+style.html            ← look & feel options (phase 1)
+styles/tokens.css     ← from docs/design-system.md
+styles/ui.css         ← .btn, .badge, .select etc.
+styles/app.css
+src/main.js           ← routing, view toggle, state
+src/render/*.js       ← sidebar, header, hero, insight-card, action-card, drawer, modal
+src/charts/*.js       ← bars, line, stacked, donut, wordcloud
+data/dashboard.json
+docs/spec.md, docs/design-system.md
+scripts/screenshots.mjs  ← Playwright capture (section 12)
+```
+
+## 11. Open questions and the default to build
+
+| Question | Default in the prototype |
+|---|---|
+| Plant-based headline: vegan only, or vegan + vegetarian? The agreed data doc says vegan, with vegetarian as a filter; the wireframes said "Vegan + vegetarian" | **Vegan** (per the agreed data doc). Note it on the card tooltip |
+| # / % choice: remember it, or reset when the page reloads? | Keep it for the session; reset on reload |
+| Category mix drawer: open on Bar or Donut? | Bar |
+| Mobile modal: ‹ back or × close in the top bar? | ‹ back |
+| Mobile long tables: swipe sideways, or 3 columns with the rest in the CSV only? | Swipe sideways |
+| Plant-based target (50%) | Show it, with the "Target to confirm" tag |
+| Search conversion: does it end at the view or the download? | Tile shows "led to a view"; the drawer shows both |
+| "Added to menu" and search-to-view tracking | Sample data, with the orange tracking banner |
+
+## 12. Screenshots for the record
+
+`scripts/screenshots.mjs` uses Playwright to capture every state at **1440 × 900** (desktop) and **390 × 844** (mobile, full page), named `<viewport>-<dashboard>[-<insight>][-<state>].png`:
+- the 3 dashboards, in Operational and Leadership views
+- the 12 drawers (desktop) and 12 modals (mobile)
+- Category mix with Donut selected
+- the empty state
+- the mobile menu open
+- one card with its tooltip open, and one with the unit switched to %
+
+These go onto a separate FigJam page, "Prototype v1 · screenshots". Re-run the script after every round of changes.
+
+## 13. Done when
+
+- [ ] All 3 dashboards render from `dashboard.json` at desktop, tablet and mobile widths
+- [ ] All 12 insight cards open their drawer (desktop) or full-screen modal (mobile), from the card and from its button
+- [ ] Drawer URLs can be shared; back, Esc and × close them; focus returns to the card
+- [ ] The # / % button swaps the number and meta line on every card
+- [ ] Operational/Leadership switch hides and shows Needs action
+- [ ] Category mix Bar/Donut switch works
+- [ ] Tooltips work on hover, focus and tap
+- [ ] Export CSV downloads the drawer table
+- [ ] The empty state can be reached (Ireland, Last 30 days, Most downloaded)
+- [ ] Nav: Dashboard group collapses; other items show the "Not in this prototype" toast
+- [ ] No console errors; keyboard-only run-through passes
+- [ ] Screenshot script runs and produces the full set
+- [ ] Published to GitHub Pages and the link works
