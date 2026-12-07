@@ -2,6 +2,7 @@
 // look & feel, all rendered from data/dashboard.json.
 
 import { loadIcons, icon } from './icons.js';
+import { initPrototypePanel } from './prototype-panel.js';
 import {
   UI, esc, otherUnit, sidebar, pageHeader, labelTip, unitButton,
   insightCard, actionRow, needsAction, heroCard, drawerHeader,
@@ -83,7 +84,7 @@ function sidebars(data) {
 
 function headers(data) {
   return ['recipe-loading', 'search-findings'].map((route) => `
-    <div class="frame frame-pad">${pageHeader(data.meta, route, data.dashboards[route], route === 'search-findings' ? 'Leadership' : 'Operational')}</div>`).join('');
+    <div class="frame frame-pad">${pageHeader(data.meta, route, data.dashboards[route])}</div>`).join('');
 }
 
 function hero(data) {
@@ -243,16 +244,28 @@ function wireInteractions() {
       group.parentElement.classList.toggle('is-open', open);
       return;
     }
-    const view = e.target.closest('.view-switch button');
-    if (view) {
-      view.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === view)));
-      return;
-    }
     if (e.target.closest('.info-btn, .label-tip, .states, select')) return;
     const link = e.target.closest('a[href^="#"]');
     if (link) { e.preventDefault(); if (link.matches('[data-not-built]')) say('Not in this prototype'); return; }
     if (e.target.closest('[data-drawer]')) say('Opens the insight drawer (step 2)');
     else if (e.target.closest('.action-row')) say('Would open the recipe editor');
+  });
+}
+
+// The panel's filter actions apply to every page header on this page.
+function wirePrototypePanel(meta) {
+  const setFilter = (select, value) => {
+    if ([...select.options].some((o) => o.value === value)) select.value = value;
+  };
+  initPrototypePanel({
+    copy: meta.prototypePanel,
+    views: meta.views,
+    onEmptyState: (filters) => {
+      document.querySelectorAll('select[data-filter]').forEach((s) => setFilter(s, filters[s.dataset.filter]));
+    },
+    onReset: () => {
+      document.querySelectorAll('select[data-filter]').forEach((s) => setFilter(s, s.dataset.default));
+    },
   });
 }
 
@@ -269,6 +282,7 @@ async function start() {
   fillContrast();
   wireTooltips();
   wireInteractions();
+  wirePrototypePanel(data.meta);
 }
 
 start();

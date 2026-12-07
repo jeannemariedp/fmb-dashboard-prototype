@@ -22,6 +22,21 @@
       "Operational",
       "Leadership"
     ],
+    "prototypePanel": {
+      "label": "Prototype",
+      "title": "Prototype controls",
+      "note": "For review sessions only. Not part of the product.",
+      "close": "Close prototype controls",
+      "view": "View",
+      "viewNote": "In the product, the view comes from the user's permissions.",
+      "filters": "Filters",
+      "showEmptyState": "Show empty state",
+      "emptyStateFilters": {
+        "region": "Ireland",
+        "date": "Last 30 days"
+      },
+      "resetFilters": "Reset filters"
+    },
     "nav": [
       {
         "label": "Home",

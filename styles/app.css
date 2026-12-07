@@ -38,19 +38,14 @@
 .page-subline { color: var(--muted-foreground-text); margin-top: var(--space-1); }
 .page-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 
-.view-switch { display: inline-flex; padding: 2px; border: 1px solid var(--border); border-radius: var(--radius-full); background: var(--card); }
-.view-switch button {
-  height: 2rem; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-full);
-  background: transparent; color: var(--muted-foreground-text);
-  font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer;
-}
-.view-switch button:hover { color: var(--foreground); }
-.view-switch button[aria-pressed="true"] { background: var(--brand); color: var(--brand-foreground); }
 .filter { display: inline-grid; gap: 2px; }
 .filter-label { font-size: var(--text-xs); color: var(--muted-foreground-text); }
 .filter-control { position: relative; display: inline-flex; }
 .filter-control .select { appearance: none; padding-right: var(--space-8); cursor: pointer; }
 .filter-control .icon { position: absolute; right: var(--space-2); top: 50%; transform: translateY(-50%); font-size: 1.25rem; color: var(--muted-foreground-text); pointer-events: none; }
+
+/* Leadership view (spec §5.5): hides Operational-only sections */
+[data-view="leadership"] .shell [data-operational-only] { display: none; }
 
 /* ---------- Cards (shared) ---------- */
 .chart-card, .insight, .action-card {

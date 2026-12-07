@@ -14,7 +14,6 @@ export const UI = {
   close: 'Close',
   region: 'Region',
   date: 'Date',
-  view: 'View',
 };
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -46,23 +45,24 @@ export function sidebar(meta, activeRoute, { groupOpen = true } = {}) {
 
 const PAGE_ICON = { 'recipe-loading': 'menu_book', 'search-findings': 'search', 'recipe-popularity': 'favorite' };
 
-function filterSelect(label, options, value) {
+function filterSelect(key, label, options, value) {
   return `
     <label class="filter">
       <span class="filter-label">${esc(label)}</span>
       <span class="filter-control">
-        <select class="select">${options.map((o) => `<option${o === value ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>
+        <select class="select" data-filter="${key}" data-default="${esc(value)}">${options.map((o) => `<option${o === value ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>
         ${icon('keyboard_arrow_down')}
       </span>
     </label>`;
 }
 
-export function pageHeader(meta, route, dash, view = 'Operational') {
+// No view switch here: in the product the view comes from permissions;
+// the prototype sets it from the Prototype panel (spec §5.1, §5.6).
+export function pageHeader(meta, route, dash) {
   const filters = [
-    dash.filters.region ? filterSelect(UI.region, meta.regions, dash.filters.region) : '',
-    filterSelect(UI.date, meta.dateRanges, dash.filters.date),
+    dash.filters.region ? filterSelect('region', UI.region, meta.regions, dash.filters.region) : '',
+    filterSelect('date', UI.date, meta.dateRanges, dash.filters.date),
   ].join('');
-  const views = meta.views.map((v) => `<button type="button" aria-pressed="${v === view}">${esc(v)}</button>`).join('');
   return `
     <header class="page-header">
       <div class="page-head">
@@ -71,7 +71,6 @@ export function pageHeader(meta, route, dash, view = 'Operational') {
         <p class="page-subline">${esc(dash.subline)}</p>
       </div>
       <div class="page-controls">
-        <div class="view-switch" role="group" aria-label="${UI.view}">${views}</div>
         ${filters}
       </div>
     </header>`;
@@ -131,7 +130,7 @@ export function actionCard(action) {
 
 export function needsAction(actions) {
   return `
-    <section class="needs-action">
+    <section class="needs-action" data-operational-only>
       <h3 class="needs-action-title">${icon('assignment_late')} ${UI.needsAction}</h3>
       <div class="action-grid">${actions.map(actionCard).join('')}</div>
     </section>`;

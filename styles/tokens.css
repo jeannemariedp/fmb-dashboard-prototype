@@ -116,6 +116,18 @@
   --heading-icon-size: 40px;
   --heading-icon-glyph: 1.375rem;
 
+  /* Prototype panel · a review tool, not part of the cookbook.
+     Neutral greys and the system font, so it never reads as product UI. */
+  --proto-surface: #24292f;
+  --proto-surface-raised: #32383f;
+  --proto-foreground: #f6f8fa;
+  --proto-muted: #b1bac4;
+  --proto-border: #57606a;
+  --proto-selected: #f6f8fa;
+  --proto-selected-foreground: #24292f;
+  --proto-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --proto-z: 1000;
+
   /* Layout */
   --sidebar-width: 200px;
   --drawer-width: 760px;

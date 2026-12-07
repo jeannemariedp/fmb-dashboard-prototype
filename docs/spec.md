@@ -35,7 +35,7 @@ Use hash routing, so the site works on GitHub Pages with no server.
 | `#/search-findings` | Search findings dashboard |
 | `#/recipe-popularity` | Recipe popularity dashboard |
 | `#/<dashboard>/<insight-id>` | That dashboard with the insight drawer open, e.g. `#/recipe-popularity/most-downloaded` |
-| `?view=leadership` | Leadership view (works on every route). Operational is the default |
+| `?view=leadership` | Leadership view (works on every route). Operational is the default. Set from the Prototype panel (section 5.6), or by the link |
 
 How routing behaves:
 - The browser back button closes an open drawer.
@@ -48,7 +48,7 @@ How routing behaves:
 
 ```
 ┌───────────┬──────────────────────────────────────────────────────────┐
-│ Sidebar   │ [icon] Title                [Operational|Leadership] [filters] │
+│ Sidebar   │ [icon] Title                                    [filters] │
 │ 200 px    │        Sub-line                                           │
 │           ├──────────────────────────────────────────────────────────┤
 │           │ Hero chart card (full width)                              │
@@ -70,11 +70,11 @@ How routing behaves:
 - **Top bar:** ☰ and "FMB cookbook". Tapping ☰ opens the nav as a panel from the left over a dimmed page, with × to close.
 - **Order on the page, in one column:**
   1. Icon, title and sub-line
-  2. Operational/Leadership switch
-  3. Filter chips on one row
-  4. Hero chart
-  5. Insight cards, stacked
-  6. Needs action
+  2. Filter chips on one row
+  3. Hero chart
+  4. Insight cards, stacked
+  5. Needs action (Operational view only)
+- **No view switch on the page.** The view is set from the Prototype panel (section 5.6), which stays a small pill in the bottom-right corner on mobile too.
 - **Search findings hero:** the word cloud shows the top 12 terms only (`mobileLimit`).
 - **Insight drawers** open as **full-screen modals**, not bottom sheets (section 6.3).
 
@@ -96,9 +96,8 @@ Rules:
 
 ### 5.1 Header
 - **Left:** a 36 px icon (from the design system), the dashboard title, and the **sub-line** under it in a muted colour. There is **no tooltip** on the page title; the sub-line does that job.
-- **Right:**
-  - the **Operational | Leadership** switch
-  - the filters: Recipe loading has the date range only; Search findings and Recipe popularity have region and date range
+- **Right:** the filters. Recipe loading has the date range only; Search findings and Recipe popularity have region and date range.
+- **No Operational | Leadership switch in the header.** In the product, the view comes from the user's permissions, so it isn't a control on the page. The prototype switches it from the Prototype panel (section 5.6).
 - **Filters:** dropdowns with the values from `meta.regions` and `meta.dateRanges`.
   - In the prototype, changing a filter updates the chip labels and the "Showing" tags in drawers only. The numbers don't change; this is sample data.
   - Show a small "Sample data" note in the footer so nobody is misled.
@@ -141,7 +140,19 @@ One per item in `insights`, in a single row on desktop.
 
 ### 5.5 Leadership view
 - Hides the whole **Needs action** section. Everything else stays the same, including cards and drawers.
-- The switch is in the header on desktop and under the title on mobile.
+- **In the product,** the view comes from the user's permissions: leadership users see the Leadership view. There's no switch on the page.
+- **In the prototype,** it's switched from the Prototype panel (section 5.6), or with `?view=leadership` in the link. The choice is kept in the URL, so a link opens in the same view.
+
+### 5.6 Prototype panel (prototype only, not part of the product)
+A small floating tool for review sessions, fixed to the bottom-right of the viewport and outside the app layout.
+- **Collapsed by default** to a small pill labelled "Prototype". Clicking it opens the panel; ×, Esc or a click outside closes it, and focus goes back to the pill.
+- **Inside:**
+  - **View:** Operational | Leadership. Switching updates `?view=` in the URL.
+  - **Show empty state:** sets Region to Ireland and Date to Last 30 days on the current dashboard (Date only on Recipe loading).
+  - **Reset filters:** puts the current dashboard's filters back to their defaults from `dashboard.json`.
+- **Style:** it must read as a tool, not part of the cookbook: neutral greys, the system font, small, and above everything (drawers, modals, toasts). Its colours are separate tokens (`--proto-*`).
+- **Mobile:** the same small pill in the bottom-right corner; the open panel fits the screen width.
+- **Copy:** from `meta.prototypePanel` in `dashboard.json`.
 
 ## 6. Insight drawer
 
@@ -186,7 +197,7 @@ When the current page filters give no data:
 - The rest is replaced by an empty message: a picture slot, the title "No downloads to show", one or two sentences, and a "Close" button. See `emptyState.example`.
 - Export CSV is disabled.
 
-**To trigger it in the prototype:** set Region to **Ireland** and Date to **Last 30 days** on Recipe popularity, then open Most downloaded.
+**To trigger it in the prototype:** on Recipe popularity, use **Show empty state** in the Prototype panel (or set Region to **Ireland** and Date to **Last 30 days**), then open Most downloaded.
 
 ## 7. Content per dashboard
 
@@ -255,7 +266,8 @@ style.html            ← look & feel options (phase 1)
 styles/tokens.css     ← from docs/design-system.md
 styles/ui.css         ← .btn, .badge, .select etc.
 styles/app.css
-src/main.js           ← routing, view toggle, state
+src/main.js           ← routing, view (from the URL), state
+src/prototype-panel.js ← the floating Prototype panel (section 5.6)
 src/render/*.js       ← sidebar, header, hero, insight-card, action-card, drawer, modal
 src/charts/*.js       ← bars, line, stacked, donut, wordcloud
 data/dashboard.json
@@ -285,6 +297,9 @@ scripts/screenshots.mjs  ← Playwright capture (section 12)
 - the empty state
 - the mobile menu open
 - one card with its tooltip open, and one with the unit switched to %
+- the Prototype panel open (one desktop shot only)
+
+The Prototype panel is hidden in every other shot.
 
 These go onto a separate FigJam page, "Prototype v1 · screenshots". Re-run the script after every round of changes.
 
@@ -294,12 +309,15 @@ These go onto a separate FigJam page, "Prototype v1 · screenshots". Re-run the 
 - [ ] All 12 insight cards open their drawer (desktop) or full-screen modal (mobile), from the card and from its button
 - [ ] Drawer URLs can be shared; back, Esc and × close them; focus returns to the card
 - [ ] The # / % button swaps the number and meta line on every card
-- [ ] Operational/Leadership switch hides and shows Needs action
+- [ ] The header has no view switch, on desktop or mobile
+- [ ] The Prototype panel's View switch hides and shows Needs action, and `?view=leadership` opens the Leadership view
+- [ ] The Prototype panel is a collapsed pill by default (desktop and mobile), opens on click, and closes with ×, Esc or a click outside
+- [ ] Show empty state and Reset filters in the Prototype panel work
 - [ ] Category mix Bar/Donut switch works
 - [ ] Tooltips work on hover, focus and tap
 - [ ] Export CSV downloads the drawer table
-- [ ] The empty state can be reached (Ireland, Last 30 days, Most downloaded)
+- [ ] The empty state can be reached (Ireland, Last 30 days, Most downloaded), by hand or from the Prototype panel
 - [ ] Nav: Dashboard group collapses; other items show the "Not in this prototype" toast
 - [ ] No console errors; keyboard-only run-through passes
-- [ ] Screenshot script runs and produces the full set
+- [ ] Screenshot script runs and produces the full set, with the Prototype panel hidden except in its own shot
 - [ ] Published to GitHub Pages and the link works

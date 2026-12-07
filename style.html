@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles/ui.css">
   <link rel="stylesheet" href="styles/app.css">
   <link rel="stylesheet" href="styles/style-page.css">
+  <link rel="stylesheet" href="styles/prototype-panel.css">
   <script type="module" src="src/style-page.js"></script>
 </head>
 <body>
@@ -17,7 +18,7 @@
     <header class="sp-intro">
       <h1>Look and feel: Editorial</h1>
       <p class="lede">Round 2. The Editorial direction is picked. This page breaks it into numbered sections so each part can be reviewed on its own before more screens are built.</p>
-      <p>Everything is rendered from <code>data/dashboard.json</code> and is live: hover, tab, switch # / %, toggle the nav group and the view switch. Feedback by section number works best, e.g. “5: drop the avatar”.</p>
+      <p>Everything is rendered from <code>data/dashboard.json</code> and is live: hover, tab, switch # / %, toggle the nav group, and use the Prototype panel in the bottom-right corner. Feedback by section number works best, e.g. “5: drop the avatar”.</p>
       <nav class="sp-toc" aria-label="Sections">
         <a class="btn btn-outline btn-sm" href="#s0">0 · Together</a>
         <a class="btn btn-outline btn-sm" href="#s1">1 · Colour</a>
@@ -29,13 +30,15 @@
         <a class="btn btn-outline btn-sm" href="#s7">7 · Needs action</a>
         <a class="btn btn-outline btn-sm" href="#s8">8 · Drawer header</a>
         <a class="btn btn-outline btn-sm" href="#s9">9 · Tooltips and states</a>
+        <a class="btn btn-outline btn-sm" href="#s10">10 · Prototype panel</a>
       </nav>
     </header>
 
     <section class="sp-section" id="s0" aria-labelledby="s0-t">
       <div class="sp-section-head">
         <h2 class="sp-title" id="s0-t"><span class="sp-num">0</span> All together</h2>
-        <div class="sp-list"><h4>What this shows</h4><ul><li>Recipe popularity at 1240 px, Operational view, composed from the sections below</li></ul></div>
+        <div class="sp-list"><h4>What this shows</h4><ul><li>Recipe popularity at 1240 px, composed from the sections below</li>
+          <li>Switch to the Leadership view from the Prototype panel (bottom-right): Needs action disappears. <code>?view=leadership</code> works too</li></ul></div>
       </div>
       <div data-section="overview"></div>
     </section>
@@ -91,14 +94,13 @@
       <div class="sp-section-head">
         <h2 class="sp-title" id="s4-t"><span class="sp-num">4</span> Page header</h2>
         <div class="sp-list"><h4>New in this round</h4><ul>
-          <li>Operational | Leadership as a round segmented switch, with the selected view in burgundy</li>
+          <li>No view switch: in the product the view comes from permissions. The prototype sets it from the Prototype panel</li>
           <li>Filters as <code>.select</code> dropdowns with a small label above. Recipe loading has the date only</li>
           <li>Page icons follow the brand heading style: a white icon (menu_book, search, favorite) in a 40px burgundy circle, centred on the h1</li>
         </ul></div>
         <div class="sp-list is-decide"><h4>To decide</h4><ul>
           <li>Are those the right page icons?</li>
           <li>Should the filter labels show, or would the values alone be enough?</li>
-          <li>Selected view in burgundy or teal?</li>
         </ul></div>
       </div>
       <div data-section="headers"></div>
@@ -181,6 +183,20 @@
         </ul></div>
       </div>
       <div data-section="states"></div>
+    </section>
+
+    <section class="sp-section" id="s10" aria-labelledby="s10-t">
+      <div class="sp-section-head">
+        <h2 class="sp-title" id="s10-t"><span class="sp-num">10</span> Prototype panel</h2>
+        <div class="sp-list"><h4>New in this round</h4><ul>
+          <li>The pill in the bottom-right corner of this page. It's a review tool, not part of the product, so it uses neutral greys and the system font instead of the cookbook's tokens</li>
+          <li>Open it to switch the view (Operational | Leadership), show the empty state (Ireland, Last 30 days) or reset the filters. ×, Esc or a click outside closes it</li>
+          <li>It sits above everything, stays a small pill on mobile, and is hidden in screenshots except for one shot of it open</li>
+        </ul></div>
+        <div class="sp-list is-decide"><h4>To decide</h4><ul>
+          <li>Should it say which dashboard the filter actions apply to, once there are three?</li>
+        </ul></div>
+      </div>
     </section>
   </main>
 </body>
