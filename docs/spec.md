@@ -138,7 +138,7 @@ Top to bottom:
 | Meta line | `meta[unit]` in a muted colour, then `delta` coloured green (+) or red (−). Directly under the number with a tight gap (`--space-1`) |
 | Tag | If `tag` is set, a small orange chip (e.g. "Tracking to build", "Target to confirm") |
 | Text button | `cta` followed by ›, e.g. "View monthly downloads ›", as a **text button** (`btn-link`), pinned to the bottom of the card so the buttons line up across a row. The chevron is centred on the text and stays with the last word when the label wraps. Underlines on hover; visible focus ring. **It's the only thing that opens the drawer** |
-| Card | **Not clickable** and has no hover state or focus stop of its own. The target is the text button |
+| Card | **Not clickable** and has no hover state or focus stop of its own. The target is the text button. Padding is 16px all round (`--insight-card-padding`), tighter than the 24px on other cards, to leave more room for content |
 
 ### 5.4 Needs action (Operational view only)
 - **Section heading:** an icon followed by "Needs action". This is the only icon in the section.

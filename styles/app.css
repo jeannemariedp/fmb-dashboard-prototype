@@ -84,7 +84,7 @@
 
 /* ---------- Insight cards ---------- */
 .insight-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--section-gap); }
-.insight { display: flex; flex-direction: column; gap: var(--card-gap); min-width: 0; }
+.insight { display: flex; flex-direction: column; gap: var(--card-gap); min-width: 0; padding: var(--insight-card-padding); }
 /* Top: label and subject on the left, the media slot top-right */
 .insight-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); }
 .insight-titles { display: grid; justify-items: start; gap: var(--space-1); min-width: 0; }

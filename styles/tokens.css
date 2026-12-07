@@ -104,6 +104,7 @@
   --page-padding: var(--space-8);
   --section-gap: var(--space-5);
   --card-padding: var(--space-6);
+  --insight-card-padding: var(--space-4);
   --card-radius: var(--radius-lg);
   --card-gap: var(--space-3);
   --number-font: var(--font-serif);
