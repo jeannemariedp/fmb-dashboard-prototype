@@ -6,6 +6,19 @@
 
 ---
 
+## Review scope (v1)
+
+Scope for the next client review. Build only this, to the sections it points to:
+
+- **Recipe popularity** page only (section 5): sidebar, header with filters, hero chart, the 4 insight cards with the # / % switch, Needs action, and the Prototype panel with the **View switch only** (no filter actions).
+- **Most downloaded** drawer only (sections 6.1–6.2): opens from its card's text button and by its link; ×, Esc, the scrim and the browser back button close it; focus goes back to the card; Export CSV works.
+- **Mobile** for those two (sections 3.3 and 6.3).
+- Anything outside this scope shows a small toast, **"Not in this review"**: the other 3 insight cards, the other nav items (the other dashboards included) and the Needs action rows.
+
+Everything else in this spec comes after the review.
+
+---
+
 ## 1. What this prototype is for
 
 The FMB cookbook is BaxterStorey's recipe platform. Chefs search for recipes, view them and download them as PDFs. The culinary team curates the library.

@@ -24,6 +24,27 @@
       "Operational",
       "Leadership"
     ],
+    "ui": {
+      "needsAction": "Needs action",
+      "showing": "Showing",
+      "region": "Region",
+      "date": "Date",
+      "unitToggle": { "number": "Show #", "percent": "Show %" },
+      "showAs": { "number": "Show as #", "percent": "Show as %" },
+      "latest": "latest",
+      "lastYear": "Last year",
+      "close": "Close",
+      "back": "Back",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "exportCsv": "Export CSV",
+      "defaultFootnote": "Counts complete recipes only · Data complete {dataComplete}",
+      "swipeNote": "Swipe the table for {n} more columns →",
+      "sampleData": "Sample data only. The numbers don't change with the filters.",
+      "notInReview": "Not in this review",
+      "notInPrototype": "Not in this prototype",
+      "rowToast": "Would open the recipe editor"
+    },
     "prototypePanel": {
       "label": "Prototype",
       "title": "Prototype controls",

@@ -25,8 +25,9 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
  * onView(view) runs on start and whenever the view changes.
  * onEmptyState(filters) and onReset() let the page set its own filters.
  * getScope() names the dashboard the filter actions apply to.
+ * showFilters: false leaves out the Filters group (review scope v1: view switch only).
  */
-export function initPrototypePanel({ copy, views, getScope = () => '', onView = () => {}, onEmptyState = () => {}, onReset = () => {} }) {
+export function initPrototypePanel({ copy, views, showFilters = true, getScope = () => '', onView = () => {}, onEmptyState = () => {}, onReset = () => {} }) {
   let view = viewFromUrl(views);
   applyView(view, views);
 
@@ -47,14 +48,14 @@ export function initPrototypePanel({ copy, views, getScope = () => '', onView = 
         </div>
         <p class="proto-hint">${esc(copy.viewNote)}</p>
       </div>
-      <div class="proto-group" role="group" aria-labelledby="proto-filters">
+      ${showFilters ? `<div class="proto-group" role="group" aria-labelledby="proto-filters">
         <p class="proto-legend" id="proto-filters">${esc(copy.filters)}</p>
         <p class="proto-hint" data-proto-scope></p>
         <div class="proto-actions">
           <button class="proto-btn" type="button" data-proto-action="empty">${esc(copy.showEmptyState)}</button>
           <button class="proto-btn" type="button" data-proto-action="reset">${esc(copy.resetFilters)}</button>
         </div>
-      </div>
+      </div>` : ''}
     </section>
     <button class="proto-pill" type="button" aria-expanded="false" aria-controls="proto-panel">
       <span class="proto-dot" aria-hidden="true"></span>${esc(copy.label)}
@@ -65,9 +66,9 @@ export function initPrototypePanel({ copy, views, getScope = () => '', onView = 
   const panel = root.querySelector('.proto-panel');
 
   const setOpen = (open, { focusPill = false } = {}) => {
-    if (open) {
+    const el = root.querySelector('[data-proto-scope]');
+    if (open && el) {
       const scope = getScope();
-      const el = root.querySelector('[data-proto-scope]');
       el.textContent = scope ? `${copy.appliesTo} ${scope}` : '';
       el.hidden = !scope;
     }
@@ -93,8 +94,8 @@ export function initPrototypePanel({ copy, views, getScope = () => '', onView = 
       onView(view);
     });
   });
-  root.querySelector('[data-proto-action="empty"]').addEventListener('click', () => onEmptyState(copy.emptyStateFilters));
-  root.querySelector('[data-proto-action="reset"]').addEventListener('click', () => onReset());
+  root.querySelector('[data-proto-action="empty"]')?.addEventListener('click', () => onEmptyState(copy.emptyStateFilters));
+  root.querySelector('[data-proto-action="reset"]')?.addEventListener('click', () => onReset());
 
   onView(view);
   return { getView: () => view, open: () => setOpen(true), close: () => setOpen(false) };

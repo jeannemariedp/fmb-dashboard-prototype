@@ -29,11 +29,11 @@ function roundedTopRect(x, y, w, h, r) {
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 }
 
-export function barsLine(chart, { treatment = 'editorial', width = 960, unit = '' } = {}) {
+export function barsLine(chart, { treatment = 'editorial', width = 960, unit = '', lastYear = 'Last year' } = {}) {
   const t = TREATMENTS[treatment];
   const { x, bars, line } = chart;
   const padL = t.yAxis === 'left' ? 48 : 8;
-  const padR = t.yAxis === 'right' ? 48 : t.labels === 'story' ? 96 : 8;
+  const padR = t.yAxis === 'right' ? 48 : t.labels === 'story' ? (width < 560 ? 64 : 96) : 8;
   const padT = t.labels === 'none' ? 12 : 28;
   const padB = 28;
   const plotW = width - padL - padR;
@@ -71,7 +71,10 @@ export function barsLine(chart, { treatment = 'editorial', width = 960, unit = '
     const tip = `${x[i]} · ${fmt(v)} ${bars.name.toLowerCase()}${line ? ` · ${line.name.toLowerCase()} ${fmt(line.values[i])}` : ''}`;
     out.push(`<path d="${roundedTopRect(cx(i) - bw / 2, y, bw, h, t.radius)}" fill="${fill}" class="chart-bar"/>`);
     out.push(`<rect x="${padL + band * i}" y="${padT}" width="${band}" height="${plotH}" fill="transparent" class="chart-hit" data-tip="${tip}"/>`);
-    out.push(`<text x="${cx(i)}" y="${t.h - 8}" text-anchor="middle" class="chart-tick${hi ? ' is-strong' : ''}">${x[i]}</text>`);
+    // On narrow charts, label every other month (always the latest)
+    if (band >= 30 || (last - i) % 2 === 0) {
+      out.push(`<text x="${cx(i)}" y="${t.h - 8}" text-anchor="middle" class="chart-tick${hi ? ' is-strong' : ''}">${x[i]}</text>`);
+    }
   });
 
   // Comparison line
@@ -83,7 +86,7 @@ export function barsLine(chart, { treatment = 'editorial', width = 960, unit = '
       const lv = line.values[last];
       if (t.labels === 'story') {
         out.push(`<circle cx="${cx(last)}" cy="${yOf(lv)}" r="3" fill="${stroke}"/>`);
-        out.push(`<text x="${cx(last) + bw / 2 + 10}" y="${yOf(lv) + 4}" class="chart-direct">Last year ${fmt(lv)}</text>`);
+        out.push(`<text x="${cx(last) + bw / 2 + 10}" y="${yOf(lv) + 4}" class="chart-direct">${width < 560 ? '' : `${lastYear} `}${fmt(lv)}</text>`);
       }
     }
   }

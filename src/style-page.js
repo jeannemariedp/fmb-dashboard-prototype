@@ -3,8 +3,9 @@
 
 import { loadIcons, icon } from './icons.js';
 import { initPrototypePanel } from './prototype-panel.js';
+import { wireTooltips, makeToast } from './ui.js';
 import {
-  UI, esc, otherUnit, sidebar, pageHeader, labelTip, unitButton,
+  UI, setUI, esc, otherUnit, sidebar, pageHeader, labelTip, unitButton,
   insightCard, actionRow, needsAction, heroCard, drawerHeader,
 } from './render/components.js';
 
@@ -184,46 +185,8 @@ function fillContrast() {
 
 // ---------- Behaviour ----------
 
-function wireTooltips() {
-  const tip = document.createElement('div');
-  tip.className = 'tip is-floating';
-  tip.setAttribute('role', 'tooltip');
-  tip.id = 'floating-tip';
-  tip.hidden = true;
-  document.body.append(tip);
-  let current = null;
-  const show = (el) => {
-    current = el;
-    tip.textContent = el.dataset.tip;
-    tip.hidden = false;
-    el.setAttribute('aria-describedby', tip.id);
-    const r = el.getBoundingClientRect();
-    const tr = tip.getBoundingClientRect();
-    let left = r.left + r.width / 2 - tr.width / 2 + window.scrollX;
-    left = Math.max(8, Math.min(left, document.documentElement.clientWidth - tr.width - 8));
-    tip.style.left = `${left}px`;
-    tip.style.top = `${r.top + window.scrollY - tr.height - 8}px`;
-  };
-  const hide = () => { current?.removeAttribute('aria-describedby'); current = null; tip.hidden = true; };
-  document.addEventListener('mouseover', (e) => { const el = e.target.closest('[data-tip]'); if (el) show(el); });
-  document.addEventListener('mouseout', (e) => { if (e.target.closest('[data-tip]')) hide(); });
-  document.addEventListener('focusin', (e) => { const el = e.target.closest('[data-tip]'); if (el) show(el); });
-  document.addEventListener('focusout', hide);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
-}
-
 function wireInteractions() {
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.setAttribute('role', 'status');
-  document.body.append(toast);
-  let timer;
-  const say = (msg) => {
-    toast.textContent = msg;
-    toast.classList.add('is-shown');
-    clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.remove('is-shown'), 1800);
-  };
+  const say = makeToast();
 
   document.addEventListener('click', (e) => {
     const unit = e.target.closest('[data-unit-toggle]');
@@ -246,9 +209,9 @@ function wireInteractions() {
     }
     if (e.target.closest('.label-tip, .states, select')) return;
     const link = e.target.closest('a[href^="#"]');
-    if (link) { e.preventDefault(); if (link.matches('[data-not-built]')) say('Not in this prototype'); return; }
+    if (link) { e.preventDefault(); if (link.matches('[data-not-built]')) say(UI.notInPrototype); return; }
     if (e.target.closest('[data-drawer]')) say('Opens the insight drawer (step 2)');
-    else if (e.target.closest('.action-row')) say('Would open the recipe editor');
+    else if (e.target.closest('.action-row')) say(UI.rowToast);
   });
 }
 
@@ -279,6 +242,7 @@ async function start() {
       'donut_large', 'nutrition', 'eco', 'campaign', 'trending_up', 'trending_down', 'local_fire_department', 'query_stats']),
     loadIcons(['baxterstorey-logo'], 'assets/'),
   ]);
+  setUI(data.meta.ui);
   document.querySelectorAll('[data-section]').forEach((slot) => {
     slot.innerHTML = SECTIONS[slot.dataset.section](data);
   });

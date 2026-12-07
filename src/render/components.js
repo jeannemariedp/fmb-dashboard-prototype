@@ -4,17 +4,10 @@
 import { icon } from '../icons.js';
 import { barsLine } from '../charts/bars-line.js';
 
-// Interface labels. These move into data/dashboard.json when the screens are built.
-export const UI = {
-  needsAction: 'Needs action',
-  showing: 'Showing',
-  showAs: { number: 'Show as #', percent: 'Show as %' },
-  unitSymbol: { number: '#', percent: '%' },
-  unitToggle: { number: 'Show #', percent: 'Show %' },
-  close: 'Close',
-  region: 'Region',
-  date: 'Date',
-};
+// Interface labels, from meta.ui in data/dashboard.json. Call setUI() once
+// the data has loaded, before rendering.
+export let UI = {};
+export function setUI(ui) { UI = ui; }
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const tone = (s) => (/^\+/.test(s) ? 'is-up' : /^[−-]/.test(s) ? 'is-down' : '');
@@ -29,7 +22,7 @@ function navItem(item, activeRoute) {
   return `<li><a class="nav-link${active ? ' is-active' : ''}" href="${href}"${active ? ' aria-current="page"' : ''}${item.route ? '' : ' data-not-built'}>${icon(item.icon)}<span>${esc(item.label)}</span></a></li>`;
 }
 
-export function sidebar(meta, activeRoute, { groupsOpen = true } = {}) {
+export function sidebar(meta, activeRoute, { groupsOpen = true, id = '' } = {}) {
   const items = meta.nav.map((item) => {
     if (item.divider) return '<li class="nav-divider" role="separator"></li>';
     if (item.group) {
@@ -42,7 +35,8 @@ export function sidebar(meta, activeRoute, { groupsOpen = true } = {}) {
     return navItem(item, activeRoute);
   }).join('');
   return `
-    <nav class="sidebar" aria-label="Main">
+    <nav class="sidebar"${id ? ` id="${id}"` : ''} aria-label="Main">
+      <button class="btn btn-icon sidebar-close" type="button" aria-label="${esc(UI.closeMenu)}">${icon('close')}</button>
       <a class="sidebar-logo" href="#" data-not-built>${icon('baxterstorey-logo')}<span class="visually-hidden">${esc(meta.logoAlt)} · ${esc(meta.product)}</span></a>
       <ul class="nav-list">${items}</ul>
     </nav>`;
@@ -163,14 +157,14 @@ export function needsAction(actions) {
     </section>`;
 }
 
-function legend(items) {
+export function legend(items) {
   return `<ul class="legend">${items.map(([name, kind]) => `<li><span class="key key-${kind}"></span>${esc(name)}</li>`).join('')}</ul>`;
 }
 
 export function heroCard(hero) {
   const c = hero.chart;
   const items = [[c.bars.name, 'neutral']];
-  if (c.bars.highlightLast) items.push([`${c.x[c.x.length - 1]} (latest)`, 'accent']);
+  if (c.bars.highlightLast) items.push([`${c.x[c.x.length - 1]} (${UI.latest})`, 'accent']);
   if (c.line) items.push([c.line.name, c.line.dashed ? 'dashed' : 'line']);
   return `
     <section class="chart-card">
@@ -178,7 +172,7 @@ export function heroCard(hero) {
         <h3 class="card-title">${labelTip(hero.title, hero.tooltip)}</h3>
         ${legend(items)}
       </div>
-      ${barsLine(c)}
+      <div class="chart-slot" data-chart="hero">${barsLine(c, { lastYear: UI.lastYear })}</div>
     </section>`;
 }
 

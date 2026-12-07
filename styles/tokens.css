@@ -1,5 +1,7 @@
-/* Design tokens · from docs/design-system.md
-   ShadCN semantic names, populated with the cookbook palette.
+/* Design tokens · final look and feel: Editorial
+   From docs/design-system.md: ShadCN semantic names, populated with the
+   cookbook palette. Picked 7 Dec 2026 and made final for review v1;
+   style.html is the reference page for every token below.
    The only file in the prototype that holds raw colour values. */
 
 @font-face { font-family: "Lora"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/lora-latin-600-normal.woff2") format("woff2"); }
@@ -62,6 +64,10 @@
   --chart-label: var(--muted-foreground-text);
   --chart-label-strong: var(--foreground);
   --chart-label-accent: var(--primary-text);
+  --chart-band: color-mix(in srgb, var(--muted-foreground) 8%, var(--card)); /* seasonal bands behind a line chart */
+  --chart-text: 0.75rem;
+  --chart-text-direct: 0.8125rem;
+  --chart-text-callout: 0.875rem;
 
   /* Type */
   --font-serif: "Lora", Georgia, "Times New Roman", serif;
@@ -102,7 +108,7 @@
   --duration-drawer: 220ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* Layout · Editorial direction (picked 7 Dec 2026) */
+  /* Layout · Editorial */
   --page-padding: var(--space-8);
   --section-gap: var(--space-5);
   --card-padding: var(--space-6);
@@ -132,6 +138,7 @@
   --proto-selected-foreground: #24292f;
   --proto-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --proto-z: 1000;
+  --proto-clearance: calc(1.75rem + 2 * var(--space-4)); /* room under page and drawer content so the pill never covers a control */
 
   /* Sidebar · matches the cookbook's own side nav */
   --nav-active: color-mix(in srgb, var(--dark-foreground) 16%, var(--dark));
@@ -145,4 +152,27 @@
   /* Layout */
   --sidebar-width: 200px;
   --drawer-width: 760px;
+  --topbar-height: 3.5rem;   /* mobile and tablet top bar, and the mobile modal bar */
+  --page-padding-mobile: var(--space-4);
+  --h1-size-mobile: var(--h2-size);
+  --drawer-title-size-mobile: var(--h3-size);
+  --nav-panel-width: calc(var(--sidebar-width) + var(--space-12));
+  --tap-target: 2.75rem;     /* minimum touch target on mobile */
+  /* Breakpoints (media queries can't read custom properties, so these are
+     for reference): mobile below 768px, tablet 768–1239px, desktop 1240px+ */
+
+  /* Stacking: page < nav panel < drawer < tooltip and toast < Prototype panel */
+  --z-topbar: 20;
+  --z-nav: 30;
+  --z-drawer: 40;
+  --z-tip: 60;
+  --z-toast: 70;
+
+  /* Drawer band: one hue, subtle, vertical (design system § Gradients) */
+  --drawer-band: linear-gradient(180deg, var(--brand), color-mix(in srgb, var(--brand) 78%, var(--dark)));
+  --on-brand-muted: color-mix(in srgb, var(--brand-foreground) 82%, transparent);
+  --on-brand-border: color-mix(in srgb, var(--brand-foreground) 40%, transparent);
+  --on-brand-hover: color-mix(in srgb, var(--brand-foreground) 12%, transparent);
+  /* The insight card whose button opened the drawer */
+  --opener-ring: var(--primary);
 }

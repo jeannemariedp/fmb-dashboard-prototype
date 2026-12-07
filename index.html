@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe popularity · FMB cookbook</title>
+  <link rel="preload" href="fonts/lora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/ui.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" href="styles/prototype-panel.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <!-- Rendered from data/dashboard.json by src/main.js -->
+  <div class="app" data-app></div>
+
+  <!-- Insight drawer (desktop) / full-screen modal (mobile), outside the app so the app can go inert -->
+  <div class="drawer-layer" data-drawer-layer hidden>
+    <div class="scrim drawer-scrim"></div>
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title"></div>
+  </div>
+</body>
+</html>
