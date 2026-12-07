@@ -29,6 +29,7 @@ function table(t) {
       <div class="table-scroll" tabindex="0" role="region" aria-label="${esc(t.caption)}" style="--table-columns: ${t.columns.length}">
         <table class="table"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
       </div>
+      <div class="table-scrollbar" aria-hidden="true"><span class="table-scrollbar-thumb"></span></div>
       ${extra > 0 ? `<p class="table-swipe">${esc(UI.swipeNote.replace('{n}', extra))}</p>` : ''}
     </div>`;
 }

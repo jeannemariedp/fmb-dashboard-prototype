@@ -218,7 +218,7 @@ html.is-locked { overflow: hidden; }
 .key-line-accent { height: 0; width: 18px; border-top: 2px solid var(--chart-accent); border-radius: 0; }
 .key-band { background: var(--chart-band); border: 1px solid var(--border); }
 .table-scroll { overflow-x: auto; border-radius: var(--radius-sm); }
-.table-swipe { display: none; }
+.table-swipe, .table-scrollbar { display: none; }
 .drawer-foot {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
   padding: var(--space-4) var(--space-6) var(--proto-clearance); border-top: 1px solid var(--border);
@@ -309,8 +309,16 @@ html.is-locked { overflow: hidden; }
   .drawer-layer .kpi-value { font-size: var(--h4-size); }
   .drawer-layer .chart-card { padding: var(--space-4); }
   /* Tables show the first 3 columns; swipe for the rest */
-  .drawer-layer .table { table-layout: fixed; width: calc(100% * var(--table-columns) / 3); min-width: 100%; }
+  /* The table runs off the right edge of the screen, so the 4th column peeks in */
+  .drawer-layer .table-scroll { margin-right: calc(var(--space-4) * -1); border-radius: 0; scrollbar-width: none; }
+  .drawer-layer .table-scroll::-webkit-scrollbar { display: none; }
+  .drawer-layer .table { table-layout: fixed; width: calc((100% + var(--table-peek)) * var(--table-columns) / 4); min-width: 100%; }
   .drawer-layer .table th, .drawer-layer .table td { white-space: normal; }
+  .drawer-layer .table th:last-child, .drawer-layer .table td:last-child { padding-right: var(--space-4); }
+  /* A thin scroll bar under the table, visible without scrolling */
+  .table-scrollbar { display: block; position: relative; height: var(--scrollbar-size); margin-top: var(--space-2); border-radius: var(--radius-full); background: var(--scrollbar-track); overflow: hidden; }
+  .table-scrollbar[hidden] { display: none; }
+  .table-scrollbar-thumb { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-full); background: var(--scrollbar-thumb); }
   .table-swipe { display: block; margin-top: var(--space-2); font-size: var(--text-xs); color: var(--muted-foreground-text); }
   .drawer-foot { flex-direction: column; align-items: stretch; padding: var(--space-4) var(--space-4) var(--proto-clearance); }
   .drawer-export { width: 100%; height: var(--tap-target); }

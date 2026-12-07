@@ -161,6 +161,10 @@
   --drawer-title-size-mobile: var(--h3-size);
   --nav-panel-width: calc(var(--sidebar-width) + var(--space-12));
   --tap-target: 2.75rem;     /* minimum touch target on mobile */
+  --table-peek: var(--space-6); /* mobile tables: how far the 4th column runs past the screen edge, so its values are cut off */
+  --scrollbar-size: 4px;
+  --scrollbar-track: var(--muted);
+  --scrollbar-thumb: color-mix(in srgb, var(--muted-foreground) 55%, var(--card));
   /* Breakpoints (media queries can't read custom properties, so these are
      for reference): mobile below 768px, tablet 768–1239px, desktop 1240px+ */
 

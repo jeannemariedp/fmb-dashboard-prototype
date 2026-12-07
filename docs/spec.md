@@ -213,7 +213,7 @@ From `drawers[<id>]`, top to bottom:
 - **Under the bar:** the same content as desktop, stacked.
   - The three summary numbers become full-width rows (label on the left, value and note on the right).
   - The chart card goes full width, with the legend wrapping.
-  - **Tables show the first 3 columns.** The rest are available by swiping sideways (horizontal scroll), with a note "Swipe the table for N more columns →".
+  - **Tables show the first 3 columns.** The table runs off the right edge of the screen, so the 4th column is cut off by the edge. The rest are available by swiping sideways (horizontal scroll). A thin scroll bar under the table is visible from the start (drawn by the page, as iOS hides its own until you scroll), with a note "Swipe the table for N more columns →".
   - Export CSV becomes a full-width button.
 - **Back:** ‹ and the browser back button both close the modal.
 

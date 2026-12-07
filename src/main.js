@@ -79,6 +79,7 @@ function renderCharts() {
   if (drawerSlot?.clientWidth && state.drawer) {
     drawerSlot.innerHTML = lineChart(data.drawers[state.drawer].chart, { width: drawerSlot.clientWidth, height: MOBILE.matches ? 220 : 240 });
   }
+  updateTableScrollbar();
 }
 
 // ---------- Mobile and tablet nav panel ----------
@@ -138,9 +139,25 @@ function openDrawer(id) {
   state.untrap = trapFocus(panel);
   focusables(panel)[0]?.focus({ preventScroll: true });
 
+  // The table's scroll bar (mobile) follows the swipe
+  panel.querySelector('.table-scroll')?.addEventListener('scroll', updateTableScrollbar, { passive: true });
+
   // The mobile top bar gets its bottom border once content scrolls under it
   const scroller = panel.querySelector('.drawer-scroll');
   scroller.addEventListener('scroll', () => panel.classList.toggle('is-scrolled', scroller.scrollTop > 0), { passive: true });
+}
+
+// A drawn scroll bar, always visible: iOS hides its own until you scroll
+// and ignores scroll bar styling.
+function updateTableScrollbar() {
+  const scroller = document.querySelector('.drawer .table-scroll');
+  const bar = document.querySelector('.drawer .table-scrollbar');
+  if (!scroller || !bar) return;
+  const { scrollWidth, clientWidth, scrollLeft } = scroller;
+  bar.hidden = scrollWidth <= clientWidth + 1;
+  const thumb = bar.firstElementChild;
+  thumb.style.width = `${(clientWidth / scrollWidth) * 100}%`;
+  thumb.style.left = `${(scrollLeft / scrollWidth) * 100}%`;
 }
 
 function closeDrawer({ fromHistory = false } = {}) {
