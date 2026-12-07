@@ -3,6 +3,8 @@
    .table. Tokens only, no raw values. */
 
 *, *::before, *::after { box-sizing: border-box; }
+/* No grey/blue tap flash on touch: buttons and rows have their own hover and focus states */
+* { -webkit-tap-highlight-color: transparent; }
 
 body {
   margin: 0;

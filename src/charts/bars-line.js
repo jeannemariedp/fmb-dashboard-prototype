@@ -100,7 +100,8 @@ export function barsLine(chart, { treatment = 'editorial', width = 960, unit = '
     const v = bars.values[last];
     const peakPrev = bars.values.slice(0, last).reduce((m, val, i, a) => (val > a[m] ? i : m), 0);
     const low = bars.values.reduce((m, val, i, a) => (val < a[m] ? i : m), 0);
-    [peakPrev, low].forEach((i) => {
+    // On narrow charts the month before the latest has no room for a label
+    [peakPrev, low].filter((i) => !(width < 560 && i === last - 1)).forEach((i) => {
       out.push(`<text x="${cx(i)}" y="${yOf(bars.values[i]) - 8}" text-anchor="middle" class="chart-value is-quiet">${fmt(bars.values[i])}</text>`);
     });
     out.push(`<text x="${cx(last) + bw / 2 + 10}" y="${yOf(v) + 4}" class="chart-direct is-strong">${x[last]} ${fmt(v)}</text>`);
