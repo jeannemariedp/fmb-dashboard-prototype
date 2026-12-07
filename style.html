@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Look and feel · FMB culinary dashboard</title>
+  <link rel="preload" href="fonts/lora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/ui.css">
+  <link rel="stylesheet" href="styles/style-page.css">
+  <script type="module" src="src/style-page.js"></script>
+</head>
+<body>
+  <main class="sp">
+    <header class="sp-intro">
+      <h1>Look and feel: three directions</h1>
+      <p class="lede">The same components, rendered from <code>data/dashboard.json</code>, in three directions. All three use the cookbook's tokens, Lora and Lato, and the Material Symbols icons. They differ only in density, card layout and chart treatment.</p>
+      <p>Everything is live: hover or tab through the cards, switch # / %, hover the bars and rows. Pick one direction, or name the parts you'd mix, and I'll set it in <code>styles/tokens.css</code> before building the dashboards.</p>
+      <nav class="sp-jump" aria-label="Directions">
+        <a class="btn btn-outline btn-sm" href="#open">A · Open</a>
+        <a class="btn btn-outline btn-sm" href="#compact">B · Compact</a>
+        <a class="btn btn-outline btn-sm" href="#editorial">C · Editorial</a>
+      </nav>
+    </header>
+
+    <table class="sp-compare">
+      <thead>
+        <tr><th scope="col"></th><th scope="col">A · Open</th><th scope="col">B · Compact</th><th scope="col">C · Editorial</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Density</th><td>Spacious: 24 px card padding and gaps, 32 px page margin</td><td>Tight: 16 px padding and gaps; more on screen at 1240 px</td><td>Spacious, like A, with a larger serif number</td></tr>
+        <tr><th scope="row">Insight card</th><td>Label, number, subject, meta, CTA. Round # / % button</td><td>Number and tag on one line; subject below a hairline; small CTA; square # / % button</td><td>Subject leads in Lora, then the number in Lora. The story first, then the figure</td></tr>
+        <tr><th scope="row">Action card</th><td>Rows separated by space only</td><td>Rows in a ruled list</td><td>Rows separated by hairlines</td></tr>
+        <tr><th scope="row">Chart</th><td>Soft grey bars with rounded tops, dashed grid, axis on the left</td><td>Thin square bars, axis on the right, value on the latest bar</td><td>Wide bars, no grid or axis, direct labels for the peak, the low and the latest</td></tr>
+        <tr><th scope="row">Drawer header</th><td>Lora title, outline Showing tags, three boxed numbers</td><td>Smaller title, grey Showing tags, numbers in one ruled strip</td><td>Burgundy brand band (one-hue gradient), white title and tags, numbers set off by rules</td></tr>
+        <tr><th scope="row">Sidebar</th><td>Active page as a teal pill</td><td>Active page as a teal edge bar, tighter rows</td><td>Active page as a burgundy pill</td></tr>
+      </tbody>
+    </table>
+
+    <aside class="sp-note" aria-labelledby="contrast-title">
+      <h3 id="contrast-title">For the designer: contrast against WCAG AA (spec §9)</h3>
+      <p>The tokens are used as the design system gives them. Four of them are below 4.5:1 for small text on a white card, and these apply to all three directions:</p>
+      <ul>
+        <li><code>--muted-foreground</code> #8e8983: 3.5:1 (card labels, meta lines, sub-lines)</li>
+        <li><code>--primary</code> #048b84: 4.2:1 (CTA text, row actions, “View all” links)</li>
+        <li><code>--status-success</code> #0a8f5c: 4.1:1 (+ deltas)</li>
+        <li><code>--status-warning</code> #e08a2b: 2.7:1 as text, so the tags put dark text on an orange fill (about 7:1) instead</li>
+      </ul>
+      <p>Do you want me to add darker text variants (for example <code>--muted-foreground</code> darkened for text only), or keep the cookbook values as they are?</p>
+    </aside>
+
+    <section class="sp-section" id="open" aria-labelledby="open-title">
+      <div class="sp-section-head">
+        <span class="sp-eyebrow">Direction A</span>
+        <h2 id="open-title">Open</h2>
+        <p>Closest to the cookbook as it is: ShadCN spacing, calm cards and a soft chart. Easy to read in a review session, but the row of 5 cards on Recipe loading will be tight at 1240 px.</p>
+      </div>
+      <div data-board="open"></div>
+    </section>
+
+    <section class="sp-section" id="compact" aria-labelledby="compact-title">
+      <div class="sp-section-head">
+        <span class="sp-eyebrow">Direction B</span>
+        <h2 id="compact-title">Compact</h2>
+        <p>The most information per screen: hairline structure, smaller labels, and a chart that reads like a report. The page title steps down to h2 size, which keeps the tracking. It feels the most like a working tool and the least like the cookbook.</p>
+      </div>
+      <div data-board="compact"></div>
+    </section>
+
+    <section class="sp-section" id="editorial" aria-labelledby="editorial-title">
+      <div class="sp-section-head">
+        <span class="sp-eyebrow">Direction C</span>
+        <h2 id="editorial-title">Editorial</h2>
+        <p>Story-led, like the cookbook's own pages. The recipe leads the card, the numbers are set in Lora (the design system allows it for short emphasis lines), and the chart labels the moments that matter instead of drawing a grid. The burgundy drawer header is the one large brand surface.</p>
+      </div>
+      <div data-board="editorial"></div>
+    </section>
+  </main>
+</body>
+</html>
