@@ -38,6 +38,7 @@
   --status-warning: #e08a2b;
 
   /* Colour · text variants for small text and chart labels only.
+     Prototype only: not proposed for the cookbook's design system.
      Each is its cookbook colour mixed with --foreground, darkened just
      enough to pass WCAG AA (4.5:1) on --card, --background, --muted and
      --accent. Everything else (fills, borders, icons, large numbers,
@@ -50,8 +51,7 @@
 
   /* Chart colour roles (spec §8) */
   --chart-accent: var(--primary);
-  --chart-neutral: var(--muted);
-  --chart-neutral-strong: color-mix(in srgb, var(--muted-foreground) 32%, var(--card));
+  --chart-neutral: color-mix(in srgb, var(--muted-foreground) 24%, var(--card)); /* a shade up from --muted (14%) */
   --chart-muted: var(--muted-foreground);
   --chart-warning: var(--status-warning);
   --chart-series-2: var(--secondary);

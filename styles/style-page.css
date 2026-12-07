@@ -14,6 +14,7 @@
 .sp-list ul { margin: 0; padding-left: var(--space-5); font-size: var(--text-sm); }
 .sp-list li { margin: var(--space-1) 0; }
 .sp-list.is-decide h4 { color: var(--status-warning-text); }
+.sp-list.is-decided h4 { color: var(--status-success-text); }
 
 /* Frames: realistic widths. The main column at 1240 px is 1040 px wide. */
 .frame { max-width: 1040px; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; }

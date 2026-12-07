@@ -48,12 +48,12 @@
         <h2 class="sp-title" id="s1-t"><span class="sp-num">1</span> Colour</h2>
         <div class="sp-list"><h4>Set in this round</h4><ul>
           <li>Four new text tokens, each its cookbook colour darkened with <code>--foreground</code> until it passes AA on card, page, <code>--muted</code> and <code>--accent</code></li>
-          <li>Used only for small text and chart labels. Fills, borders, icons, chart marks and big numbers keep the cookbook values</li>
+          <li>Used only for small text and chart labels, and only in this prototype. Fills, borders, icons, chart marks and big numbers keep the cookbook values</li>
           <li><code>--destructive</code> already passes, so it has no variant. “Tracking to build” tags keep dark text on the orange fill (7:1)</li>
         </ul></div>
-        <div class="sp-list is-decide"><h4>To decide</h4><ul>
-          <li>Are the token names right? (<code>--muted-foreground-text</code> etc.) They follow ShadCN's naming</li>
-          <li>Should the cookbook adopt these too, or are they prototype-only?</li>
+        <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
+          <li>Names stay as they are</li>
+          <li>Prototype only: the text tokens aren't proposed for the cookbook</li>
         </ul></div>
       </div>
       <div data-section="colours"></div>
@@ -67,9 +67,8 @@
           <li>Editorial adds Lora for big numbers and card subjects (“short emphasis lines”)</li>
           <li>Lato has no 600 weight, so h3/h4 render at 700</li>
         </ul></div>
-        <div class="sp-list is-decide"><h4>To decide</h4><ul>
-          <li>Big number size: 2.75rem holds in a row of 5 (section 6), but is it too loud next to the h1?</li>
-          <li>Lora sets numbers wide. Does “13 of 50” or “#1 of 214” feel too spaced out?</li>
+        <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
+          <li>No changes: size and Lora numbers stay</li>
         </ul></div>
       </div>
       <div data-section="type"></div>
@@ -82,9 +81,11 @@
           <li><code>--dark</code> surface, product name in Lora, no icons, no Settings</li>
           <li>Current page is a <code>--brand</code> (burgundy) pill</li>
         </ul></div>
+        <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
+          <li>Keep the burgundy pill for the current page</li>
+        </ul></div>
         <div class="sp-list is-decide"><h4>To decide</h4><ul>
-          <li>Burgundy on near-black is quiet. Keep it, or use a teal pill as in direction A?</li>
-          <li>Does the cookbook's own side nav use icons? If so, should these match?</li>
+          <li>Nav icons to match the cookbook: waiting for the screenshot of the cookbook side nav</li>
         </ul></div>
       </div>
       <div data-section="sidebars"></div>
@@ -98,9 +99,9 @@
           <li>Filters as <code>.select</code> dropdowns with a small label above. Recipe loading has the date only</li>
           <li>Page icons follow the brand heading style: a white icon (menu_book, search, favorite) in a 40px burgundy circle, centred on the h1</li>
         </ul></div>
-        <div class="sp-list is-decide"><h4>To decide</h4><ul>
-          <li>Are those the right page icons?</li>
-          <li>Should the filter labels show, or would the values alone be enough?</li>
+        <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
+          <li>Keep the filter labels</li>
+          <li>Page icons stay as they are</li>
         </ul></div>
       </div>
       <div data-section="headers"></div>
@@ -110,13 +111,14 @@
       <div class="sp-section-head">
         <h2 class="sp-title" id="s5-t"><span class="sp-num">5</span> Hero chart</h2>
         <div class="sp-list"><h4>Set in this round</h4><ul>
-          <li>Wide bars with rounded tops, no grid or y axis</li>
+          <li>Wide bars with rounded tops, no grid or y axis. Grey bars are a shade up from <code>--muted</code> (<code>--chart-neutral</code>)</li>
           <li>Direct labels for the peak, the low and the latest month (teal), plus last year's value</li>
           <li>Chart labels use the new text tokens. Hover a month for its tooltip</li>
+          <li>No ⓘ: the title carries the tooltip, with a faint dotted underline that turns solid on hover or focus, like the card labels</li>
         </ul></div>
-        <div class="sp-list is-decide"><h4>To decide</h4><ul>
-          <li>Grey bars use <code>--muted</code> and are very pale. Keep them, or step them up a shade?</li>
-          <li>Without a y axis, are the direct labels enough for the COO session?</li>
+        <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
+          <li>Grey bars a shade up (now done)</li>
+          <li>Direct labels, no y axis</li>
         </ul></div>
       </div>
       <div data-section="hero"></div>
@@ -126,15 +128,15 @@
       <div class="sp-section-head">
         <h2 class="sp-title" id="s6-t"><span class="sp-num">6</span> Insight cards</h2>
         <div class="sp-list"><h4>Set in this round</h4><ul>
-          <li>Less clutter: no ⓘ. The label carries the tooltip, and underlines on hover or focus to show it's active</li>
+          <li>Less clutter: no ⓘ. The label carries the tooltip: a faint dotted underline at rest shows it has one, and turns solid on hover or focus</li>
           <li>Order: label, subject (Lora) with the image or avatar right-aligned, number with the # / % button, meta and delta, tag, text button</li>
           <li>Only the text button opens the drawer, so the card itself has no hover or click state</li>
           <li>The text button is pinned to the bottom so the buttons line up across a row</li>
         </ul></div>
-        <div class="sp-list is-decide"><h4>To decide</h4><ul>
-          <li>With no ⓘ, nothing shows the label has a tooltip until it's hovered. Add a faint dotted underline at rest?</li>
-          <li>Should the hero chart title drop its ⓘ the same way?</li>
-          <li>Recipe loading cards have no image, and long subjects wrap to 2 lines in a row of 5. Is that OK?</li>
+        <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
+          <li>Faint dotted underline at rest (now done)</li>
+          <li>The hero chart title drops its ⓘ the same way (now done, section 5)</li>
+          <li>Wrapping subjects in a row of 5 is fine</li>
         </ul></div>
       </div>
       <div data-section="insights"></div>
@@ -147,9 +149,8 @@
           <li>Heading with the only icon in the section (assignment_late, in the warning colour)</li>
           <li>Count in Lora, rows split by hairlines; on hover the detail swaps for the action</li>
         </ul></div>
-        <div class="sp-list is-decide"><h4>To decide</h4><ul>
-          <li>Is assignment_late the right icon?</li>
-          <li>Should rows show the age too (“New”, “12 days”)? It's in the data but not in the spec</li>
+        <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
+          <li>Leave as is: assignment_late icon, no age on rows</li>
         </ul></div>
       </div>
       <div data-section="actions"></div>
@@ -163,9 +164,8 @@
           <li>Read-only Showing tags as outline badges on the band</li>
           <li>Tracking banner sits under the band, as a pale orange panel</li>
         </ul></div>
-        <div class="sp-list is-decide"><h4>To decide</h4><ul>
-          <li>Banner style: pale panel as shown, or a solid orange strip?</li>
-          <li>On mobile, should the band also sit under the fixed top bar, or go plain?</li>
+        <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
+          <li>Leave as is: pale banner, and the band stays on mobile</li>
         </ul></div>
       </div>
       <div data-section="drawers"></div>
@@ -178,8 +178,8 @@
           <li>Tooltips: <code>--dark</code> fill, white text, no shadow; open on hover and focus, close with Esc</li>
           <li>Hover and focus states pinned here so they can be judged without a mouse</li>
         </ul></div>
-        <div class="sp-list is-decide"><h4>To decide</h4><ul>
-          <li><code>--ring</code> is the grey <code>--muted-foreground</code>, which is quiet. Keep it, or use teal for focus?</li>
+        <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
+          <li>Leave as is: the grey <code>--ring</code></li>
         </ul></div>
       </div>
       <div data-section="states"></div>
@@ -190,11 +190,11 @@
         <h2 class="sp-title" id="s10-t"><span class="sp-num">10</span> Prototype panel</h2>
         <div class="sp-list"><h4>New in this round</h4><ul>
           <li>The pill in the bottom-right corner of this page. It's a review tool, not part of the product, so it uses neutral greys and the system font instead of the cookbook's tokens</li>
-          <li>Open it to switch the view (Operational | Leadership), show the empty state (Ireland, Last 30 days) or reset the filters. ×, Esc or a click outside closes it</li>
+          <li>Open it to switch the view (Operational | Leadership), show the empty state (Ireland, Last 30 days) or reset the filters. It says which dashboard the filter actions apply to (here, the Recipe popularity board in section 0). ×, Esc or a click outside closes it</li>
           <li>It sits above everything, stays a small pill on mobile, and is hidden in screenshots except for one shot of it open</li>
         </ul></div>
-        <div class="sp-list is-decide"><h4>To decide</h4><ul>
-          <li>Should it say which dashboard the filter actions apply to, once there are three?</li>
+        <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
+          <li>Say which dashboard the filter actions apply to (now done: “Applies to …”)</li>
         </ul></div>
       </div>
     </section>

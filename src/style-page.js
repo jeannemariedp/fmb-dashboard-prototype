@@ -244,7 +244,7 @@ function wireInteractions() {
       group.parentElement.classList.toggle('is-open', open);
       return;
     }
-    if (e.target.closest('.info-btn, .label-tip, .states, select')) return;
+    if (e.target.closest('.label-tip, .states, select')) return;
     const link = e.target.closest('a[href^="#"]');
     if (link) { e.preventDefault(); if (link.matches('[data-not-built]')) say('Not in this prototype'); return; }
     if (e.target.closest('[data-drawer]')) say('Opens the insight drawer (step 2)');
@@ -252,19 +252,20 @@ function wireInteractions() {
   });
 }
 
-// The panel's filter actions apply to every page header on this page.
-function wirePrototypePanel(meta) {
+// The panel's filter actions apply to the dashboard in section 0.
+function wirePrototypePanel(meta, scope) {
   const setFilter = (select, value) => {
     if ([...select.options].some((o) => o.value === value)) select.value = value;
   };
   initPrototypePanel({
     copy: meta.prototypePanel,
     views: meta.views,
+    getScope: () => scope,
     onEmptyState: (filters) => {
-      document.querySelectorAll('select[data-filter]').forEach((s) => setFilter(s, filters[s.dataset.filter]));
+      document.querySelectorAll('#s0 select[data-filter]').forEach((s) => setFilter(s, filters[s.dataset.filter]));
     },
     onReset: () => {
-      document.querySelectorAll('select[data-filter]').forEach((s) => setFilter(s, s.dataset.default));
+      document.querySelectorAll('#s0 select[data-filter]').forEach((s) => setFilter(s, s.dataset.default));
     },
   });
 }
@@ -282,7 +283,7 @@ async function start() {
   fillContrast();
   wireTooltips();
   wireInteractions();
-  wirePrototypePanel(data.meta);
+  wirePrototypePanel(data.meta, data.dashboards['recipe-popularity'].title);
 }
 
 start();

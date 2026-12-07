@@ -30,6 +30,7 @@
       "view": "View",
       "viewNote": "In the product, the view comes from the user's permissions.",
       "filters": "Filters",
+      "appliesTo": "Applies to",
       "showEmptyState": "Show empty state",
       "emptyStateFilters": {
         "region": "Ireland",

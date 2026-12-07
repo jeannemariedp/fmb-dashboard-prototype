@@ -104,7 +104,7 @@ Rules:
   - Show a small "Sample data" note in the footer so nobody is misled.
 
 ### 5.2 Hero card
-- **Title and ⓘ tooltip:** no icon in front of the title.
+- **Title and tooltip:** no icon in front of the title and **no ⓘ**. The title carries `tooltip`, the same way as the insight card labels (section 5.3): a faint dotted underline at rest, solid on hover or focus.
 - **Legend:** under the title.
 - **Chart:** as described in `hero.chart`.
   - **Recipe loading:** monthly bars, plus a line for the running total on its own scale.
@@ -122,7 +122,7 @@ Top to bottom:
 
 | Part | Behaviour |
 |---|---|
-| Label | `label` in a muted colour. **No ⓘ icon and no icon in front of it.** The label itself carries `tooltip`: on hover or keyboard focus it shows the tooltip and **underlines** to show it's active (on mobile it opens on tap and closes on the next tap). Esc closes it |
+| Label | `label` in a muted colour. **No ⓘ icon and no icon in front of it.** The label itself carries `tooltip`. A **faint dotted underline** at rest shows it has one; on hover or keyboard focus it shows the tooltip and the underline turns **solid** to show it's active (on mobile it opens on tap and closes on the next tap). Esc closes it |
 | Subject | `subject` in Lora, semibold. On Recipe popularity there's a small 36 px image **right-aligned** on the same row: a rounded recipe photo for `image: "recipe"`, or a round avatar for `image: "avatar"`. The subject leads; long subjects wrap |
 | Big number | `value.number` or `value.percent`, depending on the unit currently selected. Large and bold, in Lora. **No charts on cards** |
 | Unit switch | One small round button, to the right of the number, that **shows the unit currently selected** (`#` or `%`). Clicking it swaps to the other unit and swaps the meta line. On hover or focus it shows a tooltip "Show as %" or "Show as #". The starting unit is `defaultUnit`. The choice is kept for the session |
@@ -152,6 +152,7 @@ A small floating tool for review sessions, fixed to the bottom-right of the view
 - **Inside:**
   - **View:** Operational | Leadership. Switching updates `?view=` in the URL.
   - **Show empty state:** sets Region to Ireland and Date to Last 30 days on the current dashboard (Date only on Recipe loading).
+  - Under Filters, an **"Applies to <dashboard>"** line names the dashboard these actions change.
   - **Reset filters:** puts the current dashboard's filters back to their defaults from `dashboard.json`.
 - **Style:** it must read as a tool, not part of the cookbook: neutral greys, the system font, small, and above everything (drawers, modals, toasts). Its colours are separate tokens (`--proto-*`).
 - **Mobile:** the same small pill in the bottom-right corner; the open panel fits the screen width.
@@ -232,10 +233,10 @@ The tracking-gap banner appears on Top converting, Worst converting and Most add
   - `--status-success-text` (#0c7a50): + deltas and notes
   - `--status-warning-text` (#985d21): warning text, e.g. no-result terms, "Fail" in tables
 
-  Use them **only for small text and chart labels**. Fills, borders, icons, chart marks and big numbers keep the cookbook values. `--destructive` already passes and has no variant. Tags keep dark text on the orange fill.
+  **Prototype only:** they aren't proposed for the cookbook's design system. Use them **only for small text and chart labels**. Fills, borders, icons, chart marks and big numbers keep the cookbook values. `--destructive` already passes and has no variant. Tags keep dark text on the orange fill.
 - **Chart colour roles used in the data, mapped to tokens:**
   - `accent` → `--primary` (teal): the highlighted series
-  - `neutral` → `--muted` / `--border`: grey bars
+  - `neutral` → `--chart-neutral`: grey bars, a shade up from `--muted` (`--muted-foreground` mixed 24% into `--card`)
   - `muted` → `--muted-foreground`: comparison and dashed lines
   - `warning` → `--status-warning`: no results, worse-than-average, tracking gaps
   - `series-2` → `--secondary` (dark teal), `series-3` → `--brand` (burgundy): extra lines

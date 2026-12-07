@@ -24,8 +24,9 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
  * Mounts the panel on <body>, outside the app layout.
  * onView(view) runs on start and whenever the view changes.
  * onEmptyState(filters) and onReset() let the page set its own filters.
+ * getScope() names the dashboard the filter actions apply to.
  */
-export function initPrototypePanel({ copy, views, onView = () => {}, onEmptyState = () => {}, onReset = () => {} }) {
+export function initPrototypePanel({ copy, views, getScope = () => '', onView = () => {}, onEmptyState = () => {}, onReset = () => {} }) {
   let view = viewFromUrl(views);
   applyView(view, views);
 
@@ -48,6 +49,7 @@ export function initPrototypePanel({ copy, views, onView = () => {}, onEmptyStat
       </div>
       <div class="proto-group" role="group" aria-labelledby="proto-filters">
         <p class="proto-legend" id="proto-filters">${esc(copy.filters)}</p>
+        <p class="proto-hint" data-proto-scope></p>
         <div class="proto-actions">
           <button class="proto-btn" type="button" data-proto-action="empty">${esc(copy.showEmptyState)}</button>
           <button class="proto-btn" type="button" data-proto-action="reset">${esc(copy.resetFilters)}</button>
@@ -63,6 +65,12 @@ export function initPrototypePanel({ copy, views, onView = () => {}, onEmptyStat
   const panel = root.querySelector('.proto-panel');
 
   const setOpen = (open, { focusPill = false } = {}) => {
+    if (open) {
+      const scope = getScope();
+      const el = root.querySelector('[data-proto-scope]');
+      el.textContent = scope ? `${copy.appliesTo} ${scope}` : '';
+      el.hidden = !scope;
+    }
     panel.hidden = !open;
     pill.setAttribute('aria-expanded', String(open));
     root.classList.toggle('is-open', open);

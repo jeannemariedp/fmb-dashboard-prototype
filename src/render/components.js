@@ -10,7 +10,6 @@ export const UI = {
   showing: 'Showing',
   showAs: { number: 'Show as #', percent: 'Show as %' },
   unitSymbol: { number: '#', percent: '%' },
-  aboutPrefix: 'About',
   close: 'Close',
   region: 'Region',
   date: 'Date',
@@ -74,10 +73,6 @@ export function pageHeader(meta, route, dash) {
         ${filters}
       </div>
     </header>`;
-}
-
-export function infoButton(label, tip) {
-  return `<button class="info-btn" type="button" data-tip="${esc(tip)}" aria-label="${UI.aboutPrefix} ${esc(label)}">${icon('info')}</button>`;
 }
 
 export function labelTip(label, tip, extra = '') {
@@ -148,7 +143,7 @@ export function heroCard(hero) {
   return `
     <section class="chart-card">
       <div class="chart-card-head">
-        <h3 class="card-title">${esc(hero.title)}${infoButton(hero.title, hero.tooltip)}</h3>
+        <h3 class="card-title">${labelTip(hero.title, hero.tooltip)}</h3>
         ${legend(items)}
       </div>
       ${barsLine(c)}
