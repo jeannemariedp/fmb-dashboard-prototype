@@ -66,6 +66,7 @@ p { margin: 0; }
 .badge-outline { border-color: var(--border); color: var(--foreground); background: var(--card); }
 .badge-destructive { background: var(--destructive); color: var(--destructive-foreground); }
 .badge-warning { background: var(--status-warning); color: var(--foreground); }
+.badge-pink { background: var(--pink); color: var(--brand); }
 
 /* Form */
 .label { font-size: var(--text-sm); font-weight: 700; }

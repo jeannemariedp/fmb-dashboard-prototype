@@ -10,6 +10,7 @@ export const UI = {
   showing: 'Showing',
   showAs: { number: 'Show as #', percent: 'Show as %' },
   unitSymbol: { number: '#', percent: '%' },
+  unitToggle: { number: 'Show #', percent: 'Show %' },
   close: 'Close',
   region: 'Region',
   date: 'Date',
@@ -85,7 +86,10 @@ export function labelTip(label, tip, extra = '') {
 }
 
 export function unitButton(unit, extra = '') {
-  return `<button class="unit-btn${extra}" type="button" data-unit-toggle data-tip="${UI.showAs[otherUnit(unit)]}" aria-label="${UI.showAs[otherUnit(unit)]}">${UI.unitSymbol[unit]}</button>`;
+  // Like a password field's Show / Hide: a quiet text toggle that names the
+  // other unit, so it needs no tooltip.
+  const next = otherUnit(unit);
+  return `<button class="unit-btn${extra}" type="button" data-unit-toggle aria-label="${UI.showAs[next]}">${UI.unitToggle[next]}</button>`;
 }
 
 // Top-right slot (spec §5.3): the recipe image or expert avatar where the
@@ -123,7 +127,7 @@ export function insightCard(card) {
         </div>
         <p class="insight-meta"><span data-number="${esc(card.meta.number)}" data-percent="${esc(card.meta.percent)}">${esc(card.meta[u])}</span>${card.delta ? ` <span class="delta ${tone(card.delta)}">${esc(card.delta)}</span>` : ''}</p>
       </div>
-      ${card.tag ? `<div><span class="badge badge-warning">${esc(card.tag)}</span></div>` : ''}
+      ${card.tag ? `<div><span class="badge badge-pink">${esc(card.tag)}</span></div>` : ''}
       <div class="insight-spacer"></div>
       <button class="btn btn-link insight-cta" type="button" data-drawer="${esc(card.drawer)}">${ctaLabel(card.cta)}</button>
     </article>`;
@@ -154,7 +158,7 @@ export function actionCard(action) {
 export function needsAction(actions) {
   return `
     <section class="needs-action" data-operational-only>
-      <h3 class="needs-action-title">${icon('assignment_late')} ${UI.needsAction}</h3>
+      <h3 class="needs-action-title">${icon('bolt')} ${UI.needsAction}</h3>
       <div class="action-grid">${actions.map(actionCard).join('')}</div>
     </section>`;
 }

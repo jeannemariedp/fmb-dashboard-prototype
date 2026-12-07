@@ -101,10 +101,7 @@
 .insight-subject { font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 600; line-height: 1.3; }
 /* Number and its detail sit close together */
 .insight-figure { display: grid; gap: var(--space-1); margin-top: var(--space-2); }
-.insight-value { display: flex; align-items: flex-end; gap: var(--space-3); }
-/* Bottom-align the # / % button with the number's baseline: Lora's box
-   runs 0.136em below the baseline at line-height 1 */
-.insight-value .unit-btn { margin-bottom: calc(var(--number-size) * 0.136); }
+.insight-value { display: flex; align-items: baseline; gap: var(--space-3); }
 .insight-number { font-family: var(--number-font); font-size: var(--number-size); font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .insight-meta { font-size: var(--text-sm); color: var(--muted-foreground-text); }
 .insight-spacer { flex: 1; }
@@ -124,19 +121,20 @@
 .media-avatar { border-radius: var(--radius-full); background: var(--brand); }
 .media-icon { border-radius: var(--radius-full); background: var(--brand-pale); color: var(--brand); font-size: var(--card-media-icon); }
 
+/* # / % toggle: a quiet text toggle, like a password field's Show / Hide */
 .unit-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 2rem; height: 2rem; padding: 0; flex: none;
-  border: 1px solid var(--border); border-radius: var(--radius-full);
-  background: var(--card); color: var(--foreground);
-  font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer;
+  display: inline-block; flex: none;
+  padding: var(--space-1); margin: 0 calc(var(--space-1) * -1);
+  border: 0; border-radius: var(--radius-sm); background: none;
+  color: var(--muted-foreground-text);
+  font: inherit; font-size: var(--text-sm); font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer;
 }
-.unit-btn:hover, .unit-btn.is-hover { border-color: var(--primary); color: var(--primary-text); background: var(--accent); }
+.unit-btn:hover, .unit-btn.is-hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* ---------- Needs action ---------- */
 .needs-action { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
 .needs-action-title { font-size: var(--h4-size); display: flex; align-items: center; gap: var(--space-2); }
-.needs-action-title .icon { color: var(--status-warning); }
+.needs-action-title .icon { color: var(--brand); }
 .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--section-gap); }
 .action-card { display: grid; gap: var(--space-2); padding-bottom: var(--space-2); align-content: start; }
 .action-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }

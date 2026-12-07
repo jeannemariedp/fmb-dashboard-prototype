@@ -18,7 +18,7 @@
     <header class="sp-intro">
       <h1>Look and feel: Editorial</h1>
       <p class="lede">Round 2. The Editorial direction is picked. This page breaks it into numbered sections so each part can be reviewed on its own before more screens are built.</p>
-      <p>Everything is rendered from <code>data/dashboard.json</code> and is live: hover, tab, switch # / %, toggle the nav group, and use the Prototype panel in the bottom-right corner. Feedback by section number works best, e.g. “5: drop the avatar”.</p>
+      <p>Everything is rendered from <code>data/dashboard.json</code> and is live: hover, tab, switch Show # / Show %, toggle the nav group, and use the Prototype panel in the bottom-right corner. Feedback by section number works best, e.g. “5: drop the avatar”.</p>
       <nav class="sp-toc" aria-label="Sections">
         <a class="btn btn-outline btn-sm" href="#s0">0 · Together</a>
         <a class="btn btn-outline btn-sm" href="#s1">1 · Colour</a>
@@ -131,11 +131,12 @@
         <div class="sp-list"><h4>Set in this round</h4><ul>
           <li>Less clutter: no ⓘ. The label carries the tooltip: a faint dotted underline at rest shows it has one, and turns solid on hover or focus</li>
           <li>Top-right slot on every card: the recipe image or expert avatar, or the card's icon in a pale burgundy circle with a burgundy icon as the fallback (the pale partner of the solid heading circle)</li>
-          <li>Order: label, then the subject (Lora) close under it; number with the # / % button bottom-aligned to its baseline, then the meta and delta close under it; tag; text button</li>
+          <li>Order: label, then the subject (Lora) close under it; number with a quiet “Show %” / “Show #” text toggle on its baseline (like a password field’s Show / Hide, no tooltip), then the meta and delta close under it; tag; text button</li>
           <li>The text button's chevron is centred on the text and stays with the last word when it wraps</li>
           <li>Only the text button opens the drawer, so the card itself has no hover or click state</li>
           <li>The text button is pinned to the bottom so the buttons line up across a row</li>
           <li>Padding is 16px all round (24px on other cards) to give the content more room</li>
+          <li>Tags are a pink chip with burgundy text (<code>--pink</code> is a prototype addition, not in the cookbook palette)</li>
         </ul></div>
         <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
           <li>Faint dotted underline at rest (now done)</li>
@@ -150,11 +151,11 @@
       <div class="sp-section-head">
         <h2 class="sp-title" id="s7-t"><span class="sp-num">7</span> Needs action</h2>
         <div class="sp-list"><h4>Set in this round</h4><ul>
-          <li>Heading with the only icon in the section (assignment_late, in the warning colour)</li>
+          <li>Heading with the only icon in the section (a burgundy lightning bolt: a prompt to act, not a warning)</li>
           <li>Count in Lora, rows split by hairlines; on hover the detail swaps for the action</li>
         </ul></div>
         <div class="sp-list is-decided"><h4>Decided in round 2</h4><ul>
-          <li>Leave as is: assignment_late icon, no age on rows</li>
+          <li>No age on rows (the icon is now a bolt, round 3)</li>
         </ul></div>
       </div>
       <div data-section="actions"></div>

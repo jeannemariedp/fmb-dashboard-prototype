@@ -134,14 +134,14 @@ Top to bottom:
 | Label | `label` in a muted colour. **No ⓘ icon and no icon in front of it.** The label itself carries `tooltip`. A **faint dotted underline** at rest shows it has one; on hover or keyboard focus it shows the tooltip and the underline turns **solid** to show it's active (on mobile it opens on tap and closes on the next tap). Esc closes it |
 | Subject | `subject` in Lora, semibold, directly under the label with a tight gap (`--space-1`). Long subjects wrap |
 | Big number | `value.number` or `value.percent`, depending on the unit currently selected. Large and bold, in Lora. **No charts on cards** |
-| Unit switch | One small round button, to the right of the number and **bottom-aligned with the number's baseline**, that **shows the unit currently selected** (`#` or `%`). Clicking it swaps to the other unit and swaps the meta line. On hover or focus it shows a tooltip "Show as %" or "Show as #". The starting unit is `defaultUnit`. The choice is kept for the session |
+| Unit switch | A quiet text toggle to the right of the number, on the **same baseline**, like a password field's Show / Hide: no border or fill, small bold muted text that **names the other unit** ("Show %" or "Show #"; screen readers hear "Show as %" or "Show as #"). Clicking it swaps the number and the meta line, and the toggle then offers the unit you left. On hover or focus the text darkens and underlines; no tooltip, as the label says what it does. The starting unit is `defaultUnit`. The choice is kept for the session |
 | Meta line | `meta[unit]` in a muted colour, then `delta` coloured green (+) or red (−). Directly under the number with a tight gap (`--space-1`) |
-| Tag | If `tag` is set, a small orange chip (e.g. "Tracking to build", "Target to confirm") |
+| Tag | If `tag` is set, a small pink chip with burgundy text (`--pink` fill, `--brand` text; e.g. "Tracking to build", "Target to confirm"). `--pink` is a prototype addition, not in the cookbook palette |
 | Text button | `cta` followed by ›, e.g. "View monthly downloads ›", as a **text button** (`btn-link`), pinned to the bottom of the card so the buttons line up across a row. The chevron is centred on the text and stays with the last word when the label wraps. Underlines on hover; visible focus ring. **It's the only thing that opens the drawer** |
 | Card | **Not clickable** and has no hover state or focus stop of its own. The target is the text button. Padding is 16px all round (`--insight-card-padding`), tighter than the 24px on other cards, to leave more room for content |
 
 ### 5.4 Needs action (Operational view only)
-- **Section heading:** an icon followed by "Needs action". This is the only icon in the section.
+- **Section heading:** a burgundy lightning bolt (`bolt`) followed by "Needs action". The bolt reads as a prompt to act rather than a warning. This is the only icon in the section.
 - **Action cards:** one card per item in `actions`.
   - **Card header:** `label` in a muted colour on the left, and a "`viewAll` ›" link on the right. **No icon.**
   - **Count:** `count`, large.
@@ -323,7 +323,7 @@ These go onto a separate FigJam page, "Prototype v1 · screenshots". Re-run the 
 - [ ] All 3 dashboards render from `dashboard.json` at desktop, tablet and mobile widths
 - [ ] All 12 insight cards open their drawer (desktop) or full-screen modal (mobile) from their text button
 - [ ] Drawer URLs can be shared; back, Esc and × close them; focus returns to the card's button
-- [ ] The # / % button swaps the number and meta line on every card
+- [ ] The Show # / Show % toggle swaps the number and meta line on every card
 - [ ] The header has no view switch, on desktop or mobile
 - [ ] The Prototype panel's View switch hides and shows Needs action, and `?view=leadership` opens the Leadership view
 - [ ] The Prototype panel is a collapsed pill by default (desktop and mobile), opens on click, and closes with ×, Esc or a click outside

@@ -30,6 +30,7 @@
   /* Colour · portal surfaces */
   --brand: #360c15;
   --brand-foreground: #ffffff;
+  --pink: #f9dde3;   /* prototype addition, not in the cookbook palette: chips on insight cards */
   --brand-pale: color-mix(in srgb, var(--brand) 10%, var(--card));
   --dark: #170d0f;
   --dark-foreground: #ffffff;

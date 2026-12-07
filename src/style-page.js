@@ -120,10 +120,10 @@ function states(data) {
   return `
     <div class="states">
       <div class="state">
-        <span class="state-caption"># / % button, hover or focus</span>
+        <span class="state-caption">Show # / Show % toggle, hover or focus</span>
         <div class="state-demo">
           <span class="insight-number">${esc(card.value[u])}</span>
-          <span class="pinned-wrap">${unitButton(u, ' is-hover')}<span class="tip is-pinned" role="tooltip">${UI.showAs[otherUnit(u)]}</span></span>
+          ${unitButton(u, ' is-hover')}
         </div>
       </div>
       <div class="state">
@@ -233,10 +233,8 @@ function wireInteractions() {
       const next = otherUnit(card.dataset.unit);
       card.dataset.unit = next;
       card.querySelectorAll('[data-number]').forEach((el) => { el.textContent = el.dataset[next]; });
-      unit.textContent = UI.unitSymbol[next];
-      unit.dataset.tip = UI.showAs[otherUnit(next)];
-      unit.setAttribute('aria-label', unit.dataset.tip);
-      document.getElementById('floating-tip').textContent = unit.dataset.tip;
+      unit.textContent = UI.unitToggle[otherUnit(next)];
+      unit.setAttribute('aria-label', UI.showAs[otherUnit(next)]);
       return;
     }
     const group = e.target.closest('.nav-group-toggle');
@@ -277,7 +275,7 @@ function wirePrototypePanel(meta, scope) {
 async function start() {
   const [data] = await Promise.all([
     fetch('data/dashboard.json').then((r) => r.json()),
-    loadIcons(['keyboard_arrow_down', 'chevron_right', 'close', 'assignment_late', 'favorite', 'menu_book', 'search', 'home', 'flatware', 'person', 'spa', 'info',
+    loadIcons(['keyboard_arrow_down', 'chevron_right', 'close', 'bolt', 'favorite', 'menu_book', 'search', 'home', 'flatware', 'person', 'spa', 'info',
       'donut_large', 'nutrition', 'eco', 'campaign', 'trending_up', 'trending_down', 'local_fire_department', 'query_stats']),
     loadIcons(['baxterstorey-logo'], 'assets/'),
   ]);
