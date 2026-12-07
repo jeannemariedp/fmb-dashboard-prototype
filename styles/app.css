@@ -184,7 +184,7 @@
 .drawer-banner .icon { color: var(--status-warning-text); font-size: 1.125rem; margin-top: 1px; }
 .drawer-body { padding: var(--space-5) var(--space-6) var(--space-6); }
 .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
-.kpi { display: grid; gap: var(--space-1); padding: 0 var(--space-4); border-left: 2px solid var(--border); }
+.kpi { display: grid; align-content: start; gap: var(--space-1); padding: 0 var(--space-4); border-left: 2px solid var(--border); }
 .kpi-label { font-size: var(--text-sm); color: var(--muted-foreground-text); }
 .kpi-value { font-family: var(--number-font); font-size: var(--h3-size); font-weight: 700; line-height: 1.1; }
 .kpi-note { font-size: var(--text-sm); font-weight: 700; color: var(--muted-foreground-text); }

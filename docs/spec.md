@@ -174,7 +174,7 @@ From `drawers[<id>]`, top to bottom:
 1. **Title** (`title`) and **sub-line** (`subline`). **No breadcrumb.**
 2. **Banner:** if `banner` is set, an orange "Tracking to build" banner.
 3. **Showing:** the label "Showing" followed by read-only tags. These are the page filters in force plus the card's subject (`showing`). **No filtering inside the drawer.** There are no dropdowns or × on the tags. To see other data, you close the drawer and change the page filters.
-4. **Summary numbers:** three numbers (`kpis`), each with an optional note. Notes starting with + are green and notes starting with − are red.
+4. **Summary numbers:** three numbers (`kpis`), each with an optional note. Notes starting with + are green and notes starting with − are red. The numbers stay top-aligned in a row whether or not a number has a note.
 5. **Chart card:** title, legend and chart (`chart`). There's **no Week/Month/Quarter switch.**
    - **Exception: Category mix** has a **Bar | Donut** switch in the top-right of the chart card. It opens on Bar.
      - Bar shows the 11 categories as stacked bars per month.
