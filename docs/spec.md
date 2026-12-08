@@ -403,7 +403,7 @@ These go onto a separate FigJam page, "Prototype v1 · screenshots". Re-run the 
 
 ## 14. Building the other dashboards
 
-Recipe popularity is built and is the reference. This section turns the wireframes for **Recipe loading** and **Search findings** (and the two unbuilt Recipe popularity drawers) into code with the component library.
+Recipe popularity is built and is the reference. This section turns the wireframes for **Recipe loading** and **Search findings** (and the three unbuilt Recipe popularity drawers) into code with the component library.
 
 **Sources, in order of authority:** the prototype › `components.html` › this section › FigJam wireframes (lanes 3 and 4, 8 Dec 2026). The wireframes are low-fi: take content from them, never sizes or colours.
 
