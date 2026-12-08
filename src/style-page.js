@@ -6,7 +6,7 @@ import { initPrototypePanel } from './prototype-panel.js';
 import { wireTooltips, makeToast } from './ui.js';
 import {
   UI, setUI, esc, otherUnit, sidebar, pageHeader, labelTip, unitButton,
-  insightCard, actionRow, needsAction, heroCard, drawerHeader,
+  insightCard, actionRow, needsAction, heroCard, drawerHeader, fitAnswers,
 } from './render/components.js';
 import { resolveDrawer } from './render/drawer.js';
 
@@ -249,6 +249,8 @@ async function start() {
     slot.innerHTML = SECTIONS[slot.dataset.section](data);
   });
   fillContrast();
+  document.fonts.ready.then(() => fitAnswers());
+  window.addEventListener('resize', () => fitAnswers());
   wireTooltips();
   wireInteractions();
   wirePrototypePanel(data.meta, data.dashboards['recipe-popularity'].title);

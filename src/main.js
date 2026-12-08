@@ -5,7 +5,7 @@
 import { loadIcons, icon } from './icons.js';
 import { initPrototypePanel } from './prototype-panel.js';
 import { wireTooltips, makeToast, trapFocus, focusables, reducedMotion } from './ui.js';
-import { setUI, UI, esc, otherUnit, sidebar, pageHeader, heroCard, insightCard, needsAction } from './render/components.js';
+import { setUI, UI, esc, otherUnit, sidebar, pageHeader, heroCard, insightCard, needsAction, fitAnswers } from './render/components.js';
 import { barsLine } from './charts/bars-line.js';
 import { drawerContent, resolveDrawer, exportTable, lineChart, tableCsv } from './render/drawer.js';
 
@@ -76,8 +76,10 @@ function renderPage() {
   document.title = `${dash.title} · ${data.meta.product}`;
 }
 
-// Charts are drawn at the width they're shown, so labels stay readable on a phone
+// Charts are drawn at the width they're shown, so labels stay readable on a
+// phone; card answers are fitted to their width the same way (spec §5.3)
 function renderCharts() {
+  fitAnswers(document.querySelector('[data-app]'));
   const hero = document.querySelector('[data-chart="hero"]');
   if (hero?.clientWidth) hero.innerHTML = barsLine(data.dashboards[REVIEW.route].hero.chart, { width: hero.clientWidth, lastYear: UI.lastYear });
   const drawerSlot = document.querySelector('[data-chart="drawer"]');
@@ -334,6 +336,7 @@ async function start() {
   say = makeToast();
   renderPage();
   renderCharts();
+  document.fonts.ready.then(() => fitAnswers(document.querySelector('[data-app]'))); // Lora's metrics, not the fallback's
   wireTooltips();
   wireEvents();
   // Review scope: the Prototype panel has the view switch only
