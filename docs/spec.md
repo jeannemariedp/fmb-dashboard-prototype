@@ -419,7 +419,7 @@ The library covers Recipe popularity only. Five gaps to close before any screen 
 | 2 | **Drawer header** | Show the **icon** (white, in an `--on-brand-soft` circle at the media size) when `drawer.image` isn't set. Same on mobile and when shrunk. | Terms, categories and campaigns have no photo |
 | 3 | **Leaderboard** | Make it generic: `items` with `slug`, `name`, `media: photo \| avatar \| none`, `rank` and the columns. Rows load the item into the same drawer at `#/<dashboard>/<insight>/<slug>`, as Most downloaded does. | Used for recipes, experts, terms and impact areas |
 | 4 | **Table: row action** | Optional `rowAction` on a plain table: the whole row is a link with a › at the end, and the row action appears on hover and focus, as on Needs action rows. A toast in the prototype ("Would open the recipe editor"). | BNF is a fix list |
-| 5 | **Charts** | Move the five draft charts from `src/charts/lab.js` into their own modules, built like `line.js` (tokens only, tooltips, text alternative): `bars-total.js` (`dualBarsLine`), `lines.js` (several series, optional dashed target), `stacked.js`, `donut.js` (with the list), `wordcloud.js`. Remove the Draft flags. | All five are drawn but not production code |
+| 5 | **Charts** | Move the five draft charts from `src/charts/lab.js` into their own modules, built like `line.js` (tokens only, tooltips, text alternative): `bars-total.js` (`dualBarsLine`), `lines.js` (several series, optional dashed target), `stacked.js`, `donut.js` (with the list), `wordcloud.js`. Remove the Draft flags. `bars-line.js` (the Recipe popularity hero) is already its own module: add an optional campaign marker to it for Beans is How. | All five are drawn but not production code |
 
 ### 14.2 Screen map
 
