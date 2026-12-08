@@ -48,9 +48,9 @@
       "allRegions": "All regions",
       "ellipsis": "…",
       "cardAnswer": {
-        "_note": "Long answers on insight cards (spec §5.3): from longAt characters the answer drops a size; past maxChars it's cut at a word and ends with an ellipsis; CSS caps it at 3 lines either way.",
-        "longAt": 26,
-        "maxChars": 44
+        "_note": "Long answers on insight cards (spec §5.3), fitted to the card's width: the answer keeps the large size if it fits in largeMaxLines; otherwise it drops a size, and if it still needs more than maxLines it's cut at the last whole word that fits, with an ellipsis.",
+        "largeMaxLines": 2,
+        "maxLines": 3
       }
     },
     "prototypePanel": {
@@ -697,7 +697,8 @@
           "defaultUnit": "percent",
           "image": "recipe",
           "cta": "View sites",
-          "drawer": "most-added-to-menus"
+          "drawer": "most-added-to-menus",
+          "photo": "assets/recipes/charred-hispi-cabbage-crispy-chickpea-and-tahini-caesar-salad.jpg"
         },
         {
           "id": "top-expert",

@@ -119,20 +119,40 @@ function ctaLabel(text) {
 // the tooltip, with a dotted underline),
 // the answer as the hero with its image beside it, then the change only,
 // with the # / % toggle at the end of that line.
-// Long answers (spec §5.3): from `longAt` characters the answer drops a size;
-// past `maxChars` it's cut at the last whole word, without trailing
-// punctuation, and ends with an ellipsis. CSS caps it at 3 lines either way.
-// Screen readers get the full name.
+// Long answers (spec §5.3) are fitted to the card's width by fitAnswers():
+// the name is rendered in full here, read out in full, and the visible copy
+// is sized and cut after layout.
 function answerName(name) {
-  const { longAt, maxChars } = UI.cardAnswer;
-  let shown = name;
-  if (name.length > maxChars) {
-    const cut = name.slice(0, maxChars + 1);
-    shown = cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:&·–—-]+$/, '') + UI.ellipsis;
-  }
-  const cls = `insight-answer-name${name.length >= longAt ? ' is-long' : ''}`;
-  if (shown === name) return `<p class="${cls}">${esc(name)}</p>`;
-  return `<p class="${cls}"><span aria-hidden="true">${esc(shown)}</span><span class="visually-hidden">${esc(name)}</span></p>`;
+  return `<p class="insight-answer-name" data-full="${esc(name)}"><span class="answer-text" aria-hidden="true">${esc(name)}</span><span class="visually-hidden">${esc(name)}</span></p>`;
+}
+
+const linesOf = (el) => Math.round(el.scrollHeight / parseFloat(getComputedStyle(el).lineHeight));
+
+/**
+ * Fits every answer under root to its card's width: the large size if it fits
+ * in largeMaxLines, otherwise the long size; past maxLines it's cut at the last
+ * whole word that fits (no trailing punctuation or "&") and ends with "…".
+ * Call after render, once fonts have loaded, and when the layout width changes.
+ */
+export function fitAnswers(root = document) {
+  const { largeMaxLines, maxLines } = UI.cardAnswer;
+  root.querySelectorAll('.insight-answer-name[data-full]').forEach((el) => {
+    if (!el.offsetParent) return; // not laid out (hidden)
+    const text = el.querySelector('.answer-text');
+    const full = el.dataset.full;
+    el.classList.add('is-measuring');
+    el.classList.remove('is-long');
+    text.textContent = full;
+    if (linesOf(el) > largeMaxLines) el.classList.add('is-long');
+    if (linesOf(el) > maxLines) {
+      const words = full.split(' ');
+      for (let n = words.length - 1; n > 0; n--) {
+        text.textContent = words.slice(0, n).join(' ').replace(/[\s,;:&·–—-]+$/, '') + UI.ellipsis;
+        if (linesOf(el) <= maxLines) break;
+      }
+    }
+    el.classList.remove('is-measuring');
+  });
 }
 
 function answerCard(card) {

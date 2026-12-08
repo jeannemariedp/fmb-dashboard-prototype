@@ -140,9 +140,10 @@ img.media-recipe, img.media-avatar { display: block; object-fit: cover; }
 .insight-answer-name {
   min-width: 0; color: var(--brand);
   font-family: var(--font-serif); font-size: var(--card-answer-size); font-weight: 600; line-height: 1.2; letter-spacing: var(--h2-tracking);
-  /* Never more than 3 lines, whatever the width (spec §5.3) */
+  /* fitAnswers() cuts long names to 3 lines; the clamp is a safety net until it runs */
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
 }
+.insight-answer-name.is-measuring { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
 .insight-answer-name.is-long { font-size: var(--card-answer-size-long); }
 .insight-answer .media { width: var(--card-answer-media-size); height: var(--card-answer-media-size); }
 /* Compact: tight gaps, and the text button bottom-right, pushed down only as
