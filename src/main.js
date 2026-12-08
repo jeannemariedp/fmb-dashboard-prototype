@@ -2,10 +2,10 @@
 // Recipe popularity and its Most downloaded drawer, desktop and mobile.
 // Routing, view (from the URL), page state and the drawer.
 
-import { loadIcons, icon } from './icons.js';
+import { loadIcons } from './icons.js';
 import { initPrototypePanel } from './prototype-panel.js';
 import { wireTooltips, makeToast, trapFocus, focusables, reducedMotion } from './ui.js';
-import { setUI, UI, esc, otherUnit, sidebar, pageHeader, heroCard, insightCard, needsAction, fitAnswers } from './render/components.js';
+import { setUI, UI, esc, otherUnit, topbar, sidebar, pageHeader, heroCard, insightCard, needsAction, fitAnswers } from './render/components.js';
 import { barsLine } from './charts/bars-line.js';
 import { drawerContent, resolveDrawer, exportTable, lineChart, tableCsv } from './render/drawer.js';
 
@@ -58,10 +58,7 @@ function renderPage() {
   const dash = data.dashboards[REVIEW.route];
   state.filters = { ...dash.filters };
   document.querySelector('[data-app]').innerHTML = `
-    <header class="topbar">
-      <button class="btn btn-icon topbar-menu" type="button" aria-label="${esc(UI.openMenu)}" aria-expanded="false" aria-controls="sidebar">${icon('menu')}</button>
-      <span class="topbar-title">${esc(data.meta.product)}</span>
-    </header>
+    ${topbar(data.meta)}
     <div class="shell">
       ${sidebar(data.meta, REVIEW.route, { id: 'sidebar' })}
       <div class="nav-scrim scrim" data-nav-close hidden></div>

@@ -4,6 +4,9 @@
 //   node scripts/screenshots.mjs <base-url> captures from a running site instead
 //   node scripts/screenshots.mjs --style    also captures style.html, section by section
 //
+// Every run also captures components.html, one full-page shot per group
+// (Foundations, Components, Charts, Proposals, Checks), to screenshots/components/.
+//
 // Needs Playwright with Chromium. Writes to screenshots/review-v1/ (and
 // screenshots/style/ with --style), at 2× device scale.
 // The Prototype panel is hidden in every shot: none of the review v1 shots needs it.
@@ -20,6 +23,7 @@ const { chromium } = require('playwright');
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = join(ROOT, 'screenshots/review-v1/');
 const STYLE_OUT = join(ROOT, 'screenshots/style/');
+const COMPONENTS_OUT = join(ROOT, 'screenshots/components/');
 const args = process.argv.slice(2);
 const WITH_STYLE = args.includes('--style');
 const BASE_ARG = args.find((a) => !a.startsWith('--'));
@@ -171,6 +175,38 @@ async function styleShots(browser) {
   await page.context().close();
 }
 
+// ---------- components.html: one full-page shot per group ----------
+
+const COMPONENT_GROUPS = ['Foundations', 'Components', 'Charts', 'Proposals', 'Checks'];
+const componentsSaved = [];
+
+async function componentShots(browser) {
+  await mkdir(COMPONENTS_OUT, { recursive: true });
+  for (const group of COMPONENT_GROUPS) {
+    // A long page: 1× keeps each shot inside the browser's size limit
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    page.on('pageerror', (e) => errors.push(`components.html: ${e.message}`));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(`components.html: ${m.text()}`); });
+    await page.goto(`${BASE}/components.html`);
+    await page.waitForSelector('body[data-ready]');
+    // Only this group: its sections, and its entries in the index
+    await page.addStyleTag({ content: `.cl-intro, [data-group]:not([data-group="${group}"]) { display: none !important; } .cl-group-head { margin-top: 0; }` });
+    await page.evaluate((g) => {
+      document.querySelectorAll('.cl-index h2').forEach((h) => {
+        const hide = h.textContent !== g;
+        h.hidden = hide;
+        h.nextElementSibling.hidden = hide;
+      });
+    }, group);
+    await page.waitForTimeout(200);
+    const name = `desktop-components-${group.toLowerCase()}.png`;
+    await page.screenshot({ path: COMPONENTS_OUT + name, fullPage: true });
+    componentsSaved.push(name);
+    await context.close();
+  }
+}
+
 // ---------- Run ----------
 
 async function main() {
@@ -180,12 +216,14 @@ async function main() {
   const browser = await chromium.launch();
   try {
     await reviewShots(browser);
+    await componentShots(browser);
     if (WITH_STYLE) await styleShots(browser);
   } finally {
     await browser.close();
     server?.close();
   }
   console.log(`Saved ${saved.length} screenshots to screenshots/review-v1/:\n${saved.map((s) => `  ${s}`).join('\n')}`);
+  console.log(`Saved ${componentsSaved.length} screenshots to screenshots/components/:\n${componentsSaved.map((s) => `  ${s}`).join('\n')}`);
   if (WITH_STYLE) console.log(`Saved ${STYLE_SECTIONS.length + 1} screenshots to screenshots/style/`);
   if (errors.length) {
     console.error(`Console errors:\n${errors.join('\n')}`);

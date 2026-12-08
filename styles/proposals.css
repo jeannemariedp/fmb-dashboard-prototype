@@ -1,0 +1,62 @@
+/* Proposals for the build · not in the prototype yet.
+   Loaded by components.html only. Tokens only, no raw values.
+   - .empty-state: specified in spec §6.4, not built in review v1
+   - .skeleton, .load-error, .no-access: recommended for the build, not in the spec */
+
+/* ---------- Empty state (spec §6.4) ---------- */
+.empty-state {
+  display: grid; justify-items: center; gap: var(--space-3);
+  max-width: 26rem; margin: 0 auto; padding: var(--space-10) var(--space-6);
+  text-align: center;
+}
+/* The picture slot: a pale placeholder until there is an illustration */
+.empty-state-picture {
+  width: calc(var(--space-12) * 2); height: calc(var(--space-12) * 2);
+  border-radius: var(--radius-full); background: var(--muted);
+}
+.empty-state-title { font-size: var(--h4-size); }
+.empty-state-body { color: var(--muted-foreground-text); font-size: var(--text-sm); }
+.empty-state .btn { margin-top: var(--space-2); }
+
+/* ---------- Loading skeleton ---------- */
+.skeleton {
+  display: block; border-radius: var(--radius-sm);
+  background: var(--muted);
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--card) 60%, transparent), transparent);
+  background-size: 200% 100%; background-repeat: no-repeat;
+  animation: skeleton-sheen 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-sheen { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; background-image: none; } }
+.skeleton-line { height: var(--text-sm); }
+.skeleton-line.is-label { width: 45%; }
+.skeleton-line.is-answer { height: var(--card-answer-size); width: 80%; }
+.skeleton-line.is-answer-2 { height: var(--card-answer-size); width: 55%; }
+.skeleton-line.is-change { width: 35%; height: var(--text-lg); }
+.skeleton-line.is-cta { width: 50%; align-self: flex-end; margin-top: auto; }
+.skeleton-media { width: var(--card-answer-media-size); height: var(--card-answer-media-size); border-radius: var(--radius-md); flex: none; }
+.skeleton-answer { display: grid; gap: var(--space-2); flex: 1; }
+/* Chart: rounded-top bars in the context colour's place, at set heights */
+.skeleton-chart { display: flex; align-items: flex-end; gap: var(--space-3); height: calc(var(--space-12) * 4); padding-top: var(--space-6); border-bottom: 1px solid var(--chart-grid); }
+.skeleton-chart .skeleton { flex: 1; border-radius: var(--radius-md) var(--radius-md) 0 0; }
+
+/* ---------- Couldn't load data ---------- */
+.load-error {
+  display: grid; justify-items: start; gap: var(--space-2);
+  padding: var(--space-4); border-radius: var(--radius-md);
+  background: var(--muted);
+}
+.load-error-title { font-weight: 700; }
+.load-error-body { font-size: var(--text-sm); color: var(--muted-foreground-text); }
+.load-error .btn { margin-top: var(--space-1); }
+.load-error.is-page { justify-items: center; text-align: center; padding: var(--space-10) var(--space-6); background: transparent; }
+
+/* ---------- No permission ---------- */
+.no-access {
+  display: grid; justify-items: center; gap: var(--space-3);
+  max-width: 30rem; margin: 0 auto; padding: var(--space-12) var(--space-6);
+  text-align: center;
+}
+.no-access-title { font-size: var(--h3-size); }
+.no-access-body { color: var(--muted-foreground-text); }
+.no-access .btn { margin-top: var(--space-2); }

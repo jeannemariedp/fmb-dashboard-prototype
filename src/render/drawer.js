@@ -21,7 +21,7 @@ function chartLegend(chart) {
   return legend(items);
 }
 
-function table(t) {
+export function drawerTable(t) {
   const extra = t.columns.length - MOBILE_COLUMNS;
   const head = t.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join('');
   const rows = t.rows.map((r, i) => `
@@ -73,7 +73,7 @@ export function resolveDrawer(drawer, { region, recipe } = {}) {
   };
 }
 
-function leaderboard(d) {
+export function leaderboard(d) {
   const lb = d.leaderboard;
   const extra = lb.columns.length - MOBILE_COLUMNS;
   const headClass = { rank: ' class="lb-rank"', name: ' class="lb-recipe"' };
@@ -152,7 +152,7 @@ export function drawerContent(drawer, ctx) {
           </div>
           <div class="chart-slot" data-chart="drawer">${lineChart(drawer.chart)}</div>
         </section>
-        ${recipes ? leaderboard({ ...drawer, recipes }) : table({ ...drawer.table, caption: drawer.chart.title })}
+        ${recipes ? leaderboard({ ...drawer, recipes }) : drawerTable({ ...drawer.table, caption: drawer.chart.title })}
       </div>
       <footer class="drawer-foot">
         <p class="drawer-footnote">${esc(ctx.footnote)}</p>

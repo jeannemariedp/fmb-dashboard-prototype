@@ -16,7 +16,7 @@ export const otherUnit = (u) => (u === 'number' ? 'percent' : 'number');
 // Matches the cookbook's side nav: logo, icon + label items, collapsible
 // groups. The structure comes from meta.nav (the cookbook's existing menu,
 // with the Dashboard group added).
-function navItem(item, activeRoute) {
+export function navItem(item, activeRoute) {
   const active = item.route && item.route === activeRoute;
   const href = item.route ? `#/${item.route}` : item.href;
   return `<li><a class="nav-link${active ? ' is-active' : ''}" href="${href}"${active ? ' aria-current="page"' : ''}${item.route ? '' : ' data-not-built'}>${icon(item.icon)}<span>${esc(item.label)}</span></a></li>`;
@@ -40,6 +40,15 @@ export function sidebar(meta, activeRoute, { groupsOpen = true, id = '' } = {}) 
       <a class="sidebar-logo" href="#" data-not-built>${icon('baxterstorey-logo')}<span class="visually-hidden">${esc(meta.logoAlt)} · ${esc(meta.product)}</span></a>
       <ul class="nav-list">${items}</ul>
     </nav>`;
+}
+
+// Tablet and mobile top bar: ☰ and the product name (spec §3.3). Hidden on desktop.
+export function topbar(meta) {
+  return `
+    <header class="topbar">
+      <button class="btn btn-icon topbar-menu" type="button" aria-label="${esc(UI.openMenu)}" aria-expanded="false" aria-controls="sidebar">${icon('menu')}</button>
+      <span class="topbar-title">${esc(meta.product)}</span>
+    </header>`;
 }
 
 const PAGE_ICON = { 'recipe-loading': 'menu_book', 'search-findings': 'search', 'recipe-popularity': 'favorite' };
