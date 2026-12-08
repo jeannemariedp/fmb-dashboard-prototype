@@ -16,7 +16,7 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 
 ## Review v1, round 4 (8 Dec 2026): Recipe popularity and Most downloaded
 - **Insight cards read "what is this > answer > change".** Label with an ⓘ, then the recipe or expert name as the hero (Lora, `--card-answer-size`, `--brand`) with its image beside it, then the change only. The big count (410) is off the card; it's in the drawer.
-- **The ⓘ is back** on these cards, after the label, carrying the tooltip. The label no longer has the dotted underline. The other dashboards keep the earlier card until it's decided whether they move too.
+- **The ⓘ was tried and dropped again** (round 5): the label carries the tooltip with the dotted underline, as before. The other dashboards keep the earlier card until it's decided whether they move too.
 - **The # / % switch now swaps the change**, not a count: +18% ↔ +63 downloads, with "Show #" / "Show %" at the end of the change line. Cards open on %, so the first thing you read is the relative change.
 - **The image sits beside the answer** (right), at 48 px, rather than in a 36 px slot beside the label.
 - **Burgundy is the hero colour** for the card answer and the drawer's three summary numbers. `--brand` on white is about 16:1 (AA needs 4.5:1).
@@ -38,6 +38,12 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 - **The chart's low label is dropped** on this chart: the end labels carry it, and a low label on the flat London line would sit on the month names.
 - **Mobile leaderboard:** #, Recipe and Downloads fit, and Change is cut by the edge (`--lb-peek` is wider than `--table-peek` because the values sit right in their column).
 - **New size tokens** (no new colours): `--card-answer-size`, `--card-answer-media-size`, `--drawer-media-size`, `--modal-media-size`, `--modal-media-size-condensed`, `--thumb-size`, `--lb-rank-col`, `--lb-num-col`, `--lb-peek`.
+
+## Round 5 (8 Dec 2026): photos
+- **The label's dotted underline is back** as the tooltip trigger, in place of the ⓘ.
+- **Recipe photos:** the designer's photos for Smoky bean chilli, Miso roast cauliflower and Harissa chicken traybake, cropped square to the dish and saved at 400 px in `assets/recipes/`. The Harissa photo is a chicken curry plate standing in for the traybake.
+- **Generated images** for the other 8 leaderboard recipes and the fictional expert Priya N. (`assets/experts/priya-n.jpg`), made with Figma AI in the designer's Figma file "FMB dashboard · recipe images", styled to match (white dish, white background, soft light). They're the 256 px previews: figma.com is blocked from the cloud container, so the full-size originals stay in the Figma file. 256 px is double the largest size shown (64 px).
+- **Sample images only.** Like the data, they're illustrative and not the cookbook's own photography.
 
 ## Navigation
 - **The sidebar copies the cookbook's current side nav** (from the designer's screenshot and logo SVG). The client keeps its existing menu exactly as it reads today, with **Dashboard ▾ added at the end**, not at the top.

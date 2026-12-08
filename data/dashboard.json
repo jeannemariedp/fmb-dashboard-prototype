@@ -44,7 +44,6 @@
       "notInReview": "Not in this review",
       "notInPrototype": "Not in this prototype",
       "rowToast": "Would open the recipe editor",
-      "about": "About {label}",
       "leaderboardRowLabel": "Show {recipe}",
       "allRegions": "All regions"
     },
@@ -662,7 +661,8 @@
           "defaultUnit": "percent",
           "image": "recipe",
           "cta": "View monthly downloads",
-          "drawer": "most-downloaded"
+          "drawer": "most-downloaded",
+          "photo": "assets/recipes/smoky-bean-chilli.jpg"
         },
         {
           "id": "most-viewed",
@@ -676,7 +676,8 @@
           "defaultUnit": "percent",
           "image": "recipe",
           "cta": "View most viewed",
-          "drawer": "most-viewed"
+          "drawer": "most-viewed",
+          "photo": "assets/recipes/miso-roast-cauliflower.jpg"
         },
         {
           "id": "most-added-to-menus",
@@ -691,7 +692,8 @@
           "image": "recipe",
           "tag": "Tracking to build",
           "cta": "View sites",
-          "drawer": "most-added-to-menus"
+          "drawer": "most-added-to-menus",
+          "photo": "assets/recipes/harissa-chicken-traybake.jpg"
         },
         {
           "id": "top-expert",
@@ -705,7 +707,8 @@
           "defaultUnit": "percent",
           "image": "avatar",
           "cta": "View expert's recipes",
-          "drawer": "top-expert"
+          "drawer": "top-expert",
+          "photo": "assets/experts/priya-n.jpg"
         }
       ],
       "actions": [
@@ -2151,7 +2154,8 @@
               161,
               191
             ]
-          }
+          },
+          "photo": "assets/recipes/smoky-bean-chilli.jpg"
         },
         {
           "slug": "harissa-chicken-traybake",
@@ -2207,7 +2211,8 @@
               100,
               105
             ]
-          }
+          },
+          "photo": "assets/recipes/harissa-chicken-traybake.jpg"
         },
         {
           "slug": "lentil-cottage-pie",
@@ -2263,7 +2268,8 @@
               132,
               156
             ]
-          }
+          },
+          "photo": "assets/recipes/lentil-cottage-pie.jpg"
         },
         {
           "slug": "chickpea-frittata",
@@ -2319,7 +2325,8 @@
               72,
               75
             ]
-          }
+          },
+          "photo": "assets/recipes/chickpea-frittata.jpg"
         },
         {
           "slug": "beetroot-hummus",
@@ -2375,7 +2382,8 @@
               57,
               56
             ]
-          }
+          },
+          "photo": "assets/recipes/beetroot-hummus.jpg"
         },
         {
           "slug": "thai-green-vegetable-curry",
@@ -2431,7 +2439,8 @@
               76,
               79
             ]
-          }
+          },
+          "photo": "assets/recipes/thai-green-vegetable-curry.jpg"
         },
         {
           "slug": "roast-squash-risotto",
@@ -2487,7 +2496,8 @@
               69,
               82
             ]
-          }
+          },
+          "photo": "assets/recipes/roast-squash-risotto.jpg"
         },
         {
           "slug": "sticky-tofu-noodles",
@@ -2543,7 +2553,8 @@
               75,
               79
             ]
-          }
+          },
+          "photo": "assets/recipes/sticky-tofu-noodles.jpg"
         },
         {
           "slug": "mushroom-and-ale-pie",
@@ -2599,7 +2610,8 @@
               64,
               76
             ]
-          }
+          },
+          "photo": "assets/recipes/mushroom-and-ale-pie.jpg"
         },
         {
           "slug": "spiced-lentil-soup",
@@ -2655,7 +2667,8 @@
               55,
               64
             ]
-          }
+          },
+          "photo": "assets/recipes/spiced-lentil-soup.jpg"
         }
       ]
     },

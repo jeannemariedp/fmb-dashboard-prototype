@@ -87,10 +87,10 @@ async function reviewShots(browser) {
   await shot(page, 'desktop-page.png');
   await shot(page, 'desktop-page-full.png', { fullPage: true });
 
-  // 4 One card with its ⓘ tooltip open and the change switched from % to #
+  // 4 One card with its label tooltip open and the change switched from % to #
   const card = page.locator('.insight').first();
   await card.locator('[data-unit-toggle]').click();
-  await card.locator('.info-tip').hover();
+  await card.locator('.label-tip').hover();
   await page.waitForSelector('#floating-tip:not([hidden])');
   const box = await card.boundingBox();
   const tip = await page.locator('#floating-tip').boundingBox();

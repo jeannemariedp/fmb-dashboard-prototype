@@ -120,6 +120,7 @@
 /* Media slot: 36 px, top-right of the card */
 .media { display: inline-flex; align-items: center; justify-content: center; width: var(--card-media-size); height: var(--card-media-size); flex: none; }
 .media-recipe { border-radius: var(--radius-md); background: var(--accent); border: 1px solid var(--border); }
+img.media-recipe, img.media-avatar { display: block; object-fit: cover; }
 .media-avatar { border-radius: var(--radius-full); background: var(--brand); }
 .media-icon { border-radius: var(--radius-full); background: var(--brand-pale); color: var(--brand); font-size: var(--card-media-icon); }
 
@@ -134,13 +135,7 @@
 .unit-btn:hover, .unit-btn.is-hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* Answer card (spec §5.3): what is this > answer > change */
-.insight-label-row { display: flex; align-items: center; gap: var(--space-1); }
-.info-tip {
-  display: inline-flex; align-items: center; justify-content: center; flex: none;
-  padding: 2px; border: 0; border-radius: var(--radius-full); background: none;
-  color: var(--muted-foreground-text); font-size: 1rem; cursor: help;
-}
-.info-tip:hover, .info-tip:focus-visible, .info-tip.is-active { color: var(--foreground); background: var(--muted); }
+.insight-label-row { display: flex; }
 .insight-hero { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
 .insight-answer-name {
   min-width: 0; color: var(--brand);
@@ -306,7 +301,6 @@ html.is-locked { overflow: hidden; }
   .app .insight-cta { min-height: var(--tap-target); padding-block: var(--space-2); margin-block: calc(var(--space-2) * -1); }
   .app .unit-btn { padding: var(--space-3) var(--space-2); margin: calc(var(--space-3) * -1) calc(var(--space-2) * -1); }
   .app .insight .label-tip, .app .card-title .label-tip { padding-block: var(--space-3); margin-block: calc(var(--space-3) * -1); }
-  .app .info-tip { padding: var(--space-3); margin: calc(var(--space-3) * -1); }
   .app .action-viewall { padding-block: var(--space-3); margin-block: calc(var(--space-3) * -1); }
   .app .chart-card { padding: var(--space-4); }
   .app .insight-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }

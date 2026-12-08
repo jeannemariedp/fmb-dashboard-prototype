@@ -90,9 +90,21 @@ export function unitButton(unit, extra = '') {
 // card has one, otherwise its icon in a pale circle.
 const FALLBACK_CARD_ICON = 'query_stats';
 
+// A recipe photo where there is one (assets/recipes/), else the placeholder.
+// Decorative: the recipe's name is always next to it.
+export function recipeMedia(photo, extra = '') {
+  return photo
+    ? `<img class="media media-recipe${extra}" src="${esc(photo)}" alt="" loading="lazy" decoding="async">`
+    : `<span class="media media-recipe${extra}" aria-hidden="true"></span>`;
+}
+
 export function cardMedia(card) {
-  if (card.image === 'recipe') return '<span class="media media-recipe" aria-hidden="true"></span>';
-  if (card.image === 'avatar') return '<span class="media media-avatar" aria-hidden="true"></span>';
+  if (card.image === 'recipe') return recipeMedia(card.photo);
+  if (card.image === 'avatar') {
+    return card.photo
+      ? `<img class="media media-avatar" src="${esc(card.photo)}" alt="" loading="lazy" decoding="async">`
+      : '<span class="media media-avatar" aria-hidden="true"></span>';
+  }
   return `<span class="media media-icon" aria-hidden="true">${icon(card.icon) || icon(FALLBACK_CARD_ICON)}</span>`;
 }
 
@@ -103,19 +115,15 @@ function ctaLabel(text) {
   return `${head}<span class="nowrap">${esc(text.slice(i + 1))}${icon('chevron_right')}</span>`;
 }
 
-// Label with its ⓘ: the ⓘ carries the tooltip (spec §5.3)
-export function infoTip(label, tip) {
-  return `<button class="info-tip" type="button" data-tip="${esc(tip)}" aria-label="${esc(UI.about.replace('{label}', label))}">${icon('info')}</button>`;
-}
-
-// Reads "what is this > answer > change" (spec §5.3): the label and its ⓘ,
+// Reads "what is this > answer > change" (spec §5.3): the label (which carries
+// the tooltip, with a dotted underline),
 // the answer as the hero with its image beside it, then the change only,
 // with the # / % toggle at the end of that line.
 function answerCard(card) {
   const u = card.defaultUnit;
   return `
     <article class="insight insight-answer" data-unit="${u}" aria-label="${esc(card.label)}">
-      <p class="insight-label-row"><span class="insight-label">${esc(card.label)}</span>${infoTip(card.label, card.tooltip)}</p>
+      <div class="insight-label-row">${labelTip(card.label, card.tooltip)}</div>
       <div class="insight-hero">
         <p class="insight-answer-name">${esc(card.subject)}</p>
         ${cardMedia(card)}
@@ -215,7 +223,7 @@ export function drawerHeader(drawer) {
   return `
     <aside class="drawer" role="dialog" aria-label="${esc(drawer.title)}">
       <header class="drawer-head${drawer.image ? ' has-media' : ''}">
-        ${drawer.image ? '<span class="media media-recipe drawer-media" aria-hidden="true"></span>' : ''}
+        ${drawer.image ? recipeMedia(drawer.photo, ' drawer-media') : ''}
         <div class="drawer-titles">
           <h2 class="drawer-title">${esc(drawer.title)}</h2>
           <p class="drawer-subline">${esc(drawer.subline)}</p>

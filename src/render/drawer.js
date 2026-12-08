@@ -4,7 +4,7 @@
 // Read-only: it shows the page filters in force and never filters.
 
 import { icon } from '../icons.js';
-import { UI, esc, tone, legend } from './components.js';
+import { UI, esc, tone, legend, recipeMedia } from './components.js';
 import { lineChart } from '../charts/line.js';
 
 const WARNING_CELLS = ['Fail', 'Missing data', 'No results'];
@@ -60,6 +60,7 @@ export function resolveDrawer(drawer, { region, recipe } = {}) {
     recipe: current,
     subject: current.name,
     image: 'recipe',
+    photo: current.photo,
     title: fill(drawer.title, { recipe: current.name }),
     titleRest: fill(drawer.title, { recipe: '' }),
     kpis: current.kpis.map((k) => ({ ...k, label: fill(k.label, where) })),
@@ -78,7 +79,7 @@ function leaderboard(d) {
     const cells = lb.fields.map((f) => {
       if (f === 'rank') return `<td class="lb-rank">#${r.rank}</td>`;
       if (f === 'name') {
-        return `<th scope="row" class="lb-recipe"><span class="lb-recipe-inner"><span class="media media-recipe media-thumb" aria-hidden="true"></span><a class="lb-link" href="${esc(r.href)}" data-recipe="${esc(r.slug)}"${current ? ' aria-current="true"' : ''}>${esc(r.name)}</a></span></th>`;
+        return `<th scope="row" class="lb-recipe"><span class="lb-recipe-inner">${recipeMedia(r.photo, ' media-thumb')}<a class="lb-link" href="${esc(r.href)}" data-recipe="${esc(r.slug)}"${current ? ' aria-current="true"' : ''}>${esc(r.name)}</a></span></th>`;
       }
       return `<td class="${tone(r[f])}">${esc(r[f])}</td>`;
     }).join('');
@@ -112,7 +113,7 @@ export function drawerContent(drawer, ctx) {
         ${k.note ? `<span class="kpi-note ${tone(k.note)}">${esc(k.note)}</span>` : ''}
       </span>
     </div>`).join('');
-  const media = drawer.image ? `<span class="media media-recipe drawer-media" aria-hidden="true"></span>` : '';
+  const media = drawer.image ? recipeMedia(drawer.photo, ' drawer-media') : '';
   // Desktop title: "<recipe> · downloads over time"; the mobile header shows the recipe alone
   const title = drawer.subject
     ? `<span class="drawer-title-subject">${esc(drawer.subject)}</span><span class="drawer-title-rest">${esc(drawer.titleRest)}</span>`
