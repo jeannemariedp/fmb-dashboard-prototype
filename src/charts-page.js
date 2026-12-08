@@ -123,7 +123,7 @@ function sections(d) {
   const tr = d.drawers.trending.table;
   const bnf = d.drawers.bnf.table;
 
-  return [
+  const secs = [
     {
       id: 'bars-latest', title: 'Bars with the latest bar highlighted',
       where: 'Recipe popularity hero (in review v1). Also Beans is How and Most added to menus drawers.',
@@ -258,6 +258,23 @@ function sections(d) {
       decision: { q: 'Deltas and table values: where do status colours go?', a: 'Meaning only (green/red where up is good or bad, red for Fail, warning for missing), with the highlighted row in pale pink (8d)', why: 'Status colours keep their three meanings, and the pink row echoes the card chips. The row is also bold, so it shows without colour.' },
     },
   ];
+
+  // Round 1 picks (designer, 8 Dec 2026): section index, option index, and any change
+  const PICKED = [[0, 0], [1, 4], [2, 3], [3, 3], [4, 0], [5, 3], [6, 1], [7, 1]];
+  secs.forEach((sec) => sec.options.forEach((o) => { o.rec = false; }));
+  PICKED.forEach(([si, oi]) => { secs[si].options[oi].picked = true; });
+  const base = (si, oi, extra) => ({ ...secs[si].options[PICKED[si][1]], now: false, pink: false, picked: false, letter: `${si + 1}${'abcdef'[oi]}`, ...extra });
+  const picks = [
+    base(0, 0, { name: 'Latest bar on grey', blurb: 'As now: pale grey bars (24%), the teal latest bar, last year dashed.' }),
+    base(1, 4, { name: 'Running total in pink', blurb: 'Bars in the subtle grey of 2b (24%), the latest bar teal, the running total in the solid pink.', vars: {}, swatches: loadSw(v('chart-neutral'), v('chart-accent'), v('pink-solid')), render: (w) => dualBarsLine(load, { width: w, barFill: v('chart-neutral'), latestFill: v('chart-accent'), lineStroke: v('pink-solid') }) }),
+    base(2, 3, { name: 'Indexed to January', blurb: 'London in teal, All regions in grey with the finer dash: shorter, more of them, square ends.' }),
+    base(3, 3, { name: 'Teal, pink, burgundy', blurb: 'Three hues, each line named at its end.' }),
+    base(4, 0, { name: 'Quiet band, fine dashed target', blurb: 'The band as now (8% grey); the target and All regions in the finer dash.' }),
+    base(5, 3, { name: 'Teal and pink, top 5 + Other', blurb: 'Dark teal, pale teal, solid pink, pale pink, burgundy, grey Other.' }),
+    base(6, 1, { name: 'Size only, no results in pink', blurb: 'Every term in text colour; no-result terms in the solid pink with a dashed pink underline.', vars: { '--cloud-nores': v('pink-solid'), '--cloud-nores-line': v('pink-solid') }, swatches: cloudSw(v('foreground'), v('foreground')), render: () => wordCloud(cloud.terms, (t) => ({ color: t.noResults ? v('cloud-nores') : v('foreground'), cls: t.noResults ? 'is-nores' : '' })) }),
+    base(7, 1, { name: 'Meaning only', blurb: 'Green and red only where up is good or bad, red for Fail, warning for missing; pale teal row with a teal edge.' }),
+  ];
+  return { secs, picks };
 }
 
 function tableSw(rowBg, neutral = false) {
@@ -402,15 +419,15 @@ function renderSection(sec, n) {
     <section class="sp-section cl-section" id="${sec.id}" aria-labelledby="${sec.id}-t">
       <div class="sp-section-head">
         <h2 class="sp-title" id="${sec.id}-t"><span class="sp-num">${n}</span> ${esc(sec.title)}</h2>
-        <div class="sp-list"><h4>Where</h4><p class="cl-where">${esc(sec.where)}</p><h4>Question</h4><p class="cl-q">${esc(sec.question)}</p></div>
-        <div class="sp-list"><h4>What to look at</h4><ul>${sec.notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+        ${sec.where ? `<div class="sp-list"><h4>Where</h4><p class="cl-where">${esc(sec.where)}</p><h4>Question</h4><p class="cl-q">${esc(sec.question)}</p></div>` : ''}
+        ${sec.notes.length ? `<div class="sp-list"><h4>What to look at</h4><ul>${sec.notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
       </div>
       <div class="opts opts-${sec.options.length}">
         ${sec.options.map((o, k) => `
-          <article class="opt${o.rec ? ' is-rec' : ''}" style="${styleOf(o.vars)}" data-opt="${sec.id}:${k}">
+          <article class="opt${o.rec || o.picked ? ' is-rec' : ''}${sec.fine ? ' fine-dash' : ''}" style="${styleOf(o.vars)}" data-opt="${sec.id}:${k}">
             <header class="opt-head">
-              <h3 class="opt-name"><span class="opt-letter">${n}${'abcdef'[k]}</span> ${esc(o.name)}</h3>
-              ${o.rec ? `<span class="opt-badges">${o.pink ? '<span class="badge badge-pink">Pink</span>' : ''}<span class="badge badge-rec">Recommended</span></span>` : o.pink ? '<span class="badge badge-pink">Pink</span>' : o.now ? `<span class="badge badge-outline">${o.now === true ? 'Now' : esc(o.now)}</span>` : ''}
+              <h3 class="opt-name"><span class="opt-letter">${o.letter ?? `${n}${'abcdef'[k]}`}</span> ${esc(o.name)}</h3>
+              ${o.picked ? `<span class="opt-badges">${o.pink ? '<span class="badge badge-pink">Pink</span>' : ''}<span class="badge badge-rec">Picked</span></span>` : o.rec ? `<span class="opt-badges">${o.pink ? '<span class="badge badge-pink">Pink</span>' : ''}<span class="badge badge-rec">Recommended</span></span>` : o.pink ? '<span class="badge badge-pink">Pink</span>' : o.now ? `<span class="badge badge-outline">${o.now === true ? 'Now' : esc(o.now)}</span>` : ''}
             </header>
             <p class="opt-blurb">${esc(o.blurb)}</p>
             <div class="opt-chart"></div>
@@ -421,24 +438,36 @@ function renderSection(sec, n) {
     </section>`;
 }
 
-function renderDecisions(secs) {
-  const extra = [
-    { q: 'Solid pink: Raspberry or Rose?', a: 'Raspberry (--pink-raspberry)', why: 'It is the only one that works as a line and as text (7.2:1) and stays apart from teal for colour-blind readers. Rose is softer but only works as a fill.' },
-    { q: 'What does pink mean on a chart?', a: 'Solid pink: a second identity (second series, running total, a category). Pale pink: backgrounds (season band, chosen row)', why: 'Teal stays “latest / selected”, burgundy stays the answer and the dark series, so each colour has one job.' },
-    { q: 'Grey context bars below 3:1: accept?', a: 'Yes, for context marks only', why: 'They carry no value you have to read off: labels, tooltips and the text alternative do. Data marks still need 3:1.' },
-    { q: 'Two scales on one chart: allow?', a: 'Only without axis numbers, each line named at its end (Recipe loading); not on Most downloaded', why: 'A second axis invites comparing heights that mean nothing; indexing avoids it where both lines are the same measure.' },
-    { q: 'Dashes: reserve for comparisons?', a: 'Yes: last year, all regions, average expert', why: 'One pattern, one meaning; targets use a thin solid rule and series use lightness plus end labels.' },
-  ];
-  return `
-    <section class="sp-section" id="decisions" aria-labelledby="decisions-t">
-      <div class="sp-section-head"><h2 class="sp-title" id="decisions-t"><span class="sp-num">${secs.length + 1}</span> Decisions to make</h2></div>
-      <ol class="decisions">
-        ${[...secs.map((s) => s.decision), ...extra].map((dd) => `
-          <li><h3>${esc(dd.q)}</h3><p><span class="badge badge-rec">Recommended</span> ${esc(dd.a)}</p><p class="why">${esc(dd.why)}</p></li>`).join('')}
-      </ol>
-    </section>`;
+function renderPicks(sec) {
+  const html = renderSection(sec, '✓');
+  return html.replace('<div class="sp-section-head">', `<div class="sp-section-head"><p class="picks-lede">The designer’s picks from the sections below, with the changes asked for: the 2b grey on 2e, a finer dash on 3d and 5a, and pink for no results on 7b. The solid pink shown is Raspberry. Each option below that was picked is marked <span class="badge badge-rec">Picked</span>.</p>`);
 }
 
+function renderDecisions(n) {
+  const decided = [
+    ['1 · Latest value', '1a as now: one teal bar on pale grey (24%), last year dashed.'],
+    ['2 · Recipe loading', '2e with the 2b bars: subtle grey (24%), teal latest bar, running total in the solid pink. Each measure on its own scale, no axis numbers.'],
+    ['3 · Most downloaded', '3d: both lines indexed to January, All regions dashed.'],
+    ['4 · Three series', '4d: teal, solid pink, burgundy, each named at its end.'],
+    ['5 · Target and band', '5a: band as now (8% grey), target dashed.'],
+    ['6 · Category mix', '6d: top 5 + Other in dark teal, pale teal, solid pink, pale pink, burgundy, grey.'],
+    ['7 · Word cloud', '7b, in pink: every term in text colour; no-result terms in the solid pink with a dashed underline.'],
+    ['8 · Tables', '8b: green and red only where up is good or bad, red for Fail, warning for missing; pale teal row with a teal edge.'],
+    ['Dashes', 'Finer everywhere: 3 on, 2 off, square ends, 1.5px. For comparisons and the target.'],
+  ];
+  const open = [
+    ['Solid pink: Raspberry?', 'Assumed, because 4d and the pink running total only pass as lines with Raspberry (7.2:1). Rose stays switchable in section 0.'],
+    ['Pink for no results', 'Pink now means a second series or category elsewhere, and “found nothing” in the word cloud. The dashed underline keeps the two apart. Fine, or keep the warning colour there?'],
+  ];
+  const li = ([q, a]) => `<li><h3>${esc(q)}</h3><p>${esc(a)}</p></li>`;
+  return `
+    <section class="sp-section" id="decisions" aria-labelledby="decisions-t">
+      <div class="sp-section-head"><h2 class="sp-title" id="decisions-t"><span class="sp-num">${n}</span> Decided in round 1</h2></div>
+      <ol class="decisions">${decided.map(li).join('')}</ol>
+      <h3 class="decisions-sub">To confirm</h3>
+      <ul class="decisions">${open.map(li).join('')}</ul>
+    </section>`;
+}
 
 // ---------- 0 · The pink: candidates and the switch ----------
 
@@ -501,9 +530,10 @@ function setPink(key, redraw = true) {
 }
 
 let SECS = [];
+let PICKS = null;
 function drawCharts() {
   fillPinkTable();
-  SECS.forEach((sec) => sec.options.forEach((o, k) => {
+  [PICKS, ...SECS].forEach((sec) => sec.options.forEach((o, k) => {
     const el = document.querySelector(`[data-opt="${sec.id}:${k}"]`);
     const slot = el.querySelector('.opt-chart');
     slot.innerHTML = '';
@@ -516,9 +546,11 @@ function drawCharts() {
 async function start() {
   const data = await fetch('data/dashboard.json').then((r) => r.json());
   setUI(data.meta.ui);
-  SECS = sections(data);
-  document.querySelector('[data-toc]').innerHTML = ['<a class="btn btn-outline btn-sm" href="#pink">0 · The pink</a>', ...SECS.map((s, i) => `<a class="btn btn-outline btn-sm" href="#${s.id}">${i + 1} · ${esc(s.title)}</a>`), `<a class="btn btn-outline btn-sm" href="#decisions">${SECS.length + 1} · Decisions</a>`].join('');
-  document.querySelector('[data-sections]').innerHTML = pinkSection() + SECS.map((s, i) => renderSection(s, i + 1)).join('') + renderDecisions(SECS);
+  const built = sections(data);
+  SECS = built.secs;
+  PICKS = { id: 'picks', title: 'Picked in round 1', fine: true, options: built.picks, notes: [] };
+  document.querySelector('[data-toc]').innerHTML = ['<a class="btn btn-outline btn-sm" href="#picks">Picked</a>', '<a class="btn btn-outline btn-sm" href="#pink">0 · The pink</a>', ...SECS.map((s, i) => `<a class="btn btn-outline btn-sm" href="#${s.id}">${i + 1} · ${esc(s.title)}</a>`), `<a class="btn btn-outline btn-sm" href="#decisions">${SECS.length + 1} · Decided</a>`].join('');
+  document.querySelector('[data-sections]').innerHTML = renderPicks(PICKS) + pinkSection() + SECS.map((s, i) => renderSection(s, i + 1)).join('') + renderDecisions(SECS.length + 1);
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-pink]'); if (b) setPink(b.dataset.pink); });
   setPink(new URLSearchParams(location.search).get('pink'), false);
   await document.fonts.ready;

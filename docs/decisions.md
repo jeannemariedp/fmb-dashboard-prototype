@@ -57,7 +57,20 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 - **Guessed:** the thresholds (26 and 44) are set so the test name fills 3 lines at 1440 px. On mobile the card is wider, so the cut name takes 2 lines although the full name would fit in 3: the character cap is a fixed rule, not width-aware. A width-aware cut is possible if you'd rather.
 - **No photo yet** for the long-title recipe: it shows the placeholder. Generating one with Figma AI wasn't approved this round.
 
-## Chart colour, round 1 (8 Dec 2026): open
+## Chart colour, round 1 (8 Dec 2026): picked
+The designer's picks, shown together at the top of `charts.html` ("Picked in round 1"). Not yet built into the prototype.
+- **1 · Latest value:** 1a as now: one teal latest bar on pale grey (24%), last year dashed. Teal = latest everywhere.
+- **2 · Recipe loading:** 2e with the 2b bars: subtle grey (24%), teal latest bar, running total in the solid pink, each measure on its own scale with no axis numbers.
+- **3 · Most downloaded:** 3d, both lines indexed to January, All regions dashed.
+- **4 · Three series:** 4d, teal, solid pink, burgundy, each named at its end.
+- **5 · Target and band:** 5a, band as now (8% grey), target dashed (so dashes now mean comparison or target).
+- **6 · Category mix:** 6d, top 5 + Other in dark teal, pale teal, solid pink, pale pink, burgundy, grey.
+- **7 · Word cloud:** 7b with pink: every term in text colour, no-result terms in the solid pink with a dashed underline.
+- **8 · Tables:** 8b, green and red only where up is good or bad, red for Fail, warning for missing; pale teal row with a teal edge.
+- **Finer dash:** 3 on, 2 off, square ends, 1.5px, for every dashed line (asked for on 3d and 5a). On the page it's a CSS override (`.fine-dash` in `styles/charts-page.css`); `bars-line.js` and `line.js` still draw the old dash.
+- **To confirm:** Raspberry as the solid pink (assumed: 4d and the pink running total only pass as lines with it), and pink for no results in the word cloud when pink is also a series colour elsewhere.
+
+### How the round ran
 - **Open for review on `charts.html`.** An exploration page only: nothing in the prototype has changed. Each chart type (including those the other dashboards will need) is shown 2–4 ways with the sample data, with contrast against `--card`, the closest pair of series (OKLab ΔE), and colour-blind, greyscale and projector previews.
 - **Charts the prototype already draws use its real code** (`bars-line.js`, `line.js`), with chart tokens overridden per option. Stacked bars, donut, word cloud, two-scale and target-line charts are drafts in `src/charts/lab.js`, for this page only.
 - **Found while building it** (not yet acted on): the Recipe loading hero draws the running total on the same scale as the monthly bars, so the bars are flattened; `--chart-neutral` grey bars are 1.3:1 on white; the spec's orange for no-result terms is 2.7:1, below 3:1 even as large text.
