@@ -65,9 +65,9 @@ The designer's picks, shown together at the top of `charts.html` ("Picked in rou
 - **4 · Three series:** 4d, teal, solid pink, burgundy, each named at its end.
 - **5 · Target and band:** 5a, band as now (8% grey), target dashed (so dashes now mean comparison or target).
 - **6 · Category mix:** 6d, top 5 + Other in dark teal, pale teal, solid pink, pale pink, burgundy, grey.
-- **7 · Word cloud:** 7b with pink: every term in text colour, no-result terms in the solid pink with a dashed underline.
+- **7 · Word cloud:** 7b with pink: every term in text colour. No-result terms are faded to tell the story of a gap: the solid pink mixed 80% with white (4.6:1, the lightest that passes AA at the smallest size; opacity wasn't used, so the contrast stays measurable), over the fine dashed underline in the full pink. The underline is a background stripe, as `text-decoration` can't set the dash length.
 - **8 · Tables:** 8b, green and red only where up is good or bad, red for Fail, warning for missing; pale teal row with a teal edge.
-- **Finer dash:** 3 on, 2 off, square ends, 1.5px, for every dashed line (asked for on 3d and 5a). On the page it's a CSS override (`.fine-dash` in `styles/charts-page.css`); `bars-line.js` and `line.js` still draw the old dash.
+- **Finer dash:** 3 on, 2 off, square ends, 1.5px, for every dashed line (asked for on 3d and 5a, then the word cloud underline). On the page it's a CSS override (`.fine-dash` in `styles/charts-page.css`); `bars-line.js` and `line.js` still draw the old dash.
 - **To confirm:** Raspberry as the solid pink (assumed: 4d and the pink running total only pass as lines with it), and pink for no results in the word cloud when pink is also a series colour elsewhere.
 
 ### How the round ran

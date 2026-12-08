@@ -271,7 +271,7 @@ function sections(d) {
     base(3, 3, { name: 'Teal, pink, burgundy', blurb: 'Three hues, each line named at its end.' }),
     base(4, 0, { name: 'Quiet band, fine dashed target', blurb: 'The band as now (8% grey); the target and All regions in the finer dash.' }),
     base(5, 3, { name: 'Teal and pink, top 5 + Other', blurb: 'Dark teal, pale teal, solid pink, pale pink, burgundy, grey Other.' }),
-    base(6, 1, { name: 'Size only, no results in pink', blurb: 'Every term in text colour; no-result terms in the solid pink with a dashed pink underline.', vars: { '--cloud-nores': v('pink-solid'), '--cloud-nores-line': v('pink-solid') }, swatches: cloudSw(v('foreground'), v('foreground')), render: () => wordCloud(cloud.terms, (t) => ({ color: t.noResults ? v('cloud-nores') : v('foreground'), cls: t.noResults ? 'is-nores' : '' })) }),
+    base(6, 1, { name: 'Size only, no results in pink', blurb: 'Every term in text colour. No-result terms are faded (the solid pink at 80%, the lightest that still passes AA) over a fine dashed underline in the full pink: a gap where a recipe should be.', vars: { '--cloud-nores': mix('pink-solid', 80), '--cloud-nores-line': v('pink-solid') }, swatches: cloudSw(v('foreground'), v('foreground')), render: () => wordCloud(cloud.terms, (t) => ({ color: t.noResults ? v('cloud-nores') : v('foreground'), cls: t.noResults ? 'is-nores' : '' })) }),
     base(7, 1, { name: 'Meaning only', blurb: 'Green and red only where up is good or bad, red for Fail, warning for missing; pale teal row with a teal edge.' }),
   ];
   return { secs, picks };
@@ -451,9 +451,9 @@ function renderDecisions(n) {
     ['4 · Three series', '4d: teal, solid pink, burgundy, each named at its end.'],
     ['5 · Target and band', '5a: band as now (8% grey), target dashed.'],
     ['6 · Category mix', '6d: top 5 + Other in dark teal, pale teal, solid pink, pale pink, burgundy, grey.'],
-    ['7 · Word cloud', '7b, in pink: every term in text colour; no-result terms in the solid pink with a dashed underline.'],
+    ['7 · Word cloud', '7b, in pink: every term in text colour; no-result terms faded (solid pink at 80%) over the fine dashed underline in the full pink.'],
     ['8 · Tables', '8b: green and red only where up is good or bad, red for Fail, warning for missing; pale teal row with a teal edge.'],
-    ['Dashes', 'Finer everywhere: 3 on, 2 off, square ends, 1.5px. For comparisons and the target.'],
+    ['Dashes', 'Finer everywhere: 3 on, 2 off, square ends, 1.5px. For comparisons, the target and the word cloud’s no-result underline.'],
   ];
   const open = [
     ['Solid pink: Raspberry?', 'Assumed, because 4d and the pink running total only pass as lines with Raspberry (7.2:1). Rose stays switchable in section 0.'],

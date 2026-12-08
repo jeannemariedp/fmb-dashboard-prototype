@@ -95,3 +95,5 @@
 .picks-lede { grid-column: 1 / -1; max-width: 780px; margin: 0; color: var(--muted-foreground-text); order: 2; }
 #picks .sp-title { order: 1; }
 .decisions-sub { font-size: var(--text-base); letter-spacing: 0; margin: var(--space-6) 0 var(--space-3); }
+/* The word cloud's no-result underline in the same fine dash (text-decoration can't set dash length) */
+.fine-dash .cloud-term.is-nores { text-decoration: none; padding-bottom: 4px; background: repeating-linear-gradient(90deg, var(--cloud-nores-line) 0 3px, transparent 3px 5px) left bottom / 100% 1.5px no-repeat; }
