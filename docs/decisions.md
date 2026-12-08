@@ -28,10 +28,10 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 - **Mobile header is one burgundy section:** ‹ back, image, the insight name and the recipe. The chips scroll away and the header shrinks to one line. The dashboard eyebrow, sub-line and recipe chip are gone.
 
 ### Guessed in this round (check in review)
-- **Sample data for the 10 recipes** (names, numbers, monthly shapes) is made up. Totals add up: each London series sums to the recipe's downloads, and view → download is downloads ÷ views. "All regions" is roughly 3–4× London.
+- **Placeholder data for the 10 recipes** (names, numbers, monthly shapes) is made up. Totals add up: each London series sums to the recipe's downloads, and view → download is downloads ÷ views. "All regions" is roughly 3–4× London.
 - **The change is "on the period before"**: the tooltips now say so; the actual comparison period isn't specified.
 - **Rank notes** ("was #3") and view → download notes for recipes 2–10.
-- **"Rank in all regions"** and "Top 10 recipes in all regions" when the page shows All regions; other regions reuse the London numbers (sample data).
+- **"Rank in all regions"** and "Top 10 recipes in all regions" when the page shows All regions; other regions reuse the London numbers (placeholder data).
 - **The leaderboard row shows the recipe link as the keyboard stop**; the whole row is a click target. Choosing a recipe scrolls to the top and moves focus to the title.
 - **Export CSV exports the leaderboard**, not the chosen recipe's monthly numbers, and names the file after the recipe showing.
 - **On mobile, the Showing label stays** in front of the chips, and the shrunk header stacks the small label above the heading in one row, rather than running them together on one text line.
@@ -43,7 +43,7 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 - **The label's dotted underline is back** as the tooltip trigger, in place of the ⓘ.
 - **Recipe photos:** the designer's photos for Smoky bean chilli, Miso roast cauliflower and Harissa chicken traybake, cropped square to the dish and saved at 400 px in `assets/recipes/`. The Harissa photo is a chicken curry plate standing in for the traybake.
 - **Generated images** for the other 8 leaderboard recipes and the fictional expert Priya N. (`assets/experts/priya-n.jpg`), made with Figma AI in the designer's Figma file "FMB dashboard · recipe images", styled to match (white dish, white background, soft light). They're the 256 px previews: figma.com is blocked from the cloud container, so the full-size originals stay in the Figma file. 256 px is double the largest size shown (64 px).
-- **Sample images only.** Like the data, they're illustrative and not the cookbook's own photography.
+- **Placeholder images only.** Like the data, they're illustrative and not the cookbook's own photography.
 
 ## Round 6 (8 Dec 2026): card tweaks
 - **Bigger answer:** the recipe or expert name on Recipe popularity cards goes up to the h2 size (1.875rem, was 1.5rem). Long names, e.g. Harissa chicken traybake, now take three lines at 1440 px.
@@ -51,7 +51,7 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 - **Needs action cards use the insight cards' 16px padding** (was 24px), desktop and mobile, so the two sections line up.
 
 ## Round 7 (8 Dec 2026): no tracking chip, compact cards, long names
-- **"Tracking to build" is retired:** the chip on cards and the orange banner in drawers are gone, from the data, the code and the spec. Where tracking isn't built yet (menu adds, search-to-view), the card tooltip still says the numbers are sample data. The generic `tag` stays for other dashboards ("Target to confirm").
+- **"Tracking to build" is retired:** the chip on cards and the orange banner in drawers are gone, from the data, the code and the spec. Where tracking isn't built yet (menu adds, search-to-view), the card tooltip still says the numbers are placeholder data. The generic `tag` stays for other dashboards ("Target to confirm").
 - **Shorter cards:** 8px between the parts (was 12px), and no spacer: the text button sits at the bottom of the tallest card's content. About 45px shorter at 1440 px.
 - **Long answers:** "Most added to menus" now shows "Charred hispi cabbage, crispy chickpea & tahini Caesar salad" to test them.
 - **The cut is fitted to the card's width** (picked over a fixed character count): large size if the name fits in 2 lines, otherwise a size down; past 3 lines it's cut at the last whole word that fits, with "…". At 1440 px it's cut; on tablet and a 390 px phone it shows in full. Limits are in `meta.ui.cardAnswer`. A side effect: "Miso roast cauliflower" drops a size at 1280 px, where "cauliflower" would take a third line.
@@ -84,7 +84,7 @@ The designer's picks, shown together at the top of `charts.html` ("Picked in rou
 - **Out of this review, but on the tokens already:** the Recipe loading chart and the word cloud data (roles renamed, `highlightTop` removed). Category mix still has its 11 categories in the data; the top 5 + Other rule applies when it's built.
 
 ### How the round ran
-- **Reviewed on `charts.html`.** An exploration page while open; nothing in the prototype changed until the round closed. Each chart type (including those the other dashboards will need) is shown 2–4 ways with the sample data, with contrast against `--card`, the closest pair of series (OKLab ΔE), and colour-blind, greyscale and projector previews.
+- **Reviewed on `charts.html`.** An exploration page while open; nothing in the prototype changed until the round closed. Each chart type (including those the other dashboards will need) is shown 2–4 ways with the placeholder data, with contrast against `--card`, the closest pair of series (OKLab ΔE), and colour-blind, greyscale and projector previews.
 - **Charts the prototype already draws use its real code** (`bars-line.js`, `line.js`), with chart tokens overridden per option. Stacked bars, donut, word cloud, two-scale and target-line charts are drafts in `src/charts/lab.js`, for this page only.
 - **Found while building it** (not yet acted on): the Recipe loading hero draws the running total on the same scale as the monthly bars, so the bars are flattened; `--chart-neutral` grey bars are 1.3:1 on white; the spec's orange for no-result terms is 2.7:1, below 3:1 even as large text.
 - **A solid pink, asked for by the designer** to go with the pale pink (`--pink`) and the burgundy, to add some life to the charts. Two candidates: Raspberry (#93355c, 7.2:1, safe as a line or text), now `--pink-solid`, and Rose (`--pink-rose`, #e08aa8, 2.5:1, fills only). The page's switch between them was removed when the round closed. A mid pink was ruled out: at teal's lightness the two merge for protanopia. Both candidates were picked by Claude from the burgundy's hue, not from a brand source.

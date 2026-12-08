@@ -7,7 +7,7 @@ A clickable prototype of the culinary reporting dashboard for the FMB cookbook, 
 
 | What | Where |
 |---|---|
-| Prototype | [jeannemariedp.github.io/fmb-dashboard-prototype](https://jeannemariedp.github.io/fmb-dashboard-prototype/#/recipe-popularity) |
+| Prototype | [jeannemariedp.github.io/fmb-dashboard-prototype](https://jeannemariedp.github.io/fmb-dashboard-prototype/#/recipe-popularity). The only live link in the docs: it changes to the GitLab Pages URL after the move |
 | Components, with states and snippets | [`components.html`](components.html) · [design guide](docs/design-guide.md) |
 | Wireframes | FigJam board "Reporting", page "Wireframes • 1 Dec [Updates]". Read the Read me lane first |
 | Behaviour | [`docs/spec.md`](docs/spec.md) · decisions from review in [`docs/decisions.md`](docs/decisions.md) |
@@ -32,7 +32,7 @@ Build from the components, take content from the wireframes, and take behaviour 
 | Long tables on mobile | Swipe sideways |
 | Plant-based target (50%) | Shown, tagged "Target to confirm" |
 | Search conversion ends at | The view on the card; view and download in the drawer |
-| Menu adds and search-to-view | Sample data, said in the tooltip |
+| Menu adds and search-to-view | Placeholder data, said in the tooltip |
 | Card labels: question form or short form? | Question form ("Largest category") |
 | Top converting: rank terms or list recipes? | Rank terms |
 | Top expert: rank experts or list their recipes? | Rank experts |
@@ -43,4 +43,9 @@ From [spec §11](docs/spec.md#11-open-questions-and-the-default-to-build) (first
 ## Licences
 - Lora and Lato: SIL Open Font License ([`fonts/`](fonts/))
 - Material Symbols: Apache 2.0 ([`icon/LICENSE`](icon/LICENSE))
-- Recipe and expert photos: samples only, to be replaced with the cookbook's own
+- Recipe and expert photos: placeholders, to be replaced with the cookbook's own
+
+## Moving to GitLab
+1. **Import:** in GitLab, New project › Import project › Repository by URL, with this repository's URL. History, branches and files come across as they are.
+2. **Pages:** `.gitlab-ci.yml` publishes the site from the default branch: it copies everything except `.git`, `scripts/` and `screenshots/` into `public/`. Check that Pages is enabled on your GitLab instance, and that a runner is available.
+3. **Update the prototype link** in "Where to find what" to the new GitLab Pages URL (Deploy › Pages shows it). Every other link in the docs is relative, so nothing else changes.

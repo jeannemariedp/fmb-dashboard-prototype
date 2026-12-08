@@ -1,10 +1,10 @@
 # CLAUDE.md · FMB culinary dashboard prototype
 
 ## What this repo is
-A clickable prototype of the culinary reporting dashboard for BaxterStorey's FMB (Feed Me Baxter) cookbook. It has three dashboards (Recipe loading, Search findings, Recipe popularity), and each insight card opens a drawer with the wider data behind it. The prototype is used in review sessions with the client. It uses **sample data only**; nothing connects to a real system.
+A clickable prototype of the culinary reporting dashboard for BaxterStorey's FMB (Feed Me Baxter) cookbook. It has three dashboards (Recipe loading, Search findings, Recipe popularity), and each insight card opens a drawer with the wider data behind it. The prototype is used in review sessions with the client. It uses **placeholder data only**; nothing connects to a real system.
 
 ## Where things stand (start here)
-- **Always push to `main`.** GitHub Pages serves `main` / root, so every change goes straight to `main` and the designer checks it on Pages. After each step, give the Pages links to check (e.g. `https://jeannemariedp.github.io/fmb-dashboard-prototype/#/recipe-popularity`, and `style.html#s6` for a style-page section).
+- **Always push to `main`.** GitHub Pages serves `main` / root, so every change goes straight to `main` and the designer checks it on Pages. After each step, give the Pages links to check: the prototype link in `HANDOVER.md` ("Where to find what", the only place it's written), plus the route or section, e.g. `#/recipe-popularity`, or `style.html#s6` for a style-page section.
 - **Current scope: review v1.** Only the **Recipe popularity** page and the **Most downloaded** drawer, desktop and mobile (spec, "Review scope (v1)"). Everything else shows the "Not in this review" toast. Don't build beyond this until the designer says so.
 - **The look & feel is final** in `styles/tokens.css` and `styles/ui.css` (Editorial direction). Use those tokens and classes; don't restyle or add new colours without asking. `style.html` is the reference for each part.
 - **The Prototype panel holds the view switch** (Operational / Leadership), bottom-right, outside the app layout. It's a review tool, not part of the product: there is no view switch in the page header (spec §5.6). `?view=leadership` also works.
@@ -36,7 +36,7 @@ Keep changes small and show progress often. After each step, tell the designer w
 - **Insight cards:** no charts on the cards, and no icon in front of card, chart or action-card titles. Each insight card has a top-right slot: recipe image, avatar, or its icon in a pale burgundy circle (spec §5.3). Otherwise icons only go in the sidebar nav (which matches the cookbook's), on page titles and on the "Needs action" heading.
 - **Mobile:** drawers become **full-screen modals with a fixed top bar and a ‹ back button**, not bottom sheets.
 - **Accessibility:** keyboard access, focus rings and focus trapping in drawers are part of "done", not extras (spec §9).
-- **Public repo:** it's public, so keep it to sample data and design files. No client documents, names of real people or anything confidential.
+- **Public repo:** it's public, so keep it to placeholder data and design files. No client documents, names of real people or anything confidential.
 - **Language:** UK English in all copy (e.g. "colour", "categorise").
 
 ## Commands

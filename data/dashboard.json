@@ -1,5 +1,5 @@
 {
-  "_readme": "Sample data for the FMB culinary dashboard prototype. All names and numbers are made up. Copy (titles, sub-lines, tooltips, CTAs) is draft and comes from the FigJam wireframes (Updates page, 7 Dec 2026). Colour values are roles, mapped to tokens from the design system.",
+  "_readme": "Placeholder data for the FMB culinary dashboard prototype. All names and numbers are made up. Copy (titles, sub-lines, tooltips, CTAs) is draft and comes from the FigJam wireframes (Updates page, 7 Dec 2026). Colour values are roles, mapped to tokens from the design system.",
   "meta": {
     "product": "FMB cookbook",
     "logo": "assets/baxterstorey-logo.svg",
@@ -40,7 +40,7 @@
       "exportCsv": "Export CSV",
       "defaultFootnote": "Counts complete recipes only · Data complete {dataComplete}",
       "swipeNote": "Swipe the table for {n} more columns →",
-      "sampleData": "Sample data only. The numbers don't change with the filters.",
+      "sampleData": "Placeholder data only. The numbers don't change with the filters.",
       "notInReview": "Not in this review",
       "notInPrototype": "Not in this prototype",
       "rowToast": "Would open the recipe editor",
@@ -687,7 +687,7 @@
         {
           "id": "most-added-to-menus",
           "label": "Most added to menus",
-          "tooltip": "The recipe added to the most site menus, and the change on the period before. Sample data until menu tracking is built.",
+          "tooltip": "The recipe added to the most site menus, and the change on the period before. Placeholder data until menu tracking is built.",
           "subject": "Charred hispi cabbage, crispy chickpea & tahini Caesar salad",
           "change": {
             "percent": "+50%",

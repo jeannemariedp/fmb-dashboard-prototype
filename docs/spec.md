@@ -1,6 +1,6 @@
 # FMB culinary dashboard · prototype spec
 
-> The build spec for the clickable prototype. It describes what to build. The sample numbers and all copy live in `data/dashboard.json`.
+> The build spec for the clickable prototype. It describes what to build. The placeholder numbers and all copy live in `data/dashboard.json`.
 >
 > Source: FigJam board "Reporting", page "Wireframes • 1 Dec [Updates]" (low-fi desktop and mobile, updated 7 Dec 2026). Status: ready to build. Open questions are in section 11, each with the default to build.
 
@@ -36,7 +36,7 @@ The prototype is for review sessions, including with the COO in January 2027, so
 - **Desktop and mobile**
 - **Operational and Leadership views**
 
-It uses sample data only. Nothing connects to a backend.
+It uses placeholder data only. Nothing connects to a backend.
 
 ## 2. Screens and routes
 
@@ -123,8 +123,8 @@ Rules:
 - **Right:** the filters. Recipe loading has the date range only; Search findings and Recipe popularity have region and date range.
 - **No Operational | Leadership switch in the header.** In the product, the view comes from the user's permissions, so it isn't a control on the page. The prototype switches it from the Prototype panel (section 5.6).
 - **Filters:** dropdowns with the values from `meta.regions` and `meta.dateRanges`.
-  - In the prototype, changing a filter updates the chip labels and the "Showing" tags in drawers only. The numbers don't change; this is sample data.
-  - Show a small "Sample data" note in the footer so nobody is misled.
+  - In the prototype, changing a filter updates the chip labels and the "Showing" tags in drawers only. The numbers don't change; this is placeholder data.
+  - Show a small "Placeholder data" note in the footer so nobody is misled.
 
 ### 5.2 Hero card
 - **Title and tooltip:** no icon in front of the title and **no ⓘ**. The title carries `tooltip`, the same way as the insight card labels (section 5.3): a faint dotted underline at rest, solid on hover or focus.
@@ -207,7 +207,7 @@ From `drawers[<id>]`, top to bottom:
      - The **recipe showing is highlighted**: `--chart-row-highlight` row with a 3 px `--chart-row-edge` teal edge on the left, bold.
      - **Every row is clickable**, and the recipe name in it is a link, so it works from the keyboard (Tab, then Enter). The row darkens on hover or focus.
      - Choosing a row **loads that recipe into the same drawer**: title, image, summary numbers, chart and highlighted row all update, the drawer scrolls back to the top and focus moves to the title. The URL becomes `#/recipe-popularity/most-downloaded/<recipe-slug>` (section 2). The browser back button returns to the previous recipe.
-     - Each recipe in `recipes` has its rank, the leaderboard numbers, its three `kpis` and its monthly `series` (`region` and `all`). The page's region is sample data: every region shows the London numbers.
+     - Each recipe in `recipes` has its rank, the leaderboard numbers, its three `kpis` and its monthly `series` (`region` and `all`). The page's region is placeholder data: every region shows the London numbers.
    - **Other drawers:** `table`, with `highlightRow` highlighted. Values starting with + are green and values starting with − are red, but only where up is good or bad. "Fail" is red (`--destructive`); "Missing data" and "No results" use the warning text colour. The highlighted row uses `--chart-row-highlight` with a teal edge.
 6. **Footer:** `footnote` (or the default "Counts complete recipes only · Data complete 87%") and an **Export CSV** button.
    - Export CSV really downloads the table as a CSV (the leaderboard, on Most downloaded). This is cheap to build and makes the demo feel real.
@@ -362,7 +362,7 @@ scripts/screenshots.mjs  ← Playwright capture (section 12)
 | Mobile long tables: swipe sideways, or 3 columns with the rest in the CSV only? | Swipe sideways |
 | Plant-based target (50%) | Show it, with the "Target to confirm" tag |
 | Search conversion: does it end at the view or the download? | Tile shows "led to a view"; the drawer shows both |
-| "Added to menu" and search-to-view tracking | Sample data. The card tooltip says so; there's no "Tracking to build" chip or banner (retired 8 Dec) |
+| "Added to menu" and search-to-view tracking | Placeholder data. The card tooltip says so; there's no "Tracking to build" chip or banner (retired 8 Dec) |
 
 ## 12. Screenshots for the record
 
@@ -449,7 +449,7 @@ Hero: **word cloud** (`wordcloud.js`); mobile keeps the top 12, no-result terms 
 | worst-converting | Worst converting search › **soup** | {term} · search conversion | as above | **L**: weakest 10 terms (selected row teal, not red) |
 | trending | Trending search › **traybake** | {term} · trending | `lines.js`, 3 series | **L**: top 10 rising terms |
 
-The two conversion drawers keep the note "Sample numbers: searches aren't linked to views yet". Needs action: Searches with no results (as built).
+The two conversion drawers keep the note "Placeholder numbers: searches aren't linked to views yet". Needs action: Searches with no results (as built).
 
 #### Recipe popularity, the three drawers not built
 
