@@ -255,7 +255,7 @@ The tracking-gap banner appears on Top converting, Worst converting and Most add
   - `--status-success-text` (#0c7a50): + deltas and notes
   - `--status-warning-text` (#985d21): warning text, e.g. no-result terms, "Fail" in tables
 
-  **Prototype only:** they aren't proposed for the cookbook's design system. Use them **only for small text and chart labels**. Fills, borders, icons, chart marks and big numbers keep the cookbook values. `--destructive` already passes and has no variant. Tags keep dark text on the orange fill.
+  **Prototype only:** they aren't proposed for the cookbook's design system. Use them **only for small text and chart labels**. Fills, borders, icons, chart marks and big numbers keep the cookbook values. `--destructive` already passes and has no variant. Tags on insight cards are pink with `--brand` text (section 5.3).
 - **Chart colour roles used in the data, mapped to tokens:**
   - `accent` → `--primary` (teal): the highlighted series
   - `neutral` → `--chart-neutral`: grey bars, a shade up from `--muted` (`--muted-foreground` mixed 24% into `--card`)

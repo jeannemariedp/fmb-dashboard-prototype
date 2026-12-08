@@ -3,6 +3,13 @@
 ## What this repo is
 A clickable prototype of the culinary reporting dashboard for BaxterStorey's FMB (Feed Me Baxter) cookbook. It has three dashboards (Recipe loading, Search findings, Recipe popularity), and each insight card opens a drawer with the wider data behind it. The prototype is used in review sessions with the client. It uses **sample data only**; nothing connects to a real system.
 
+## Where things stand (start here)
+- **Always push to `main`.** GitHub Pages serves `main` / root, so every change goes straight to `main` and the designer checks it on Pages. After each step, give the Pages links to check (e.g. `https://jeannemariedp.github.io/fmb-dashboard-prototype/#/recipe-popularity`, and `style.html#s6` for a style-page section).
+- **Current scope: review v1.** Only the **Recipe popularity** page and the **Most downloaded** drawer, desktop and mobile (spec, "Review scope (v1)"). Everything else shows the "Not in this review" toast. Don't build beyond this until the designer says so.
+- **The look & feel is final** in `styles/tokens.css` and `styles/ui.css` (Editorial direction). Use those tokens and classes; don't restyle or add new colours without asking. `style.html` is the reference for each part.
+- **The Prototype panel holds the view switch** (Operational / Leadership), bottom-right, outside the app layout. It's a review tool, not part of the product: there is no view switch in the page header (spec §5.6). `?view=leadership` also works.
+- **Decisions** made in review that aren't in the spec are in `docs/decisions.md`. Read it too.
+
 ## Read first
 1. `docs/spec.md`: what to build, screen by screen, with the behaviour and the "done when" list. **This is the source of truth.**
 2. `data/dashboard.json`: every number and every piece of copy (titles, sub-lines, tooltips, button labels, table rows). Don't put numbers or copy in the code.
@@ -11,6 +18,8 @@ A clickable prototype of the culinary reporting dashboard for BaxterStorey's FMB
 Reference: the low-fi wireframes are on the FigJam board "Reporting", page "Wireframes • 1 Dec [Updates]" (desktop and mobile lanes). If the spec and the wireframes disagree, follow the spec and mention the difference.
 
 ## How we work, in order
+Step 1 (look & feel) is done, and step 2 is under way for the review v1 scope only.
+
 1. **Look & feel first.** Build `style.html` with 2–3 directions from the brand and design system docs (spec §8). Show them, wait for a pick, then set the tokens in `styles/tokens.css`.
 2. **Build the desktop dashboards**, then the drawers, then the toggles, tooltips and states.
 3. **Build tablet and mobile** (spec §3.2–3.3, §6.3).
@@ -33,7 +42,7 @@ Keep changes small and show progress often. After each step, tell the designer w
 ## Commands
 - **Run locally:** `npx serve .` (or `python3 -m http.server`), then open `http://localhost:3000/#/recipe-loading`
 - **Screenshots:** `node scripts/screenshots.mjs`, which writes to `screenshots/` (spec §12)
-- **Publish:** push to `main`. Pages serves from `main` / root.
+- **Publish:** push to `main` (always). Pages serves from `main` / root.
 
 ## Open questions
 These are listed in spec §11 with the default to build. Build the default, and say so when you show the result.
