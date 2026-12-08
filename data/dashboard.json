@@ -45,7 +45,13 @@
       "notInPrototype": "Not in this prototype",
       "rowToast": "Would open the recipe editor",
       "leaderboardRowLabel": "Show {recipe}",
-      "allRegions": "All regions"
+      "allRegions": "All regions",
+      "ellipsis": "…",
+      "cardAnswer": {
+        "_note": "Long answers on insight cards (spec §5.3): from longAt characters the answer drops a size; past maxChars it's cut at a word and ends with an ellipsis; CSS caps it at 3 lines either way.",
+        "longAt": 26,
+        "maxChars": 44
+      }
     },
     "prototypePanel": {
       "label": "Prototype",
@@ -683,17 +689,15 @@
           "id": "most-added-to-menus",
           "label": "Most added to menus",
           "tooltip": "The recipe added to the most site menus, and the change on the period before. Sample data until menu tracking is built.",
-          "subject": "Harissa chicken traybake",
+          "subject": "Charred hispi cabbage, crispy chickpea & tahini Caesar salad",
           "change": {
             "percent": "+50%",
             "number": "+4 menus"
           },
           "defaultUnit": "percent",
           "image": "recipe",
-          "tag": "Tracking to build",
           "cta": "View sites",
-          "drawer": "most-added-to-menus",
-          "photo": "assets/recipes/harissa-chicken-traybake.jpg"
+          "drawer": "most-added-to-menus"
         },
         {
           "id": "top-expert",
@@ -1632,7 +1636,6 @@
     "top-converting": {
       "title": "vegan brunch · search conversion",
       "subline": "How often this search leads to a recipe, and which ones",
-      "banner": "Tracking to build: search isn't linked to the next view or download yet.",
       "showing": [
         "London",
         "Last 90 days"
@@ -1758,7 +1761,6 @@
     "worst-converting": {
       "title": "soup · search conversion",
       "subline": "Searches that rarely lead to a recipe being opened",
-      "banner": "Tracking to build: search isn't linked to the next view or download yet.",
       "showing": [
         "London",
         "Last 90 days"
@@ -2802,9 +2804,8 @@
       }
     },
     "most-added-to-menus": {
-      "title": "Harissa chicken traybake · menu adds",
+      "title": "Charred hispi cabbage, crispy chickpea & tahini Caesar salad · menu adds",
       "subline": "Which sites added this recipe to their menus",
-      "banner": "Tracking to build: \"added to menu\" isn't recorded yet. Sample numbers.",
       "showing": [
         "London",
         "Last 12 months"

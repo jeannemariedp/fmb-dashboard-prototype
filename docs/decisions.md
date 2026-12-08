@@ -50,6 +50,13 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 - **Text buttons sit bottom right** on these cards.
 - **Needs action cards use the insight cards' 16px padding** (was 24px), desktop and mobile, so the two sections line up.
 
+## Round 7 (8 Dec 2026): no tracking chip, compact cards, long names
+- **"Tracking to build" is retired:** the chip on cards and the orange banner in drawers are gone, from the data, the code and the spec. Where tracking isn't built yet (menu adds, search-to-view), the card tooltip still says the numbers are sample data. The generic `tag` stays for other dashboards ("Target to confirm").
+- **Shorter cards:** 8px between the parts (was 12px), and no spacer: the text button sits at the bottom of the tallest card's content. About 45px shorter at 1440 px.
+- **Long answers:** "Most added to menus" now shows "Charred hispi cabbage, crispy chickpea & tahini Caesar salad" to test them. Rule: 26+ characters drop a size (30px → 24px); past 44 characters the name is cut at a whole word with "…"; and 3 lines at most. Limits are in `meta.ui.cardAnswer`. The full name is read out and shown in the drawer title.
+- **Guessed:** the thresholds (26 and 44) are set so the test name fills 3 lines at 1440 px. On mobile the card is wider, so the cut name takes 2 lines although the full name would fit in 3: the character cap is a fixed rule, not width-aware. A width-aware cut is possible if you'd rather.
+- **No photo yet** for the long-title recipe: it shows the placeholder. Generating one with Figma AI wasn't approved this round.
+
 ## Chart colour, round 1 (8 Dec 2026): open
 - **Open for review on `charts.html`.** An exploration page only: nothing in the prototype has changed. Each chart type (including those the other dashboards will need) is shown 2–4 ways with the sample data, with contrast against `--card`, the closest pair of series (OKLab ΔE), and colour-blind, greyscale and projector previews.
 - **Charts the prototype already draws use its real code** (`bars-line.js`, `line.js`), with chart tokens overridden per option. Stacked bars, donut, word cloud, two-scale and target-line charts are drafts in `src/charts/lab.js`, for this page only.

@@ -146,12 +146,12 @@ One per item in `insights`, in a single row on desktop. Kept uncluttered: no cha
 | Part | Behaviour |
 |---|---|
 | Label | `label`, small and muted (`--muted-foreground-text`). **No ⓘ icon and no icon in front of it.** The label itself carries `tooltip`: a **faint dotted underline** at rest shows it has one; on hover or keyboard focus it shows the tooltip and the underline turns **solid** (on mobile it opens on tap and closes on the next tap). Esc closes it |
-| Answer | `subject`, the recipe or expert name, as the **hero**: Lora 600 at `--card-answer-size` (the h2 size, 1.875rem), in **`--brand`** (burgundy). Long names wrap. Beside it, on the right, the **recipe image** (`image: "recipe"`, rounded) or **expert avatar** (`image: "avatar"`, round), from `photo` (a placeholder where there's none), at `--card-answer-media-size` (48 px). A card with neither shows its icon in a pale burgundy circle (`--brand-pale` fill, `--brand` icon), falling back to `query_stats` |
+| Answer | `subject`, the recipe or expert name, as the **hero**: Lora 600 at `--card-answer-size` (the h2 size, 1.875rem), in **`--brand`** (burgundy). **Long names** (spec rule, tested with "Charred hispi cabbage, crispy chickpea & tahini Caesar salad", 60 characters): from `meta.ui.cardAnswer.longAt` (26) characters the answer drops to `--card-answer-size-long` (the h3 size, 1.5rem); past `maxChars` (44) it's cut at the last whole word, without trailing punctuation or "&", and ends with "…" ("Charred hispi cabbage, crispy chickpea…"); and it's **never more than 3 lines** (CSS line clamp, which also adds "…" if a narrow card would need a 4th). Screen readers hear the full name, and the drawer title shows it in full. Beside it, on the right, the **recipe image** (`image: "recipe"`, rounded) or **expert avatar** (`image: "avatar"`, round), from `photo` (a placeholder where there's none), at `--card-answer-media-size` (48 px). A card with neither shows its icon in a pale burgundy circle (`--brand-pale` fill, `--brand` icon), falling back to `query_stats` |
 | Change | **The change only**, from `change[unit]`: e.g. "+18%" or "+63 downloads". Green for +, red for −, bold, `--text-lg`. **There is no big count on the card**: the count is in the drawer |
 | Unit switch | A quiet text toggle **at the end of the change line**, like a password field's Show / Hide: no border or fill, small bold muted text that **names the other form** ("Show #" or "Show %"; screen readers hear "Show as #" or "Show as %"). It swaps the change between % and count (+18% ↔ +63 downloads). On hover or focus the text darkens and underlines. The starting form is `defaultUnit` (`percent` on Recipe popularity). The choice is kept for the session |
-| Tag | If `tag` is set, a small pink chip with burgundy text (`--pink` fill, `--brand` text; e.g. "Tracking to build"). `--pink` is a prototype addition, not in the cookbook palette |
-| Text button | `cta` followed by ›, e.g. "View monthly downloads ›", as a **text button** (`btn-link`), pinned to the **bottom right** of the card, so the buttons line up across a row (on Recipe popularity; other dashboards keep it bottom left for now). The chevron is centred on the text and stays with the last word when the label wraps. Underlines on hover; visible focus ring. **It's the only thing that opens the drawer** |
-| Card | **Not clickable** and has no hover state or focus stop of its own. The target is the text button. Padding is 16px all round (`--insight-card-padding`) |
+| Tag | Not used on Recipe popularity. (Other dashboards: if `tag` is set, a small pink chip with burgundy text, e.g. "Target to confirm". `--pink` is a prototype addition, not in the cookbook palette.) |
+| Text button | `cta` followed by ›, e.g. "View monthly downloads ›", as a **text button** (`btn-link`), at the **bottom right** of the card, so the buttons line up across a row (on Recipe popularity; other dashboards keep it bottom left for now). The chevron is centred on the text and stays with the last word when the label wraps. Underlines on hover; visible focus ring. **It's the only thing that opens the drawer** |
+| Card | **Not clickable** and has no hover state or focus stop of its own. The target is the text button. Padding is 16px all round (`--insight-card-padding`), with 8px (`--space-2`) between the parts, so the cards stay compact. Cards in a row share the height of the tallest; the text button sits at the bottom, so the spare space goes above it |
 
 Data: each Recipe popularity card has `change: { percent, number }` instead of `value`, `meta` and `delta`. The four cards: Most downloaded +18% / +63 downloads; Most viewed +24% / +159 views; Most added to menus +50% / +4 menus; Top expert +11% / +123 downloads.
 
@@ -189,24 +189,23 @@ A small floating tool for review sessions, fixed to the bottom-right of the view
 ### 6.1 Content (the same on desktop and mobile)
 From `drawers[<id>]`, top to bottom:
 1. **Title** (`title`) and **sub-line** (`subline`). **No breadcrumb.** Where the drawer is about one recipe, the header shows its **recipe image** beside the title (the same placeholder as on the card, at `--drawer-media-size`, 64 px), and the title names it: "Smoky bean chilli · downloads over time" (`title` is a template, `{recipe} · downloads over time`).
-2. **Banner:** if `banner` is set, an orange "Tracking to build" banner.
-3. **Showing:** the label "Showing" followed by read-only tags: **the page filters in force only** (region and date, or date only on Recipe loading). **No filtering inside the drawer.** There are no dropdowns or × on the tags. To see other data, you close the drawer and change the page filters.
+2. **Showing:** the label "Showing" followed by read-only tags: **the page filters in force only** (region and date, or date only on Recipe loading). **No filtering inside the drawer.** There are no dropdowns or × on the tags. To see other data, you close the drawer and change the page filters.
    - **Rule, for every drawer: Showing never repeats the drawer's subject.** The title already names it (the recipe, term or expert), so a subject tag would say the same thing twice. This holds for a recipe chosen from the leaderboard too. Scope notes that aren't the subject (e.g. "Complete recipes", "vs previous 90 days") can stay.
-4. **Summary numbers:** three numbers (`kpis`), each with an optional note, in Lora and **`--brand`** (burgundy). Notes starting with + are green and notes starting with − are red. The numbers stay top-aligned in a row whether or not a number has a note.
-5. **Chart:** title, legend and chart (`chart`), sitting **straight on the drawer background, with no card or border around it**. There's **no Week/Month/Quarter switch.**
+3. **Summary numbers:** three numbers (`kpis`), each with an optional note, in Lora and **`--brand`** (burgundy). Notes starting with + are green and notes starting with − are red. The numbers stay top-aligned in a row whether or not a number has a note.
+4. **Chart:** title, legend and chart (`chart`), sitting **straight on the drawer background, with no card or border around it**. There's **no Week/Month/Quarter switch.**
    - **Most downloaded: the selected region versus all regions.** Two lines only: the page's region (e.g. "London", `--primary` teal, the stronger line) and **"All regions"**, the total (solid grey, `--chart-muted`). No average line, and the recipe name isn't in the legend (the title names it). Both lines are **labelled directly at their last point** (name over value). The winter season band stays. **If the page region is "All regions"**, the chart shows the single total line, in teal.
    - **Exception: Category mix** has a **Bar | Donut** switch in the top-right of the chart. It opens on Bar.
      - Bar shows the 11 categories as stacked bars per month.
      - Donut shows the share of the library, with "250 complete recipes" in the centre and a list of all 11 categories with their share and count beside it.
      - Hovering a slice shows a tooltip. Only the chart changes.
-6. **Divider**, then the **table**.
+5. **Divider**, then the **table**.
    - **Most downloaded: a leaderboard** replaces the monthly table. "Top 10 recipes in <region>" (`leaderboard.title`), ranked, with columns **#** (#1…#10), **Recipe** (a 32 px image thumbnail, `--thumb-size`, then the name), **Downloads**, **Change**, **Views** and **View → download**, from `recipes`. #1 is Smoky bean chilli with 410 downloads, the same as the card.
      - The **recipe showing is highlighted** (`--accent` row, bold).
      - **Every row is clickable**, and the recipe name in it is a link, so it works from the keyboard (Tab, then Enter). The row darkens on hover or focus.
      - Choosing a row **loads that recipe into the same drawer**: title, image, summary numbers, chart and highlighted row all update, the drawer scrolls back to the top and focus moves to the title. The URL becomes `#/recipe-popularity/most-downloaded/<recipe-slug>` (section 2). The browser back button returns to the previous recipe.
      - Each recipe in `recipes` has its rank, the leaderboard numbers, its three `kpis` and its monthly `series` (`region` and `all`). The page's region is sample data: every region shows the London numbers.
    - **Other drawers:** `table`, with `highlightRow` highlighted. Values starting with + are green and values starting with − are red; "Fail", "Missing data" and "No results" use the warning colour.
-7. **Footer:** `footnote` (or the default "Counts complete recipes only · Data complete 87%") and an **Export CSV** button.
+6. **Footer:** `footnote` (or the default "Counts complete recipes only · Data complete 87%") and an **Export CSV** button.
    - Export CSV really downloads the table as a CSV (the leaderboard, on Most downloaded). This is cheap to build and makes the demo feel real.
 
 ### 6.2 Desktop: wide drawer from the right
@@ -252,7 +251,6 @@ All copy and numbers are in `data/dashboard.json`. The table below is a summary 
 | Search findings | Region, date | Top search terms (word cloud) | Top converting, Worst converting, Trending | Searches with no results |
 | Recipe popularity | Region, date | Downloads over time | Most downloaded, Most viewed, Most added to menus, Top expert | Low view-to-download |
 
-The tracking-gap banner appears on Top converting, Worst converting and Most added to menus.
 
 ## 8. Look and feel
 
@@ -263,7 +261,7 @@ The tracking-gap banner appears on Top converting, Worst converting and Most add
   - **Type:** the dashboard title is an h1 in Lora, and the drawer title an h2 in Lora. Card, chart and section titles are h3/h4 in Lato. Big numbers, action counts, drawer summary numbers, card answers and card subjects are in Lora (the design system's "short emphasis lines"). Sentence case throughout.
   - **Heading icons:** the brand heading style, a white icon in a 40 px `--brand` circle (section 5.1).
   - **Buttons:** the card CTA is a text button (`btn-link`); Export CSV is `btn-outline`; the empty-state Close is `btn-primary`. Tags and Showing chips are `.badge` variants.
-  - **Drawer header:** a `--brand` band with a subtle one-hue vertical gradient (the one large brand surface, per the design system's gradient rules), the recipe image beside a white title, and Showing tags on a soft translucent white fill (`--on-brand-soft`), no outline. On mobile it's solid `--brand` and takes in the top bar (section 6.3). The tracking banner sits under it as a pale orange panel.
+  - **Drawer header:** a `--brand` band with a subtle one-hue vertical gradient (the one large brand surface, per the design system's gradient rules), the recipe image beside a white title, and Showing tags on a soft translucent white fill (`--on-brand-soft`), no outline. On mobile it's solid `--brand` and takes in the top bar (section 6.3).
   - **Burgundy is the hero colour for answers:** the insight card answer and the drawer's three summary numbers are `--brand`. On `--card` it's about 16:1, well above AA.
   - **Elevation:** shadows only on the drawer and mobile modal. Insight cards have no hover state (section 5.3). The mobile top bar uses a bottom border, not a shadow.
   - **Icons:** Material Symbols Outlined, inlined SVG.
@@ -278,7 +276,7 @@ The tracking-gap banner appears on Top converting, Worst converting and Most add
   - `accent` → `--primary` (teal): the highlighted series
   - `neutral` → `--chart-neutral`: grey bars, a shade up from `--muted` (`--muted-foreground` mixed 24% into `--card`)
   - `muted` → `--muted-foreground`: comparison and dashed lines
-  - `warning` → `--status-warning`: no results, worse-than-average, tracking gaps
+  - `warning` → `--status-warning`: no results, worse-than-average
   - `series-2` → `--secondary` (dark teal), `series-3` → `--brand` (burgundy): extra lines
   - Chart labels and axis text use `--muted-foreground-text`; the latest-value callout uses `--primary-text`
   - Deltas: `+` uses `--status-success-text`, `−` uses `--destructive`
@@ -332,7 +330,7 @@ scripts/screenshots.mjs  ← Playwright capture (section 12)
 | Mobile long tables: swipe sideways, or 3 columns with the rest in the CSV only? | Swipe sideways |
 | Plant-based target (50%) | Show it, with the "Target to confirm" tag |
 | Search conversion: does it end at the view or the download? | Tile shows "led to a view"; the drawer shows both |
-| "Added to menu" and search-to-view tracking | Sample data, with the orange tracking banner |
+| "Added to menu" and search-to-view tracking | Sample data. The card tooltip says so; there's no "Tracking to build" chip or banner (retired 8 Dec) |
 
 ## 12. Screenshots for the record
 

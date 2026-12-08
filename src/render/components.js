@@ -119,13 +119,29 @@ function ctaLabel(text) {
 // the tooltip, with a dotted underline),
 // the answer as the hero with its image beside it, then the change only,
 // with the # / % toggle at the end of that line.
+// Long answers (spec §5.3): from `longAt` characters the answer drops a size;
+// past `maxChars` it's cut at the last whole word, without trailing
+// punctuation, and ends with an ellipsis. CSS caps it at 3 lines either way.
+// Screen readers get the full name.
+function answerName(name) {
+  const { longAt, maxChars } = UI.cardAnswer;
+  let shown = name;
+  if (name.length > maxChars) {
+    const cut = name.slice(0, maxChars + 1);
+    shown = cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:&·–—-]+$/, '') + UI.ellipsis;
+  }
+  const cls = `insight-answer-name${name.length >= longAt ? ' is-long' : ''}`;
+  if (shown === name) return `<p class="${cls}">${esc(name)}</p>`;
+  return `<p class="${cls}"><span aria-hidden="true">${esc(shown)}</span><span class="visually-hidden">${esc(name)}</span></p>`;
+}
+
 function answerCard(card) {
   const u = card.defaultUnit;
   return `
     <article class="insight insight-answer" data-unit="${u}" aria-label="${esc(card.label)}">
       <div class="insight-label-row">${labelTip(card.label, card.tooltip)}</div>
       <div class="insight-hero">
-        <p class="insight-answer-name">${esc(card.subject)}</p>
+        ${answerName(card.subject)}
         ${cardMedia(card)}
       </div>
       <p class="insight-change">
@@ -133,7 +149,6 @@ function answerCard(card) {
         ${unitButton(u)}
       </p>
       ${card.tag ? `<div><span class="badge badge-pink">${esc(card.tag)}</span></div>` : ''}
-      <div class="insight-spacer"></div>
       <button class="btn btn-link insight-cta" type="button" data-drawer="${esc(card.drawer)}">${ctaLabel(card.cta)}</button>
     </article>`;
 }
@@ -231,7 +246,6 @@ export function drawerHeader(drawer) {
         <button class="btn btn-ghost btn-icon drawer-close" type="button" aria-label="${UI.close}">${icon('close')}</button>
         <div class="showing"><span class="showing-label">${UI.showing}</span>${tags}</div>
       </header>
-      ${drawer.banner ? `<p class="drawer-banner">${icon('info')}<span>${esc(drawer.banner)}</span></p>` : ''}
       <div class="drawer-body"><div class="kpis">${kpis}</div></div>
     </aside>`;
 }

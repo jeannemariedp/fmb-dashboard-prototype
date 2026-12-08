@@ -112,7 +112,7 @@ function drawers(data) {
   return `
     <p class="frame-caption">Most downloaded</p>
     <div class="frame frame-drawer">${drawerHeader(resolveDrawer(data.drawers['most-downloaded'], { region: data.dashboards['recipe-popularity'].filters.region }))}</div>
-    <p class="frame-caption">Most added to menus · with the “Tracking to build” banner</p>
+    <p class="frame-caption">Most added to menus · a long recipe name in the title</p>
     <div class="frame frame-drawer">${drawerHeader(data.drawers['most-added-to-menus'])}</div>`;
 }
 
