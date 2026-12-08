@@ -53,7 +53,7 @@
 .donut-list .num { font-variant-numeric: tabular-nums; color: var(--muted-foreground-text); }
 .cloud { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: var(--space-1) var(--space-3); padding: var(--space-4) 0; line-height: 1.1; font-family: var(--font-sans); font-weight: 700; }
 .cloud-term { border-radius: var(--radius-sm); }
-.cloud-term.is-nores { text-decoration: underline dashed var(--status-warning); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.cloud-term.is-nores { text-decoration: underline dashed var(--cloud-nores-line, var(--status-warning)); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .cloud-term:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 /* Tables */
@@ -62,6 +62,8 @@
 .lab-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 .lab-table .has-edge > :first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .lab-table .is-pale-brand > * { background: var(--brand-pale); }
+.opt { --lab-pink-row: color-mix(in srgb, var(--pink) 60%, var(--card)); }
+.lab-table .is-pink > * { background: var(--lab-pink-row); }
 .lab-table .is-left { text-align: left; }
 .lab-table .arrow { font-size: 0.625rem; margin-right: 2px; color: var(--muted-foreground-text); }
 .badge-status { font-size: 0.6875rem; padding: 0 var(--space-2); }
@@ -73,3 +75,23 @@
 .decisions h3 { font-size: var(--text-base); letter-spacing: 0; margin: 0 0 var(--space-1); }
 .decisions p { margin: 0; font-size: var(--text-sm); }
 .decisions .why { color: var(--muted-foreground-text); margin-top: var(--space-1); }
+
+/* 0 · The pink */
+.pink-pick { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); }
+.pink-pick [aria-pressed="true"] { background: var(--brand); color: var(--brand-foreground); border-color: var(--brand); }
+.pink-family { display: flex; max-width: 1040px; border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-4); border: 1px solid var(--border); }
+.fam { flex: 1; height: calc(var(--space-12) * 1.5); display: flex; align-items: flex-end; padding: var(--space-2); }
+.fam code { font-size: var(--text-xs); background: var(--card); border-radius: var(--radius-sm); padding: 0 var(--space-1); }
+.pink-table { max-width: 1040px; }
+.pink-table .sep { white-space: nowrap; }
+.badge-pink { white-space: nowrap; }
+.opt-badges { display: inline-flex; gap: var(--space-1); }
+
+/* Round 1 picks: the finer dash (3 on, 2 off, square ends), for comparisons and the target */
+.fine-dash { --lab-dash: 3 2; }
+.fine-dash polyline[stroke-dasharray], .fine-dash line[stroke-dasharray] { stroke-dasharray: var(--lab-dash); stroke-linecap: butt; stroke-width: 1.5px; }
+.fine-dash .key-dashed { border-top: 0; height: 1.5px; background: repeating-linear-gradient(90deg, var(--chart-muted) 0 3px, transparent 3px 5px); }
+#picks .sp-section-head { grid-template-columns: minmax(0, 1fr); }
+.picks-lede { grid-column: 1 / -1; max-width: 780px; margin: 0; color: var(--muted-foreground-text); order: 2; }
+#picks .sp-title { order: 1; }
+.decisions-sub { font-size: var(--text-base); letter-spacing: 0; margin: var(--space-6) 0 var(--space-3); }

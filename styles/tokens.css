@@ -34,6 +34,12 @@
   --brand-foreground: #ffffff;
   --pink: #f9dde3;   /* prototype addition, not in the cookbook palette: chips on insight cards */
   --brand-pale: color-mix(in srgb, var(--brand) 10%, var(--card));
+  /* Chart colour round 1 · proposal for charts.html only, not used by the prototype yet.
+     A solid pink to go with --pink (pale) and the burgundy. Two candidates;
+     --pink-solid points at the one being shown. */
+  --pink-raspberry: #93355c; /* darker than --primary: 7.2:1 on --card, safe as a line or text */
+  --pink-rose: #e08aa8;      /* lighter than --primary: 2.5:1 on --card, fills and labelled bars only */
+  --pink-solid: var(--pink-raspberry);
   --dark: #170d0f;
   --dark-foreground: #ffffff;
 

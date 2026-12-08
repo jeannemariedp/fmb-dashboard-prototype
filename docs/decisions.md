@@ -57,10 +57,25 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 - **The cut is fitted to the card's width** (picked over a fixed character count): large size if the name fits in 2 lines, otherwise a size down; past 3 lines it's cut at the last whole word that fits, with "…". At 1440 px it's cut; on tablet and a 390 px phone it shows in full. Limits are in `meta.ui.cardAnswer`. A side effect: "Miso roast cauliflower" drops a size at 1280 px, where "cauliflower" would take a third line.
 - **Photo** for the long-title recipe generated with Figma AI, in the same Figma file and style as the others.
 
-## Chart colour, round 1 (8 Dec 2026): open
+## Chart colour, round 1 (8 Dec 2026): picked
+The designer's picks, shown together at the top of `charts.html` ("Picked in round 1"). Not yet built into the prototype.
+- **1 · Latest value:** 1a as now: one teal latest bar on pale grey (24%), last year dashed. Teal = latest everywhere.
+- **2 · Recipe loading:** 2e with the 2b bars: subtle grey (24%), teal latest bar, running total in the solid pink, each measure on its own scale with no axis numbers.
+- **3 · Most downloaded:** 3d, both lines indexed to January, All regions dashed.
+- **4 · Three series:** 4d, teal, solid pink, burgundy, each named at its end.
+- **5 · Target and band:** 5a, band as now (8% grey), target dashed (so dashes now mean comparison or target).
+- **6 · Category mix:** 6d, top 5 + Other in dark teal, pale teal, solid pink, pale pink, burgundy, grey.
+- **7 · Word cloud:** 7b with pink: every term in text colour, no-result terms in the solid pink with a dashed underline.
+- **8 · Tables:** 8b, green and red only where up is good or bad, red for Fail, warning for missing; pale teal row with a teal edge.
+- **Finer dash:** 3 on, 2 off, square ends, 1.5px, for every dashed line (asked for on 3d and 5a). On the page it's a CSS override (`.fine-dash` in `styles/charts-page.css`); `bars-line.js` and `line.js` still draw the old dash.
+- **To confirm:** Raspberry as the solid pink (assumed: 4d and the pink running total only pass as lines with it), and pink for no results in the word cloud when pink is also a series colour elsewhere.
+
+### How the round ran
 - **Open for review on `charts.html`.** An exploration page only: nothing in the prototype has changed. Each chart type (including those the other dashboards will need) is shown 2–4 ways with the sample data, with contrast against `--card`, the closest pair of series (OKLab ΔE), and colour-blind, greyscale and projector previews.
 - **Charts the prototype already draws use its real code** (`bars-line.js`, `line.js`), with chart tokens overridden per option. Stacked bars, donut, word cloud, two-scale and target-line charts are drafts in `src/charts/lab.js`, for this page only.
 - **Found while building it** (not yet acted on): the Recipe loading hero draws the running total on the same scale as the monthly bars, so the bars are flattened; `--chart-neutral` grey bars are 1.3:1 on white; the spec's orange for no-result terms is 2.7:1, below 3:1 even as large text.
+- **A solid pink, asked for by the designer** to go with the pale pink (`--pink`) and the burgundy, to add some life to the charts. Two candidates are in `styles/tokens.css`, for `charts.html` only: `--pink-raspberry` (#93355c, 7.2:1, safe as a line or text) and `--pink-rose` (#e08aa8, 2.5:1, fills only). `--pink-solid` points at the one shown; the page has a switch (`?pink=rose`). A mid pink was ruled out: at teal's lightness the two merge for protanopia. Both candidates were picked by Claude from the burgundy's hue, not from a brand source.
+- **Pink options** are tagged “Pink” on the page; the recommendations now use Raspberry for the second series, running total and categories, and pale pink for the season band and the chosen table row.
 - **Decisions to make** are listed at the end of the page, each with a recommendation. Record the picks here when the round closes.
 
 ## Navigation
