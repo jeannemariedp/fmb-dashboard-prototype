@@ -47,8 +47,8 @@ Lora for short emphasis, Lato for everything else, as in the cookbook. The new s
 |---|---|---|---|
 | Card answer | Lora 600 | 1.875rem (h2) | `--card-answer-size` |
 | Card answer, long | Lora 600 | 1.5rem (h3) | `--card-answer-size-long` |
-| Summary number (drawer) | Lora 700 | 1.5rem | |
-| Action count | Lora 700 | 2.2rem | |
+| Summary number (drawer) | Lora 700 | 1.5rem (h3); 1.25rem (h4) on mobile | `--kpi-value-size`, `--kpi-value-size-mobile` |
+| Action count | Lora 700 | 2.2rem | `--action-count-size` |
 | Change | Lato 700 | 1.125rem | `--text-lg` |
 | Page title, mobile | Lora 700 | 1.875rem | `--h1-size-mobile` |
 | Drawer title, mobile | Lora 600 | 1.5rem | `--drawer-title-size-mobile` |

@@ -367,7 +367,7 @@ function buildSections(data) {
 
   add({ group: 'Foundations', id: 'f-type', title: 'New type styles', intro: 'Only the styles this handover adds on top of the cookbook\'s scale (h1–h4 and body text in <code>docs/design-system.md</code>): the card answers, numbers, the mobile titles and the chart labels. Sizes, weights and tracking are read live from the rendered element.',
     body: '<div data-type-table></div>',
-    tokens: tokens('--card-answer-size', '--card-answer-size-long', '--number-font', '--number-size', '--h1-size-mobile', '--drawer-title-size-mobile', '--chart-text', '--chart-text-direct', '--chart-text-callout'),
+    tokens: tokens('--card-answer-size', '--card-answer-size-long', '--number-font', '--number-size', '--kpi-value-size', '--kpi-value-size-mobile', '--action-count-size', '--h1-size-mobile', '--drawer-title-size-mobile', '--chart-text', '--chart-text-direct', '--chart-text-callout'),
     use: ['Lora for short emphasis: card answers, summary numbers, action counts', 'Chart labels at their own sizes, in Lato'],
     avoid: ['Lora for body copy, labels or table text', 'Raw sizes: use the size tokens'] });
   add({ group: 'Foundations', id: 'f-breakpoints', title: 'Breakpoints', intro: 'Three layouts. Media queries can\'t read custom properties, so the values are in <code>styles/app.css</code> (<code>max-width: 1239.98px</code> and <code>767.98px</code>) and in <code>src/main.js</code> (<code>matchMedia</code>).',

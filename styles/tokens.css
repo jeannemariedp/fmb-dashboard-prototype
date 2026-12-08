@@ -151,6 +151,10 @@
   --card-answer-size: var(--h2-size);
   --card-answer-size-long: var(--h3-size); /* answers of meta.ui.cardAnswer.longAt characters or more */
   --card-answer-media-size: 48px;
+  /* Drawer summary numbers (h4 size on mobile, where they become rows) and Needs action counts */
+  --kpi-value-size: var(--h3-size);
+  --kpi-value-size-mobile: var(--h4-size);
+  --action-count-size: calc(var(--number-size) * 0.8);
   /* Recipe images in the drawer: desktop header, mobile header (and its one-line
      scrolled state), and leaderboard thumbnails */
   --drawer-media-size: 64px;
