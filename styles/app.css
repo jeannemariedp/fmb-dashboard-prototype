@@ -139,9 +139,11 @@ img.media-recipe, img.media-avatar { display: block; object-fit: cover; }
 .insight-hero { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
 .insight-answer-name {
   min-width: 0; color: var(--brand);
-  font-family: var(--font-serif); font-size: var(--card-answer-size); font-weight: 600; line-height: 1.2; letter-spacing: var(--h3-tracking);
+  font-family: var(--font-serif); font-size: var(--card-answer-size); font-weight: 600; line-height: 1.2; letter-spacing: var(--h2-tracking);
 }
 .insight-answer .media { width: var(--card-answer-media-size); height: var(--card-answer-media-size); }
+/* The text button sits bottom-right */
+.insight-answer .insight-cta { align-self: flex-end; text-align: right; }
 .insight-change { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); font-size: var(--text-lg); }
 .insight-change .unit-btn { font-size: var(--text-sm); }
 

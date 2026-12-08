@@ -45,6 +45,10 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 - **Generated images** for the other 8 leaderboard recipes and the fictional expert Priya N. (`assets/experts/priya-n.jpg`), made with Figma AI in the designer's Figma file "FMB dashboard · recipe images", styled to match (white dish, white background, soft light). They're the 256 px previews: figma.com is blocked from the cloud container, so the full-size originals stay in the Figma file. 256 px is double the largest size shown (64 px).
 - **Sample images only.** Like the data, they're illustrative and not the cookbook's own photography.
 
+## Round 6 (8 Dec 2026): card tweaks
+- **Bigger answer:** the recipe or expert name on Recipe popularity cards goes up to the h2 size (1.875rem, was 1.5rem). Long names, e.g. Harissa chicken traybake, now take three lines at 1440 px.
+- **Text buttons sit bottom right** on these cards.
+
 ## Navigation
 - **The sidebar copies the cookbook's current side nav** (from the designer's screenshot and logo SVG). The client keeps its existing menu exactly as it reads today, with **Dashboard ▾ added at the end**, not at the top.
 - Groups are open by default. There's no Settings item.

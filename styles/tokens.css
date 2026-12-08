@@ -121,7 +121,7 @@
   --card-media-size: 36px;
   --card-media-icon: 1.25rem;
   /* Insight card answer (spec §5.3): the recipe or expert name is the hero */
-  --card-answer-size: var(--h3-size);
+  --card-answer-size: var(--h2-size);
   --card-answer-media-size: 48px;
   /* Recipe images in the drawer: desktop header, mobile header (and its one-line
      scrolled state), and leaderboard thumbnails */
