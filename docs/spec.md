@@ -150,7 +150,7 @@ One per item in `insights`, in a single row on desktop. Kept uncluttered: no cha
 | Answer | `subject`, the recipe or expert name, as the **hero**: Lora 600 at `--card-answer-size` (the h2 size, 1.875rem), in **`--brand`** (burgundy). **Long names are fitted to the card's width** (tested with "Charred hispi cabbage, crispy chickpea & tahini Caesar salad"): the answer keeps the large size if it fits in `meta.ui.cardAnswer.largeMaxLines` (2) lines; otherwise it drops to `--card-answer-size-long` (the h3 size, 1.5rem); and if it still needs more than `maxLines` (3), it's cut at the last whole word that fits, without trailing punctuation or "&", and ends with "…". So the same name can show in full on a wide card and cut on a narrow one (at 1440 px: "Charred hispi cabbage, crispy chickpea…"; on a 390 px phone, in full on 3 lines). It's refitted when the width changes. Screen readers always hear the full name, and the drawer title shows it in full. Beside it, on the right, the **recipe image** (`image: "recipe"`, rounded) or **expert avatar** (`image: "avatar"`, round), from `photo` (a placeholder where there's none), at `--card-answer-media-size` (48 px). A card with neither shows its icon in a pale burgundy circle (`--brand-pale` fill, `--brand` icon), falling back to `query_stats` |
 | Change | **The change only**, from `change[unit]`: e.g. "+18%" or "+63 downloads". Green for +, red for −, bold, `--text-lg`. **There is no big count on the card**: the count is in the drawer |
 | Unit switch | A quiet text toggle **at the end of the change line**, like a password field's Show / Hide: no border or fill, small bold muted text that **names the other form** ("Show #" or "Show %"; screen readers hear "Show as #" or "Show as %"). It swaps the change between % and count (+18% ↔ +63 downloads). On hover or focus the text darkens and underlines. The starting form is `defaultUnit` (`percent` on Recipe popularity). The choice is kept for the session |
-| Tag | Not used on Recipe popularity. (Other dashboards: if `tag` is set, a small pink chip with burgundy text, e.g. "Target to confirm". `--pink` is a prototype addition, not in the cookbook palette.) |
+| Tag | Optional. If `tag` is set, a small pink chip with burgundy text, under the change line, e.g. "Target to confirm" on Plant-based (Recipe loading). No Recipe popularity card has one. `--pink` is a prototype addition, not in the cookbook palette |
 | Text button | `cta` followed by ›, e.g. "View monthly downloads ›", as a **text button** (`btn-link`), at the **bottom right** of the card, so the buttons line up across a row. (In the prototype, the other dashboards' earlier cards still show it bottom left.) The chevron is centred on the text and stays with the last word when the label wraps. Underlines on hover; visible focus ring. **It's the only thing that opens the drawer** |
 | Card | **Not clickable** and has no hover state or focus stop of its own. The target is the text button. Padding is 16px all round (`--insight-card-padding`), with 8px (`--space-2`) between the parts, so the cards stay compact. Cards in a row share the height of the tallest; the text button sits at the bottom, so the spare space goes above it |
 
@@ -385,7 +385,7 @@ These go onto a separate FigJam page, "Prototype v1 · screenshots". Re-run the 
 - [ ] All 3 dashboards render from `dashboard.json` at desktop, tablet and mobile widths
 - [ ] All 12 insight cards open their drawer (desktop) or full-screen modal (mobile) from their text button
 - [ ] Drawer URLs can be shared; back, Esc and × close them; focus returns to the card's button
-- [ ] The Show # / Show % toggle swaps the number and meta line on every card (on Recipe popularity, the change: +18% ↔ +63 downloads)
+- [ ] The Show # / Show % toggle swaps the change on every card between % and count (e.g. +18% ↔ +63 downloads)
 - [ ] The Most downloaded leaderboard loads each recipe into the drawer, by click and keyboard; its URL can be shared, and Back returns to the previous recipe
 - [ ] No drawer's Showing row repeats its subject
 - [ ] The header has no view switch, on desktop or mobile
@@ -451,7 +451,7 @@ Hero: **word cloud** (`wordcloud.js`); mobile keeps the top 12, no-result terms 
 
 The two conversion drawers keep the note "Sample numbers: searches aren't linked to views yet". Needs action: Searches with no results (as built).
 
-#### Recipe popularity, the two drawers not built
+#### Recipe popularity, the three drawers not built
 
 | Insight | Drawer | Table |
 |---|---|---|
