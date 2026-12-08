@@ -142,7 +142,7 @@ Rules:
 ### 5.3 Insight card
 One per item in `insights`, in a single row on desktop. Kept uncluttered: no charts, and one control that opens the drawer.
 
-**Recipe popularity (review v1)** cards read **"what is this > answer > change"**. Top to bottom:
+**Every dashboard uses the answer card**, which reads **"what is this > answer > change"**. It was built first on Recipe popularity (review v1). Top to bottom:
 
 | Part | Behaviour |
 |---|---|
@@ -151,12 +151,12 @@ One per item in `insights`, in a single row on desktop. Kept uncluttered: no cha
 | Change | **The change only**, from `change[unit]`: e.g. "+18%" or "+63 downloads". Green for +, red for −, bold, `--text-lg`. **There is no big count on the card**: the count is in the drawer |
 | Unit switch | A quiet text toggle **at the end of the change line**, like a password field's Show / Hide: no border or fill, small bold muted text that **names the other form** ("Show #" or "Show %"; screen readers hear "Show as #" or "Show as %"). It swaps the change between % and count (+18% ↔ +63 downloads). On hover or focus the text darkens and underlines. The starting form is `defaultUnit` (`percent` on Recipe popularity). The choice is kept for the session |
 | Tag | Not used on Recipe popularity. (Other dashboards: if `tag` is set, a small pink chip with burgundy text, e.g. "Target to confirm". `--pink` is a prototype addition, not in the cookbook palette.) |
-| Text button | `cta` followed by ›, e.g. "View monthly downloads ›", as a **text button** (`btn-link`), at the **bottom right** of the card, so the buttons line up across a row (on Recipe popularity; other dashboards keep it bottom left for now). The chevron is centred on the text and stays with the last word when the label wraps. Underlines on hover; visible focus ring. **It's the only thing that opens the drawer** |
+| Text button | `cta` followed by ›, e.g. "View monthly downloads ›", as a **text button** (`btn-link`), at the **bottom right** of the card, so the buttons line up across a row. (In the prototype, the other dashboards' earlier cards still show it bottom left.) The chevron is centred on the text and stays with the last word when the label wraps. Underlines on hover; visible focus ring. **It's the only thing that opens the drawer** |
 | Card | **Not clickable** and has no hover state or focus stop of its own. The target is the text button. Padding is 16px all round (`--insight-card-padding`), with 8px (`--space-2`) between the parts, so the cards stay compact. Cards in a row share the height of the tallest; the text button sits at the bottom, so the spare space goes above it |
 
 Data: each Recipe popularity card has `change: { percent, number }` instead of `value`, `meta` and `delta`. The four cards: Most downloaded +18% / +63 downloads; Most viewed +24% / +159 views; Most added to menus +50% / +4 menus; Top expert +11% / +123 downloads.
 
-**Other dashboards (after the review)** still use the earlier card, rendered from `value`, `meta` and `delta`: label carrying the tooltip with a dotted underline, subject, big number with the # / % switch on its baseline, meta line and delta, then tag and text button, with the image or icon in a 36 px top-right slot. Whether they move to the answer card is to decide after the review.
+**The earlier card is retired for the build.** It was rendered from `value`, `meta` and `delta` (label, subject, big number with the # / % switch on its baseline, meta line and delta, then tag and text button, with the image or icon in a 36 px top-right slot). The prototype's other dashboards still show it, and their data in `dashboard.json` still has those fields, but don't build it: every dashboard's cards are answer cards, as above.
 
 ### 5.4 Needs action (Operational view only)
 - **Section heading:** a burgundy lightning bolt (`bolt`) followed by "Needs action". The bolt reads as a prompt to act rather than a warning. This is the only icon in the section.
