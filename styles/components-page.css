@@ -72,7 +72,6 @@ html { scroll-behavior: smooth; }
 .cl-stage.is-block { display: block; }
 .cl-stage.is-flush { padding: 0; overflow: hidden; }
 .cl-stage.is-tall { padding-top: calc(var(--space-12) * 2); }
-.cl-stage.is-room-below { padding-bottom: calc(var(--space-12) * 5); align-items: flex-start; }
 .cl-stage.is-contained { overflow: hidden; display: block; padding: 0; }
 .cl-stage .sidebar { width: var(--sidebar-width); }
 .cl-mini-nav { padding: var(--space-2); width: var(--sidebar-width); }
@@ -95,19 +94,10 @@ html { scroll-behavior: smooth; }
 
 /* Select, open: the list is drawn by the browser or OS, so this is an illustration */
 .cl-select-open { position: relative; display: inline-grid; }
-.cl-listbox { position: absolute; top: calc(100% + 2px); left: 0; min-width: 100%; margin: 0; padding: var(--space-1) 0; list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-dialog); font-size: var(--text-sm); z-index: 1; }
-.cl-listbox li { padding: var(--space-1) var(--space-3); white-space: nowrap; }
-.cl-listbox li[aria-selected="true"] { background: var(--accent); font-weight: 700; }
 
 /* Button matrix */
 .cl-scroll-x { overflow-x: auto; }
 .cl-type svg { max-width: 100%; }
-.cl-matrix { border-collapse: separate; border-spacing: var(--space-2); font-size: var(--text-xs); }
-.cl-matrix th { text-align: left; font-weight: 700; color: var(--muted-foreground-text); padding: 0 var(--space-2); white-space: nowrap; }
-.cl-matrix thead th { text-align: center; }
-.cl-matrix td { padding: var(--space-4) var(--space-3); background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius-md); text-align: center; vertical-align: middle; }
-.cl-matrix td.is-brand { background: var(--brand); border-style: solid; }
-.cl-matrix th small { display: block; font-weight: 400; }
 
 /* Do and don't */
 .cl-dodont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }

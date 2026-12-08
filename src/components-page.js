@@ -330,7 +330,6 @@ function buildSections(data) {
   const mainOf = (html) => `<div class="app"><div class="main">${html}</div></div>`;
   const ctaOf = (card) => pick(insightCard(card), '.insight-cta');
   const changeOf = (card, unit) => pick(insightCard({ ...card, defaultUnit: unit }), '.insight-change');
-  const regionFilter = pick(pageHeader(meta, 'recipe-popularity', pop), '.filter');
   const groupOf = (open) => { const t = document.createElement('template'); t.innerHTML = sidebar(meta, 'recipe-popularity', { groupsOpen: open }); const g = [...t.content.querySelectorAll('.nav-group')].pop(); return `<div class="sidebar cl-mini-nav"><ul class="nav-list">${g.outerHTML}</ul></div>`; };
 
   // ---- charts data
@@ -419,54 +418,6 @@ function buildSections(data) {
     use: ['Once per dashboard, at the top of the main column', 'Region and date on Search findings and Recipe popularity; date only on Recipe loading'],
     avoid: ['A tooltip on the title: the sub-line does that job', 'An Operational | Leadership switch', 'More than two filters'],
     snippet: pageHeader(meta, 'recipe-popularity', pop) });
-
-  const BTN_ROWS = [
-    ['Primary', '<code>.btn-primary</code> · e.g. empty-state Close', `<button class="btn btn-primary" type="button">${esc(empty.button)}</button>`],
-    ['Outline primary', '<code>.btn-outline-primary</code> · in ui.css, not used in review v1', `<button class="btn btn-outline-primary" type="button">${esc(action.viewAll)}</button>`],
-    ['Outline', '<code>.btn-outline</code> · Export CSV', `<button class="btn btn-outline" type="button">${icon('download')}${esc(UI.exportCsv)}</button>`],
-    ['Text button', '<code>.btn-link</code> · card CTA', ctaOf(md)],
-    ['Icon ×', '<code>.btn-icon.drawer-close</code> · on the band', pick(drawerHtml, '.drawer-close'), 'is-brand'],
-    ['Icon ‹ back', '<code>.btn-icon.modal-back</code> · mobile', pick(drawerHtml, '.modal-back'), 'is-brand', true],
-  ];
-  const BTN_COLS = [['Default', ''], ['Hover', 'is-hover'], ['Focus', 'is-focus'], ['Pressed', 'is-hover is-pressed'], ['Disabled', '@disabled']];
-  add({ group: 'Components', id: 'c-buttons', title: 'Buttons', intro: 'From the cookbook\'s <code>ui.css</code>: <code>.btn</code> with a variant. The first column is live.',
-    body: `<div class="cl-scroll-x"><table class="cl-matrix" data-state-table><thead><tr><th></th>${BTN_COLS.map(([c]) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${BTN_ROWS.map(([name, note, html, cell, mobile]) => `<tr><th>${name}<small>${note}</small></th>${BTN_COLS.map(([c, cls], k) => `<td class="${cell ?? ''}"${k ? ' inert' : ''} data-state="${name} · ${c}">${mobile ? '<div class="cl-mobile">' : ''}${cls ? force(html, [null, cls]) : html}${mobile ? '</div>' : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
-    callout: '<strong>Pressed:</strong> <code>ui.css</code> has no <code>:active</code> style, so a pressed button looks like its hover state. <strong>Disabled:</strong> 50% opacity and no pointer events; only Export CSV is ever disabled (empty state).',
-    anatomy: ['Container (<code>.btn</code>), 36px tall (32px <code>.btn-sm</code>, 44px <code>.btn-lg</code>)', 'Label, Lato 700, 14px', 'Optional icon, fixed at 1rem, before the label', 'Text button: label and › chevron that stays with the last word'],
-    tokens: tokens('--primary', '--primary-foreground', '--secondary', '--primary-text', '--card', '--border', '--muted', '--accent', '--radius-md', '--radius-full', '--ring', '--on-brand-soft', '--on-brand-hover', '--on-brand-border', '--tap-target'),
-    use: ['<code>btn-primary</code> for the one main action in a view', '<code>btn-outline-primary</code> when a secondary action should still read as primary', '<code>btn-outline</code> for a quiet action (Export CSV)', 'A text button to open a drawer from a card: it\'s the card\'s only control', 'Icon buttons on the burgundy band, always with an <code>aria-label</code>'],
-    avoid: ['Two primary buttons side by side', 'Making the whole insight card clickable', '<code>btn-primary</code> for small text: white on <code>--primary</code> is 4.2:1 (see Accessibility check)'],
-    snippet: BTN_ROWS.map(([, , html]) => html).join('\n') });
-
-  add({ group: 'Components', id: 'c-select', title: 'Select (region, date)', intro: 'A native <code>&lt;select class="select"&gt;</code> with a chevron icon over it and a small label above. Options come from <code>meta.regions</code> and <code>meta.dateRanges</code>.',
-    col: '13rem',
-    states: [
-      state('Default', regionFilter, { live: true }),
-      state('Hover', force(regionFilter, ['.select', 'is-hover']), { note: 'No hover style: only the cursor changes' }),
-      state('Focus', force(regionFilter, ['.select', 'is-focus']), { note: '<code>--ring</code>' }),
-      state('Open', (() => { const t = document.createElement('template'); t.innerHTML = regionFilter; t.content.querySelector('.filter-control').insertAdjacentHTML('beforeend', `<ul class="cl-listbox" role="listbox" aria-label="${esc(UI.region)}">${meta.regions.map((r) => `<li role="option" aria-selected="${r === pop.filters.region}">${esc(r)}</li>`).join('')}</ul>`); return t.innerHTML; })(), { stage: 'is-room-below', note: 'Illustration: the open list is drawn by the browser or the phone, not by our CSS', audit: false }),
-      state('Mobile chip', phone(mainOf(pick(pageHeader(meta, 'recipe-popularity', pop), '.page-controls')), { auto: true }), { span: 2, note: '44px tall, round, 16px text so iOS doesn\'t zoom; the label is visually hidden' }),
-    ],
-    anatomy: ['Label, small and muted (<code>.filter-label</code>)', 'Control (<code>.select</code>)', 'Chevron icon over the right edge (<code>keyboard_arrow_down</code>)'],
-    tokens: tokens('--input', '--card', '--foreground', '--radius-md', '--radius-full', '--muted-foreground-text', '--ring', '--tap-target'),
-    use: ['Page filters only', 'Native, so the open list works with the keyboard, screen readers and the phone\'s own picker'],
-    avoid: ['Filters inside a drawer: drawers are read-only', 'A custom dropdown: the native one is more accessible'],
-    snippet: regionFilter });
-
-  const badgeVariants = ['default', 'secondary', 'outline', 'destructive', 'warning'].map((v) => `<span class="badge badge-${v}">${v[0].toUpperCase()}${v.slice(1)}</span>`).join(' ');
-  add({ group: 'Components', id: 'c-badges', title: 'Badges', intro: 'Small pills (<code>.badge</code>). Read-only: no ×, no dropdown.',
-    col: '16rem',
-    states: [
-      state('Showing tags, on the band', pick(drawerHtml, '.drawer-head .showing'), { stage: 'is-brand', note: '<code>.badge-on-brand</code>: the page filters in force only, never the drawer\'s subject' }),
-      state('"Target to confirm"', `<span class="badge badge-pink">${esc(tagCard.tag)}</span>`, { note: '<code>.badge-pink</code> on an insight card (other dashboards)' }),
-      state('"Tracking to build"', `<span class="badge badge-pink">Tracking to build</span> ${flag('retired', 'Retired')}`, { note: 'Retired on 8 Dec (round 7): the card tooltip says the numbers are sample data instead' }),
-      state('Other variants in ui.css', badgeVariants, { note: 'Not used in the dashboard' }),
-    ],
-    anatomy: ['Pill, fully round, 12px bold text', 'On the band: soft translucent white fill, no outline'],
-    tokens: tokens('--pink', '--brand', '--on-brand-soft', '--brand-foreground', '--radius-full', '--text-xs'),
-    use: ['Showing: the filters a drawer is showing', 'A card tag for a caveat the reader must see, e.g. "Target to confirm"'],
-    avoid: ['Tags as buttons or filters', 'Repeating the drawer\'s subject in Showing', 'Status colours for tags that aren\'t a status'],
-    snippet: `${pick(drawerHtml, '.drawer-head .showing')}\n<span class="badge badge-pink">${esc(tagCard.tag)}</span>` });
 
   const tipLabel = labelTip(md.label, md.tooltip);
   add({ group: 'Components', id: 'c-tooltip', title: 'Tooltip', intro: 'On a label with a faint dotted underline (no ⓘ). Opens on hover and keyboard focus, toggles on tap, and Esc closes it. One floating tooltip for the page, from <code>wireTooltips()</code> in <code>src/ui.js</code>.',
@@ -1021,7 +972,7 @@ const rowHtml = (r) => `<tr><td><span class="${r.result === 'pass' ? 'cl-pass' :
 // Checked by hand on 8 Dec 2026 (keyboard run-through of index.html at 1440
 // and 390 px, drawer open, and the live figures above). Update when fixed.
 const FINDINGS = [
-  '<strong>Fails AA: white text on <code>--primary</code> (4.2:1, needs 4.5:1).</strong> Affects <code>.btn-primary</code> at 14px and <code>.badge-default</code> at 12px. Neither is used in review v1, but the spec gives the empty state a <code>btn-primary</code> Close, and the proposals use it. It\'s the cookbook\'s own value, so it isn\'t changed here. Options for the designer: fill primary buttons with <code>--secondary</code> (white on it is 8.0:1, today\'s hover colour), or raise the label to 18.66px bold.',
+  '<strong>Fails AA: white text on <code>--primary</code> (4.2:1, needs 4.5:1).</strong> Affects <code>.btn-primary</code> at 14px in the empty state and the proposals below (and <code>.badge-default</code> at 12px in the cookbook\'s <code>ui.css</code>). Neither is used in review v1, but the spec gives the empty state a <code>btn-primary</code> Close. It\'s the cookbook\'s own value, so it isn\'t changed here. Options for the designer: fill primary buttons with <code>--secondary</code> (white on it is 8.0:1, today\'s hover colour), or raise the label to 18.66px bold.',
   '<strong>Chart tooltips can\'t be reached from the keyboard.</strong> Bars and months show their tooltip on hover only: none of the 12 hit areas on the hero, or the 24 in the drawer, can take focus. Each chart has an <code>aria-label</code> summary (lowest, highest, latest), but a keyboard user can\'t read a single month\'s value, and the context bars (1.3:1) rely on those labels and tooltips (spec §8.1 rule). The spec (§9) asks for tooltips on focus. Suggested for the build: make the chart one tab stop and move between months with the arrow keys, or give each chart a visually hidden table.',
   '<strong>Control borders are below 3:1.</strong> <code>--input</code> and <code>--border</code> (14% of <code>--foreground</code>) are about 1.3:1 on <code>--card</code>, so the outline of a select or an outline button doesn\'t meet WCAG 1.4.11 on its own. Each is still identified by other means (the select by its label and its chevron at 5.3:1, the button by its text), which is how the cookbook\'s design system works today. Flagged, not failed.',
   '<strong>Focus rings: one at the limit.</strong> Every control on the page and in the drawer shows a 2px ring when tabbed to (keyboard run-through, desktop and mobile, nothing skipped, focus trapped in the drawer and returned to the card). <code>--ring</code> (#8e8983) is 3.5:1 on <code>--card</code>, 3.3:1 on the page, 3.1:1 inside a hovered Needs action row and <strong>3.0:1 on a hovered or focused leaderboard row</strong> (<code>--muted</code>): 2.99:1 from the rounded hex values, so treat it as failing. A darker ring there, or the link\'s underline as well as the ring, would clear it. White rings on the nav and the burgundy band are 17–19:1.',
@@ -1046,7 +997,7 @@ function wire() {
       navigator.clipboard?.writeText(code).then(() => say('Copied'), () => say('Select the snippet and copy it'));
       return;
     }
-    if (!t.closest('.cl-stage, .cl-matrix')) return;
+    if (!t.closest('.cl-stage')) return;
     const unit = t.closest('[data-unit-toggle]');
     if (unit) {
       const host = unit.closest('[data-unit]') ?? unit.closest('.insight-change');
