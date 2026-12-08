@@ -1,6 +1,6 @@
 /* components.html only · the component library's page chrome: the index,
    state grids, frames and docs panels. The components themselves are styled
-   by the prototype's own CSS (tokens.css, ui.css, app.css, prototype-panel.css);
+   by the prototype's own CSS (tokens.css, ui.css, app.css);
    nothing here restyles them. Tokens only, no raw values. */
 
 html { scroll-behavior: smooth; }
@@ -45,10 +45,7 @@ html { scroll-behavior: smooth; }
 .cl-flag.is-proposal { border: 1px dashed var(--brand); color: var(--brand); background: var(--card); }
 .cl-flag.is-spec { border: 1px dashed var(--secondary); color: var(--secondary); background: var(--card); }
 .cl-flag.is-draft { background: var(--muted); color: var(--foreground); }
-.cl-flag.is-retired { background: var(--muted); color: var(--muted-foreground-text); text-decoration: line-through; }
-.cl-flag.is-proto { background: var(--proto-surface); color: var(--proto-foreground); font-family: var(--proto-font); }
 .cl-callout { max-width: 52rem; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--brand); background: var(--card); font-size: var(--text-sm); margin-bottom: var(--space-5); }
-.cl-callout.is-proto { border-left-color: var(--proto-surface); }
 
 /* ---------- States, side by side ---------- */
 .cl-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--cl-col, 13rem), 100%), 1fr)); gap: var(--space-5) var(--space-4); align-items: start; }

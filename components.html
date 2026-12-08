@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/ui.css">
   <link rel="stylesheet" href="styles/app.css">
-  <link rel="stylesheet" href="styles/prototype-panel.css">
   <!-- The draft chart styles (donut, word cloud) live with the chart colour record -->
   <link rel="stylesheet" href="styles/charts-page.css">
   <!-- Proposals for the build: not in the prototype yet -->
@@ -33,7 +32,7 @@
           <li><strong>Rendered by the prototype's own code.</strong> This page loads the same CSS (<code>styles/tokens.css</code>, <code>ui.css</code>, <code>app.css</code>) and calls the same render functions (<code>src/render/*.js</code>, <code>src/charts/*.js</code>) as <a href="index.html#/recipe-popularity">the prototype</a>, with the sample data in <code>data/dashboard.json</code>. Nothing is copied, so it can't drift.</li>
           <li><strong>Every state shows without interaction.</strong> Hover, focus and pressed are forced with <code>.is-hover</code>, <code>.is-focus</code> and <code>.is-pressed</code>. They aren't hand-written: when the page loads, each <code>:hover</code>, <code>:focus-visible</code> and <code>:active</code> rule in the prototype's CSS gets a twin with the class instead. Mobile frames work the same way: the rules in the prototype's mobile and tablet media queries also apply inside a <code>.cl-mobile</code> frame.</li>
           <li><strong>The first state in a row is live</strong> where it makes sense (marked <span class="cl-live">Live</span>): hover it, tab to it, click it. The forced states are inert.</li>
-          <li><strong>Flags:</strong> <span class="cl-flag is-proposal">Proposal</span> recommended for the build, not in the prototype; <span class="cl-flag is-spec">Spec, not built</span> in the spec but not in review v1; <span class="cl-flag is-draft">Draft chart code</span> drawn by <code>src/charts/lab.js</code>; <span class="cl-flag is-proto">Prototype tool</span> for review sessions, not the product; <span class="cl-flag is-retired">Retired</span> no longer used.</li>
+          <li><strong>Flags:</strong> <span class="cl-flag is-proposal">Proposal</span> recommended for the build, not in the prototype; <span class="cl-flag is-spec">Spec, not built</span> in the spec but not in review v1; <span class="cl-flag is-draft">Draft chart code</span> drawn by <code>src/charts/lab.js</code>.</li>
           <li>Snippets are the default state's real markup. <code>{{icon:name}}</code> stands for the inlined Material Symbols SVG from <code>icon/name.svg</code>.</li>
         </ul>
       </header>

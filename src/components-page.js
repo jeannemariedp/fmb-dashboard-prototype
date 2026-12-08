@@ -12,7 +12,6 @@
 // (not in the prototype yet) are in styles/proposals.css.
 
 import { loadIcons, icon } from './icons.js';
-import { initPrototypePanel } from './prototype-panel.js';
 import { wireTooltips, makeToast } from './ui.js';
 import {
   UI, setUI, esc, sidebar, topbar, pageHeader, labelTip, otherUnit,
@@ -568,20 +567,6 @@ function buildSections(data) {
     avoid: ['Behind tooltips or toasts', 'A blur'],
     snippet: '<div class="scrim drawer-scrim"></div>' });
 
-  add({ group: 'Components', id: 'c-proto', title: 'Prototype panel', flags: [['proto', 'Prototype tool, not part of the product']], intro: 'A floating tool for review sessions, bottom right, outside the app layout. It switches the Operational and Leadership views (in the product the view comes from the user\'s permissions). <strong>Don\'t build it into the product.</strong>',
-    callout: 'It uses its own neutral <code>--proto-*</code> tokens and the system font so it never reads as part of the cookbook, and sits above everything. In review v1 it holds the view switch only; Show empty state and Reset filters come later. Hidden in every screenshot except its own.',
-    calloutKind: 'proto',
-    col: '22rem',
-    states: [
-      state('Collapsed', '<div data-proto-closed></div>', { stage: 'is-contained', h: '6rem', note: 'The default: a small pill' }),
-      state('Open', '<div data-proto-open></div>', { stage: 'is-contained', h: '19rem', note: '×, Esc or a click outside closes it; focus goes back to the pill' }),
-    ],
-    anatomy: ['Pill with a dot and "Prototype"', 'Panel: title, ×, note', 'View: Operational | Leadership (segmented, <code>aria-pressed</code>)', 'Hint: where the view comes from in the product'],
-    tokens: tokens('--proto-surface', '--proto-surface-raised', '--proto-foreground', '--proto-muted', '--proto-border', '--proto-selected', '--proto-selected-foreground', '--proto-font', '--proto-z'),
-    use: ['Review sessions only', 'Also <code>?view=leadership</code> in the link'],
-    avoid: ['Shipping it', 'Cookbook tokens or fonts in it'],
-    snippet: '<div data-proto-snippet></div>' });
-
   // ======================= Charts =======================
   add({ group: 'Charts', id: 'ch-roles', title: 'Chart colour roles', intro: 'Decided in the chart colour round (8 Dec 2026). Chart code uses these tokens only, never the palette directly; a role in the data (<code>color: "highlight"</code>) names its token. The full exploration, with colour-blind and projector previews, is on <a href="charts.html">charts.html</a>.',
     body: `<div data-chart-roles></div>
@@ -783,7 +768,7 @@ function render(sections) {
   const groups = [...new Set(sections.map((s) => s.group))];
   document.querySelector('[data-index]').insertAdjacentHTML('beforeend', groups.map((g) => `
     <h2>${g}</h2>
-    <ul>${sections.filter((s) => s.group === g).map((s) => `<li><a href="#${s.id}">${s.title.replace(/ ·.*/, '')}${(s.flags ?? []).filter(([k]) => k === 'proposal' || k === 'proto').map(([k]) => flag(k, k === 'proto' ? 'Tool' : 'Proposal')).join('')}</a></li>`).join('')}</ul>`).join(''));
+    <ul>${sections.filter((s) => s.group === g).map((s) => `<li><a href="#${s.id}">${s.title.replace(/ ·.*/, '')}${(s.flags ?? []).filter(([k]) => k === 'proposal').map(([k]) => flag(k, 'Proposal')).join('')}</a></li>`).join('')}</ul>`).join(''));
   document.querySelector('[data-sections]').innerHTML = groups.map((g) => `
     <header class="cl-group-head" id="g-${g.toLowerCase()}" data-group="${g}"><h2>${g}</h2>${GROUPS[g] ? `<p>${GROUPS[g]}</p>` : ''}</header>
     ${sections.filter((s) => s.group === g).map(renderSection).join('')}`).join('');
@@ -793,7 +778,7 @@ function render(sections) {
 
 // The cookbook's own tokens, named in its design system file: not repeated here.
 // Chart roles have their own table under Charts; the nav recreates the
-// cookbook's; the Prototype panel isn't product; --pink-rose is a record only.
+// cookbook's; --pink-rose is a record only.
 let COOKBOOK = new Set();
 async function readCookbook() {
   const text = await fetch('docs/design-system.md').then((r) => (r.ok ? r.text() : '')).catch(() => '');
@@ -978,7 +963,7 @@ const FINDINGS = [
   '<strong>Focus rings: one at the limit.</strong> Every control on the page and in the drawer shows a 2px ring when tabbed to (keyboard run-through, desktop and mobile, nothing skipped, focus trapped in the drawer and returned to the card). <code>--ring</code> (#8e8983) is 3.5:1 on <code>--card</code>, 3.3:1 on the page, 3.1:1 inside a hovered Needs action row and <strong>3.0:1 on a hovered or focused leaderboard row</strong> (<code>--muted</code>): 2.99:1 from the rounded hex values, so treat it as failing. A darker ring there, or the link\'s underline as well as the ring, would clear it. White rings on the nav and the burgundy band are 17–19:1.',
   '<strong>No pressed style, no select hover style.</strong> <code>ui.css</code> has no <code>:active</code> rules, so a pressed button looks like its hover; the select only changes the cursor on hover. Not a WCAG failure; worth deciding in the build.',
   '<strong>Disabled Export CSV</strong> is 50% opacity (about 2:1). Disabled controls are exempt from contrast, but it\'s faint; the empty-state message explains why it\'s off.',
-  '<strong>Passes:</strong> every other text check, including the <code>*-text</code> variants on <code>--card</code>, <code>--background</code>, <code>--muted</code> and <code>--accent</code> (4.6–5.3:1), the faded no-result terms (4.6:1), the on-brand text in the drawer header and the Prototype panel.',
+  '<strong>Passes:</strong> every other text check, including the <code>*-text</code> variants on <code>--card</code>, <code>--background</code>, <code>--muted</code> and <code>--accent</code> (4.6–5.3:1), the faded no-result terms (4.6:1), the on-brand text in the drawer header.',
 ];
 
 // ==========================================================================
@@ -1043,27 +1028,6 @@ function wire() {
   });
 }
 
-// The real Prototype panel, mounted once, then shown closed and open as inert copies
-function prototypePanel(meta) {
-  const panel = initPrototypePanel({ copy: meta.prototypePanel, views: meta.views, showFilters: false });
-  const root = document.querySelector('body > [data-prototype-panel]');
-  const closed = root.cloneNode(true);
-  document.querySelector('[data-proto-closed]').replaceWith(closed);
-  const open = root.cloneNode(true);
-  open.querySelector('.proto-panel').hidden = false;
-  open.classList.add('is-open');
-  open.querySelector('.proto-pill').setAttribute('aria-expanded', 'true');
-  open.querySelectorAll('[id]').forEach((el) => { el.id = `${el.id}-open`; });
-  open.querySelectorAll('[aria-labelledby], [aria-controls]').forEach((el) => {
-    ['aria-labelledby', 'aria-controls'].forEach((a) => { if (el.hasAttribute(a)) el.setAttribute(a, `${el.getAttribute(a)}-open`); });
-  });
-  document.querySelector('[data-proto-open]').replaceWith(open);
-  const snippet = document.querySelector('#c-proto pre code');
-  snippet.textContent = tidy(open.outerHTML);
-  root.remove();
-  panel.close();
-}
-
 // ==========================================================================
 // 10 · Start
 // ==========================================================================
@@ -1086,7 +1050,6 @@ async function start() {
   render(buildSections(data));
   colourTable();
   chartRoles();
-  prototypePanel(data.meta);
   await document.fonts.ready;
   typeTable();
   afterLayout();
