@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chart colour · FMB culinary dashboard</title>
+  <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/ui.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" href="styles/style-page.css">
+  <link rel="stylesheet" href="styles/charts-page.css">
+  <script type="module" src="src/charts-page.js"></script>
+</head>
+<body>
+  <!-- Colour-vision filters: Machado, Oliveira & Fernandes (2009), severity 1.0, in linear RGB -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="cvd-protan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+    <filter id="cvd-deutan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+    <filter id="cvd-tritan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+  </svg>
+  <main class="sp">
+    <header class="sp-intro">
+      <h1>Chart colour: round 1</h1>
+      <p class="lede">An exploration page, not the prototype: nothing here changes <a href="index.html#/recipe-popularity">Recipe popularity</a>. Each chart type is shown 2–4 ways, side by side, with our sample data.</p>
+      <p>Every option uses only the tokens in <code>styles/tokens.css</code>, or mixes of them: no new hues, and status colours (success, warning, destructive) only where they mean good, bad or missing. Charts the prototype already draws use its real code (<code>bars-line.js</code>, <code>line.js</code>); the rest are drafts in <code>src/charts/lab.js</code>.</p>
+      <p>Under each option: the contrast of every colour against <code>--card</code> (aim: 3:1 for bars and lines, 4.5:1 for chart text), the closest pair of series where there are several, and small previews for deuteranopia, protanopia, tritanopia, greyscale and a washed-out projector. Hover any chart for its tooltip. Feedback by option number works best, e.g. “3d, but keep All regions solid”.</p>
+      <nav class="sp-toc" aria-label="Sections" data-toc></nav>
+    </header>
+    <div data-sections></div>
+  </main>
+</body>
+</html>
