@@ -48,6 +48,7 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 ## Round 6 (8 Dec 2026): card tweaks
 - **Bigger answer:** the recipe or expert name on Recipe popularity cards goes up to the h2 size (1.875rem, was 1.5rem). Long names, e.g. Harissa chicken traybake, now take three lines at 1440 px.
 - **Text buttons sit bottom right** on these cards.
+- **Needs action cards use the insight cards' 16px padding** (was 24px), desktop and mobile, so the two sections line up.
 
 ## Navigation
 - **The sidebar copies the cookbook's current side nav** (from the designer's screenshot and logo SVG). The client keeps its existing menu exactly as it reads today, with **Dashboard ▾ added at the end**, not at the top.

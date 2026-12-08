@@ -159,7 +159,7 @@ Data: each Recipe popularity card has `change: { percent, number }` instead of `
 
 ### 5.4 Needs action (Operational view only)
 - **Section heading:** a burgundy lightning bolt (`bolt`) followed by "Needs action". The bolt reads as a prompt to act rather than a warning. This is the only icon in the section.
-- **Action cards:** one card per item in `actions`.
+- **Action cards:** one card per item in `actions`, with the same 16px inner padding as the insight cards (`--insight-card-padding`); the rows' hover background still runs to the card edges.
   - **Card header:** `label` in a muted colour on the left, and a "`viewAll` ›" link on the right. **No icon.**
   - **Count:** `count`, large.
   - **Rows:** 3 rows that are clearly clickable, each with a full-width hover background and a › at the end.

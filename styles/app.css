@@ -152,17 +152,18 @@ img.media-recipe, img.media-avatar { display: block; object-fit: cover; }
 .needs-action-title { font-size: var(--h4-size); display: flex; align-items: center; gap: var(--space-2); }
 .needs-action-title .icon { color: var(--brand); }
 .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--section-gap); }
-.action-card { display: grid; gap: var(--space-2); padding-bottom: var(--space-2); align-content: start; }
+/* Same inner padding as the insight cards (16px) */
+.action-card { display: grid; gap: var(--space-2); padding: var(--insight-card-padding) var(--insight-card-padding) var(--space-2); align-content: start; }
 .action-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
 .action-label { font-size: var(--label-size); color: var(--muted-foreground-text); }
 .action-viewall { display: inline-flex; align-items: center; gap: 2px; font-size: var(--text-sm); font-weight: 700; color: var(--primary-text); text-decoration: none; border-radius: var(--radius-sm); }
 .action-viewall:hover { color: var(--secondary); text-decoration: underline; }
 .action-count { font-family: var(--number-font); font-size: calc(var(--number-size) * 0.8); font-weight: 700; line-height: 1.1; }
-.action-rows { list-style: none; margin: 0 calc(var(--card-padding) * -1); padding: 0; }
+.action-rows { list-style: none; margin: 0 calc(var(--insight-card-padding) * -1); padding: 0; }
 .action-rows li + li .action-row { border-top: 1px solid var(--border); }
 .action-row {
   display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--space-2);
-  width: 100%; padding: var(--row-padding-y) var(--card-padding);
+  width: 100%; padding: var(--row-padding-y) var(--insight-card-padding);
   border: 0; background: transparent; color: var(--foreground);
   font: inherit; font-size: var(--text-sm); text-align: left; cursor: pointer;
 }
@@ -307,7 +308,7 @@ html.is-locked { overflow: hidden; }
   .app .chart-card { padding: var(--space-4); }
   .app .insight-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .app .action-grid { grid-template-columns: minmax(0, 1fr); }
-  .app .action-rows { margin: 0 calc(var(--card-padding) * -1); }
+  .app .action-rows { margin: 0 calc(var(--insight-card-padding) * -1); }
   /* Row detail moves to a second line */
   .app .action-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name chevron" "detail chevron"; row-gap: 2px; }
   .app .row-name { grid-area: name; }
