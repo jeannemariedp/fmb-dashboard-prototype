@@ -138,7 +138,6 @@ export function drawerContent(drawer, ctx) {
         <button class="btn btn-ghost btn-icon drawer-close" type="button" data-drawer-close aria-label="${esc(UI.close)}">${icon('close')}</button>
         <div class="showing"><span class="showing-label">${esc(UI.showing)}</span>${tags}</div>
       </header>
-      ${drawer.banner ? `<p class="drawer-banner">${icon('info')}<span>${esc(drawer.banner)}</span></p>` : ''}
       <div class="drawer-body">
         <div class="kpis">${kpis}</div>
         <section class="drawer-chart" aria-labelledby="drawer-chart-title">
