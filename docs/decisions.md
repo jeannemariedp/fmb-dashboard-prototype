@@ -57,8 +57,8 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 - **The cut is fitted to the card's width** (picked over a fixed character count): large size if the name fits in 2 lines, otherwise a size down; past 3 lines it's cut at the last whole word that fits, with "…". At 1440 px it's cut; on tablet and a 390 px phone it shows in full. Limits are in `meta.ui.cardAnswer`. A side effect: "Miso roast cauliflower" drops a size at 1280 px, where "cauliflower" would take a third line.
 - **Photo** for the long-title recipe generated with Figma AI, in the same Figma file and style as the others.
 
-## Chart colour, round 1 (8 Dec 2026): picked
-The designer's picks, shown together at the top of `charts.html` ("Picked in round 1"). Not yet built into the prototype.
+## Chart colour, round 1 (8 Dec 2026): closed
+The designer's picks, shown together at the top of `charts.html` ("Picked in round 1"), with the picked option marked in each row. The page stays as the record. The colours are now named tokens in `styles/tokens.css`, their roles and rules are in the spec (§8.1), and the prototype uses them.
 - **1 · Latest value:** 1a as now: one teal latest bar on pale grey (24%), last year dashed. Teal = latest everywhere.
 - **2 · Recipe loading:** 2e with the 2b bars: subtle grey (24%), teal latest bar, running total in the solid pink, each measure on its own scale with no axis numbers.
 - **3 · Most downloaded:** 3d, both lines indexed to January, All regions dashed.
@@ -67,16 +67,29 @@ The designer's picks, shown together at the top of `charts.html` ("Picked in rou
 - **6 · Category mix:** 6d, top 5 + Other in dark teal, pale teal, solid pink, pale pink, burgundy, grey.
 - **7 · Word cloud:** 7b with pink: every term in text colour. No-result terms are faded to tell the story of a gap: the solid pink mixed 80% with white (4.6:1, the lightest that passes AA at the smallest size; opacity wasn't used, so the contrast stays measurable), over the fine dashed underline in the full pink. The underline is a background stripe, as `text-decoration` can't set the dash length.
 - **8 · Tables:** 8b, green and red only where up is good or bad, red for Fail, warning for missing; pale teal row with a teal edge.
-- **Finer dash:** 3 on, 2 off, square ends, 1.5px, for every dashed line (asked for on 3d and 5a, then the word cloud underline). On the page it's a CSS override (`.fine-dash` in `styles/charts-page.css`); `bars-line.js` and `line.js` still draw the old dash.
-- **To confirm:** Raspberry as the solid pink (assumed: 4d and the pink running total only pass as lines with it), and pink for no results in the word cloud when pink is also a series colour elsewhere.
+- **Finer dash:** 3 on, 2 off, square ends, 1.5px, for every dashed line (asked for on 3d and 5a, then the word cloud underline). Now `--chart-dash` and `--chart-dash-width`, applied by the `.chart-dash` class in `bars-line.js` and `line.js`; legend keys draw the same stripe.
+- **The solid pink is Raspberry** (`--pink-solid`, #93355c, 7.2:1). Decided when the round closed: the closing brief left the picks as placeholders, so Claude applied the picks above and assumed Raspberry, as 4d and the pink running total only pass as lines with it. Rose (`--pink-rose`) stays in `tokens.css` for the `charts.html` record only. **Check in review.**
+- **Pink for no results** in the word cloud stays, even though pink is also a series colour: the fade and the dashed underline keep the two apart.
+
+### The tokens
+- `--chart-highlight` (teal, 4.2:1), `--chart-context` (grey 24%, 1.3:1), `--chart-comparison` and `--chart-target` (grey, 3.5:1, dashed), `--chart-band` (grey 8%, 1.1:1).
+- `--chart-series-1/2/3` (teal, Raspberry, burgundy), `--chart-total` (Raspberry), `--chart-cat-1…5` and `--chart-cat-other` (6d), `--chart-no-results` and `--chart-no-results-line` (7b), `--chart-row-highlight` and `--chart-row-edge` (8b), `--chart-warning` (status only), `--chart-dash` and `--chart-dash-width`.
+- Replaced: `--chart-accent`, `--chart-neutral`, `--chart-muted`. Chart roles in the data are renamed to match: `accent` → `highlight`, `neutral` → `context`, `muted` → `comparison`.
+
+### Applied to the prototype (review v1)
+- **Recipe popularity hero:** context bars, teal Dec, last year in the fine dash; the legend key is the same dash.
+- **Most downloaded drawer:** London (teal, bold end label) and All regions (grey, fine dash) indexed to January, labelled with the change since January; a note under the chart title explains it; tooltips and the text alternative keep the real downloads. With "All regions" on the page, one solid teal line, not indexed.
+- **Leaderboard:** the recipe showing has the pale teal row and a 3 px teal edge.
+- **Tables:** "Fail" is red; "Missing data" and "No results" stay warning.
+- **Out of this review, but on the tokens already:** the Recipe loading chart and the word cloud data (roles renamed, `highlightTop` removed). Category mix still has its 11 categories in the data; the top 5 + Other rule applies when it's built.
 
 ### How the round ran
-- **Open for review on `charts.html`.** An exploration page only: nothing in the prototype has changed. Each chart type (including those the other dashboards will need) is shown 2–4 ways with the sample data, with contrast against `--card`, the closest pair of series (OKLab ΔE), and colour-blind, greyscale and projector previews.
+- **Reviewed on `charts.html`.** An exploration page while open; nothing in the prototype changed until the round closed. Each chart type (including those the other dashboards will need) is shown 2–4 ways with the sample data, with contrast against `--card`, the closest pair of series (OKLab ΔE), and colour-blind, greyscale and projector previews.
 - **Charts the prototype already draws use its real code** (`bars-line.js`, `line.js`), with chart tokens overridden per option. Stacked bars, donut, word cloud, two-scale and target-line charts are drafts in `src/charts/lab.js`, for this page only.
 - **Found while building it** (not yet acted on): the Recipe loading hero draws the running total on the same scale as the monthly bars, so the bars are flattened; `--chart-neutral` grey bars are 1.3:1 on white; the spec's orange for no-result terms is 2.7:1, below 3:1 even as large text.
-- **A solid pink, asked for by the designer** to go with the pale pink (`--pink`) and the burgundy, to add some life to the charts. Two candidates are in `styles/tokens.css`, for `charts.html` only: `--pink-raspberry` (#93355c, 7.2:1, safe as a line or text) and `--pink-rose` (#e08aa8, 2.5:1, fills only). `--pink-solid` points at the one shown; the page has a switch (`?pink=rose`). A mid pink was ruled out: at teal's lightness the two merge for protanopia. Both candidates were picked by Claude from the burgundy's hue, not from a brand source.
+- **A solid pink, asked for by the designer** to go with the pale pink (`--pink`) and the burgundy, to add some life to the charts. Two candidates: Raspberry (#93355c, 7.2:1, safe as a line or text), now `--pink-solid`, and Rose (`--pink-rose`, #e08aa8, 2.5:1, fills only). The page's switch between them was removed when the round closed. A mid pink was ruled out: at teal's lightness the two merge for protanopia. Both candidates were picked by Claude from the burgundy's hue, not from a brand source.
 - **Pink options** are tagged “Pink” on the page; the recommendations now use Raspberry for the second series, running total and categories, and pale pink for the season band and the chosen table row.
-- **Decisions to make** are listed at the end of the page, each with a recommendation. Record the picks here when the round closes.
+- **Decisions** are listed at the end of the page ("Decided in round 1").
 
 ## Navigation
 - **The sidebar copies the cookbook's current side nav** (from the designer's screenshot and logo SVG). The client keeps its existing menu exactly as it reads today, with **Dashboard ▾ added at the end**, not at the top.

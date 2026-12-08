@@ -33,17 +33,17 @@ function sections(d) {
   const cloud = d.dashboards['search-findings'].hero.chart;
 
   // ---- 1 · Hero bars: latest highlight and dashed comparison
-  const hero = (w) => `${legend([[pop.chart.bars.name, 'neutral'], ['Dec (latest)', 'accent'], [pop.chart.line.name, 'dashed']])}${barsLine(pop.chart, { width: w, lastYear: d.meta.ui.lastYear })}`;
+  const hero = (w) => `${legend([[pop.chart.bars.name, 'context'], ['Dec (latest)', 'highlight'], [pop.chart.line.name, 'dashed']])}${barsLine(pop.chart, { width: w, lastYear: d.meta.ui.lastYear })}`;
   const heroSw = [
-    ['Bars', v('chart-neutral'), 'fill'],
-    ['Latest bar', v('chart-accent'), 'mark'],
-    ['Last year (dashed)', v('chart-muted'), 'mark'],
+    ['Bars', v('chart-context'), 'fill'],
+    ['Latest bar', v('chart-highlight'), 'mark'],
+    ['Last year (dashed)', v('chart-comparison'), 'mark'],
     ['Chart labels', v('chart-label'), 'text'],
     ['Latest callout', v('chart-label-accent'), 'text'],
   ];
 
   // ---- 2 · Bars with a running total
-  const loadSw = (bar, latest, line) => [['Bars', bar, bar.includes('neutral') ? 'fill' : 'mark'], ...(latest ? [['Latest bar', latest, 'mark']] : []), ['Running total', line, 'mark'], ['Chart labels', v('chart-label'), 'text']];
+  const loadSw = (bar, latest, line) => [['Bars', bar, bar.includes('context') ? 'fill' : 'mark'], ...(latest ? [['Latest bar', latest, 'mark']] : []), ['Running total', line, 'mark'], ['Chart labels', v('chart-label'), 'text']];
 
   // ---- 3 · Region against all regions
   const regionSeries = rec.series.region;
@@ -51,8 +51,8 @@ function sections(d) {
   const share = regionSeries.map((n, i) => (n / allSeries[i]) * 100);
   const idx = (s) => s.map((n) => (n / s[0]) * 100);
   const regionSw = (allDashed) => [
-    [region, v('chart-accent'), 'mark'],
-    [`All regions${allDashed ? ' (dashed)' : ''}`, v('chart-muted'), 'mark'],
+    [region, v('chart-highlight'), 'mark'],
+    [`All regions${allDashed ? ' (dashed)' : ''}`, v('chart-comparison'), 'mark'],
     ['Winter band', v('chart-band'), 'fill'],
     ['End labels', v('chart-label'), 'text'],
   ];
@@ -60,26 +60,26 @@ function sections(d) {
   // ---- 4 · Three series
   const three = (w) => `
     <p class="opt-sub">Impact areas · ${esc(impact.title)}</p>
-    ${lines({ x: impact.x, yMax: impact.yMax, series: impact.series.map((s, k) => ({ name: s.name, values: s.values, stroke: v(['chart-accent', 'chart-series-2', 'chart-series-3'][k]), main: k === 0 })) }, { width: w, height: 220 })}
+    ${lines({ x: impact.x, yMax: impact.yMax, series: impact.series.map((s, k) => ({ name: s.name, values: s.values, stroke: v(['chart-series-1', 'chart-series-2', 'chart-series-3'][k]), main: k === 0 })) }, { width: w, height: 220 })}
     <p class="opt-sub">Trending · ${esc(trending.title)}</p>
-    ${lines({ x: trending.x, yMax: trending.yMax, series: trending.series.map((s, k) => ({ name: s.name, values: s.values, stroke: v(['chart-accent', 'chart-series-2', 'chart-series-3'][k]), main: k === 0 })) }, { width: w, height: 220 })}`;
+    ${lines({ x: trending.x, yMax: trending.yMax, series: trending.series.map((s, k) => ({ name: s.name, values: s.values, stroke: v(['chart-series-1', 'chart-series-2', 'chart-series-3'][k]), main: k === 0 })) }, { width: w, height: 220 })}`;
   const threeSw = [
-    ['Series 1', v('chart-accent'), 'mark'],
+    ['Series 1', v('chart-series-1'), 'mark'],
     ['Series 2', v('chart-series-2'), 'mark'],
     ['Series 3', v('chart-series-3'), 'mark'],
     ['End labels', v('chart-label'), 'text'],
   ];
-  const threeSep = [v('chart-accent'), v('chart-series-2'), v('chart-series-3')];
+  const threeSep = [v('chart-series-1'), v('chart-series-2'), v('chart-series-3')];
 
   // ---- 5 · Target line and seasonal band
   const refs = (style) => (w) => {
     let p = lineChart({ ...plant, series: plant.series }, { width: w, height: 220 });
     p = withTarget(p, plant, { width: w, height: 220 }, style);
-    let m = lineChart({ ...md.chart, labels: 'end', series: [{ name: region, values: regionSeries, color: 'accent' }, { name: 'All regions', values: allSeries, color: 'muted', dashed: true }] }, { width: w, height: 220 });
+    let m = lineChart({ ...md.chart, labels: 'end', series: [{ name: region, values: regionSeries, color: 'highlight' }, { name: 'All regions', values: allSeries, color: 'comparison', dashed: true }] }, { width: w, height: 220 });
     if (style.hatch) m = hatchBands(m, `hatch-${style.hatch}`);
     return `<p class="opt-sub">Plant-based · ${esc(plant.title)}</p>${p}<p class="opt-sub">Most downloaded · ${esc(md.chart.title)}</p>${m}`;
   };
-  const refSw = (target, band) => [['Target line', target, 'mark'], ['Seasonal band', band, 'fill'], ['Data line', v('chart-accent'), 'mark'], ['Target label', v('chart-label'), 'text']];
+  const refSw = (target, band) => [['Target line', target, 'mark'], ['Seasonal band', band, 'fill'], ['Data line', v('chart-highlight'), 'mark'], ['Target label', v('chart-label'), 'text']];
 
   // ---- 6 · Category mix
   const cats = cat.bar.series;
@@ -110,13 +110,13 @@ function sections(d) {
   const top5Fills = [v('secondary'), v('primary'), mix('primary', 60), mix('primary', 35), mix('primary', 15), mix('muted-foreground', 60)];
   const rampFills = [v('secondary'), mix('secondary', 70, 'primary'), v('primary'), mix('primary', 78), mix('primary', 58), mix('primary', 40), mix('primary', 24),
     mix('muted-foreground', 85), mix('muted-foreground', 62), mix('muted-foreground', 42), mix('muted-foreground', 24)];
-  const mixedFills = [v('secondary'), mix('primary', 15), v('pink-solid'), v('pink'), v('brand'), mix('muted-foreground', 60)];
+  const mixedFills = [v('chart-cat-1'), v('chart-cat-2'), v('chart-cat-3'), v('chart-cat-4'), v('chart-cat-5'), v('chart-cat-other')];
   const greyFills = cats.map((_, k) => (k === 0 ? v('primary') : mix('muted-foreground', 34)));
   const fillSw = (fills, names, marks = 2) => fills.map((f, k) => [names[k], f, k < marks ? 'mark' : 'fill']);
 
   // ---- 7 · Word cloud
-  const topIdx = cloud.highlightTop;
-  const cloudSw = (top, rest) => [['Top terms (large text)', top, 'large'], ['Other terms', rest, 'text'], ['No results', v('cloud-nores'), 'text']];
+  const topIdx = 3; // the spec's earlier “top 3” highlight, for the options that used it
+  const cloudSw = (top, rest) => [['Top terms (large text)', top, 'large'], ['Other terms', rest, 'text'], ['No results', v('chart-no-results'), 'text']];
 
   // ---- 8 · Deltas, table values, highlighted row
   const lb = md.recipes.slice(0, 5);
@@ -134,9 +134,9 @@ function sections(d) {
       ],
       options: [
         { name: 'As now', now: true, blurb: 'Pale grey bars (24%), teal latest bar, dashed grey last year.', vars: {}, swatches: heroSw, render: hero },
-        { name: 'Firmer grey, darker dash', rec: true, blurb: 'Bars at 45% grey; the dashed line uses the darker label grey so it holds up over the bars and on a projector.', vars: { '--chart-neutral': mix('muted-foreground', 45), '--chart-muted': v('muted-foreground-text') }, swatches: heroSw, render: hero },
-        { name: 'One hue', blurb: 'Pale teal bars with a full teal latest bar. Calm, but teal then means “bar” as well as “latest”.', vars: { '--chart-neutral': mix('primary', 24), '--chart-muted': v('muted-foreground-text') }, swatches: heroSw, render: hero },
-        { name: 'Pale pink bars', pink: true, blurb: 'The context bars in the pale pink of the card chips, teal latest bar, darker dash. Warmer, and teal still stands out.', vars: { '--chart-neutral': v('pink'), '--chart-muted': v('muted-foreground-text') }, swatches: heroSw, render: hero },
+        { name: 'Firmer grey, darker dash', rec: true, blurb: 'Bars at 45% grey; the dashed line uses the darker label grey so it holds up over the bars and on a projector.', vars: { '--chart-context': mix('muted-foreground', 45), '--chart-comparison': v('muted-foreground-text') }, swatches: heroSw, render: hero },
+        { name: 'One hue', blurb: 'Pale teal bars with a full teal latest bar. Calm, but teal then means “bar” as well as “latest”.', vars: { '--chart-context': mix('primary', 24), '--chart-comparison': v('muted-foreground-text') }, swatches: heroSw, render: hero },
+        { name: 'Pale pink bars', pink: true, blurb: 'The context bars in the pale pink of the card chips, teal latest bar, darker dash. Warmer, and teal still stands out.', vars: { '--chart-context': v('pink'), '--chart-comparison': v('muted-foreground-text') }, swatches: heroSw, render: hero },
       ],
       decision: { q: 'Latest value: one teal bar on grey, everywhere?', a: 'Yes, with firmer grey bars (45%) and the darker dash', why: 'Teal keeps one meaning (“look here”) across every dashboard, and the firmer grey and darker dash survive a projector.' },
     },
@@ -149,11 +149,11 @@ function sections(d) {
         'The other options give each measure its own scale but show no axis numbers: the total is read from its end label, so the two scales can’t be misread against each other.',
       ],
       options: [
-        { name: 'As the code draws it now', now: true, blurb: 'One scale: the bars are flattened. Teal line, grey bars, as in the data.', vars: {}, swatches: loadSw(v('chart-neutral'), null, v('chart-accent')), render: (w) => barsLine({ ...load, bars: { ...load.bars } }, { width: w }) },
-        { name: 'Line gets the colour', blurb: 'The total is the story: teal line over grey bars.', vars: {}, swatches: loadSw(v('chart-neutral'), null, v('chart-accent')), render: (w) => dualBarsLine(load, { width: w, barFill: v('chart-neutral'), lineStroke: v('chart-accent') }) },
-        { name: 'Bars get the colour', blurb: 'Monthly loading is the activity: teal bars, dark grey total.', vars: {}, swatches: loadSw(v('chart-accent'), null, v('muted-foreground-text')), render: (w) => dualBarsLine(load, { width: w, barFill: v('chart-accent'), lineStroke: v('muted-foreground-text') }) },
-        { name: 'Same rule as the hero', blurb: 'Grey bars with a teal latest bar (as on Recipe popularity); the total is a solid dark grey line, named at its end.', vars: { '--chart-neutral': mix('muted-foreground', 45) }, swatches: loadSw(v('chart-neutral'), v('chart-accent'), v('muted-foreground-text')), render: (w) => dualBarsLine(load, { width: w, barFill: v('chart-neutral'), latestFill: v('chart-accent'), lineStroke: v('muted-foreground-text') }) },
-        { name: 'Pink running total', pink: true, rec: true, blurb: 'As 2d (grey bars, teal latest bar), with the running total in the solid pink.', vars: { '--chart-neutral': mix('muted-foreground', 45) }, swatches: loadSw(v('chart-neutral'), v('chart-accent'), v('pink-solid')), render: (w) => dualBarsLine(load, { width: w, barFill: v('chart-neutral'), latestFill: v('chart-accent'), lineStroke: v('pink-solid') }) },
+        { name: 'As the code draws it now', now: true, blurb: 'One scale: the bars are flattened. Teal line, grey bars, as in the data.', vars: {}, swatches: loadSw(v('chart-context'), null, v('chart-highlight')), render: (w) => barsLine({ ...load, bars: { ...load.bars } }, { width: w }) },
+        { name: 'Line gets the colour', blurb: 'The total is the story: teal line over grey bars.', vars: {}, swatches: loadSw(v('chart-context'), null, v('chart-highlight')), render: (w) => dualBarsLine(load, { width: w, barFill: v('chart-context'), lineStroke: v('chart-highlight') }) },
+        { name: 'Bars get the colour', blurb: 'Monthly loading is the activity: teal bars, dark grey total.', vars: {}, swatches: loadSw(v('chart-highlight'), null, v('muted-foreground-text')), render: (w) => dualBarsLine(load, { width: w, barFill: v('chart-highlight'), lineStroke: v('muted-foreground-text') }) },
+        { name: 'Same rule as the hero', blurb: 'Grey bars with a teal latest bar (as on Recipe popularity); the total is a solid dark grey line, named at its end.', vars: { '--chart-context': mix('muted-foreground', 45) }, swatches: loadSw(v('chart-context'), v('chart-highlight'), v('muted-foreground-text')), render: (w) => dualBarsLine(load, { width: w, barFill: v('chart-context'), latestFill: v('chart-highlight'), lineStroke: v('muted-foreground-text') }) },
+        { name: 'Pink running total', pink: true, rec: true, blurb: 'As 2d (grey bars, teal latest bar), with the running total in the solid pink.', vars: { '--chart-context': mix('muted-foreground', 45) }, swatches: loadSw(v('chart-context'), v('chart-highlight'), v('pink-solid')), render: (w) => dualBarsLine(load, { width: w, barFill: v('chart-context'), latestFill: v('chart-highlight'), lineStroke: v('pink-solid') }) },
       ],
       decision: { q: 'Recipe loading: which measure gets the colour?', a: 'Teal on the latest bar only, the running total in the solid pink (2e)', why: 'Keeps the one teal rule from the hero, and pink sets the total apart from the grey bars and labels. With Rose the line falls below 3:1: use 2d then.' },
     },
@@ -166,10 +166,10 @@ function sections(d) {
         'The drawer’s three summary numbers and the leaderboard keep the real download counts in every option, so the chart is free to show the shape.',
       ],
       options: [
-        { name: 'Total, as now', now: true, blurb: 'Real counts on one scale. Honest, but London’s shape is hard to see.', vars: {}, swatches: regionSw(false), render: (w) => lineChart({ ...md.chart, series: [{ name: region, values: regionSeries, color: 'accent' }, { name: 'All regions', values: allSeries, color: 'muted' }] }, { width: w, height: 240 }) },
-        { name: 'London’s share of the total', blurb: 'One line: the % of all downloads that came from London. Answers “is London gaining?”, but loses the seasonal shape.', vars: {}, swatches: regionSw(false).filter((s) => !s[0].startsWith('All')), render: (w) => lines({ x: md.chart.x, bands, yMax: 50, series: [{ name: `${region} share`, values: share, stroke: v('chart-accent'), main: true }] }, { width: w, height: 240, unit: '%' }) },
-        { name: 'Two scales', blurb: 'Each line fills the height. The shapes compare well, but the lines’ crossing points mean nothing, which is easy to misread.', vars: {}, swatches: regionSw(true), render: (w) => lines({ x: md.chart.x, bands, series: [{ name: region, values: regionSeries, stroke: v('chart-accent'), main: true }, { name: 'All regions', values: allSeries, stroke: v('chart-muted'), dashed: true }] }, { width: w, height: 240, shared: false }) },
-        { name: 'Both indexed to January', rec: true, blurb: 'January = 100 for both lines, so they share one honest scale and the shapes sit together. End labels read as “vs January”.', vars: {}, swatches: regionSw(true), render: (w) => lines({ x: md.chart.x, bands, series: [{ name: region, values: idx(regionSeries), stroke: v('chart-accent'), main: true }, { name: 'All regions', values: idx(allSeries), stroke: v('chart-muted'), dashed: true }] }, { width: w, height: 240 }) },
+        { name: 'Total, as now', now: true, blurb: 'Real counts on one scale. Honest, but London’s shape is hard to see.', vars: {}, swatches: regionSw(false), render: (w) => lineChart({ ...md.chart, series: [{ name: region, values: regionSeries, color: 'highlight' }, { name: 'All regions', values: allSeries, color: 'comparison' }] }, { width: w, height: 240 }) },
+        { name: 'London’s share of the total', blurb: 'One line: the % of all downloads that came from London. Answers “is London gaining?”, but loses the seasonal shape.', vars: {}, swatches: regionSw(false).filter((s) => !s[0].startsWith('All')), render: (w) => lines({ x: md.chart.x, bands, yMax: 50, series: [{ name: `${region} share`, values: share, stroke: v('chart-highlight'), main: true }] }, { width: w, height: 240, unit: '%' }) },
+        { name: 'Two scales', blurb: 'Each line fills the height. The shapes compare well, but the lines’ crossing points mean nothing, which is easy to misread.', vars: {}, swatches: regionSw(true), render: (w) => lines({ x: md.chart.x, bands, series: [{ name: region, values: regionSeries, stroke: v('chart-highlight'), main: true }, { name: 'All regions', values: allSeries, stroke: v('chart-comparison'), dashed: true }] }, { width: w, height: 240, shared: false }) },
+        { name: 'Both indexed to January', rec: true, blurb: 'January = 100 for both lines, so they share one honest scale and the shapes sit together. End labels read as “vs January”.', vars: {}, swatches: regionSw(true), render: (w) => lines({ x: md.chart.x, bands, series: [{ name: region, values: idx(regionSeries), stroke: v('chart-highlight'), main: true }, { name: 'All regions', values: idx(allSeries), stroke: v('chart-comparison'), dashed: true }] }, { width: w, height: 240 }) },
       ],
       decision: { q: 'Most downloaded chart: total, share, two scales or indexed?', a: 'Indexed to the first month, All regions dashed', why: 'One honest scale where both shapes are visible; the real counts stay in the summary numbers and leaderboard.' },
     },
@@ -183,8 +183,8 @@ function sections(d) {
         'The “worst pair” line under each option is the OKLab ΔE (×100) of the closest two lines. Aim for 8+ under colour-blindness and 15+ with normal vision.',
       ],
       options: [
-        { name: 'As now', now: true, blurb: 'Teal, dark teal, burgundy. Passes, but only just (15 in normal vision), and burgundy reads as text.', vars: {}, swatches: threeSw, separate: threeSep, render: three },
-        { name: 'Spread the lightness', blurb: 'Dark teal for the main line, a light teal (80%) and burgundy. Each line has its own lightness, so it holds up in greyscale too.', vars: { '--chart-accent': v('secondary'), '--chart-series-2': mix('primary', 80), '--chart-series-3': v('brand') }, swatches: threeSw, separate: threeSep, render: three },
+        { name: 'As now', now: true, blurb: 'Teal, dark teal, burgundy. Passes, but only just (15 in normal vision), and burgundy reads as text.', vars: { '--chart-series-2': v('secondary'), '--chart-series-3': v('brand') }, swatches: threeSw, separate: threeSep, render: three },
+        { name: 'Spread the lightness', blurb: 'Dark teal for the main line, a light teal (80%) and burgundy. Each line has its own lightness, so it holds up in greyscale too.', vars: { '--chart-series-1': v('secondary'), '--chart-series-2': mix('primary', 80), '--chart-series-3': v('brand') }, swatches: threeSw, separate: threeSep, render: three },
         { name: 'One focus, two greys', blurb: 'Teal for the line that matters; the others in two greys, named at their ends. Good for Trending, weak for Impact areas, where all three matter.', vars: { '--chart-series-2': v('muted-foreground-text'), '--chart-series-3': v('muted-foreground') }, swatches: threeSw, separate: threeSep, render: three },
         { name: 'Teal, pink, burgundy', pink: true, rec: true, blurb: 'Three hues instead of two teals: teal for the main line, the solid pink, and burgundy as the dark one.', vars: { '--chart-series-2': v('pink-solid'), '--chart-series-3': v('brand') }, swatches: threeSw, separate: threeSep, render: three },
       ],
@@ -199,7 +199,7 @@ function sections(d) {
         'The band is a background: it needs its label, not contrast. But at 8% it disappears on a projector.',
       ],
       options: [
-        { name: 'Quiet', now: true, blurb: 'Band as now (8% grey). Target as a dashed grey line, like a comparison.', vars: {}, swatches: refSw(v('chart-muted'), v('chart-band')), render: refs({ stroke: v('chart-muted'), width: 1.5, dash: '5 4' }) },
+        { name: 'Quiet', now: true, blurb: 'Band as now (8% grey). Target as a dashed grey line, like a comparison.', vars: {}, swatches: refSw(v('chart-comparison'), v('chart-band')), render: refs({ stroke: v('chart-comparison'), width: 1.5, dash: '5 4' }) },
         { name: 'Thin rule, firmer band', blurb: 'Target as a 1px solid dark grey rule with its label; band at 14% (--muted). Nothing dashed but the comparison.', vars: { '--chart-band': v('muted') }, swatches: refSw(v('muted-foreground-text'), v('muted')), render: refs({ stroke: v('muted-foreground-text'), width: 1 }) },
         { name: 'Dotted target, hatched band', blurb: 'A dotted target and a hatched band: both survive greyscale and a projector, but the hatching is busy behind a line.', vars: { '--chart-band-line': mix('muted-foreground', 22) }, swatches: refSw(v('muted-foreground'), mix('muted-foreground', 22)), render: refs({ stroke: v('muted-foreground'), width: 2, dash: '1 4', hatch: 'e3' }) },
         { name: 'Pale pink band', pink: true, rec: true, blurb: 'The winter band in the pale pink, with the thin target rule from 5b. A little warmth behind the data, still a background.', vars: { '--chart-band': v('pink') }, swatches: refSw(v('muted-foreground-text'), v('pink')), render: refs({ stroke: v('muted-foreground-text'), width: 1 }) },
@@ -233,10 +233,10 @@ function sections(d) {
         'The top terms are already the biggest words, so colouring them repeats what size says.',
       ],
       options: [
-        { name: 'As the spec says', now: 'Spec default', blurb: 'Top 3 in teal, no-result terms in orange, the rest in text colour.', vars: { '--cloud-nores': v('status-warning') }, swatches: cloudSw(v('primary'), v('foreground')), render: () => wordCloud(cloud.terms, (t, i) => ({ color: t.noResults ? v('cloud-nores') : i < topIdx ? v('primary') : v('foreground') })) },
-        { name: 'Size only, no results marked', rec: true, blurb: 'Every term in text colour; no-result terms in warning text with a dashed underline. Colour means one thing: “found nothing”.', vars: { '--cloud-nores': v('status-warning-text') }, swatches: cloudSw(v('foreground'), v('foreground')), render: () => wordCloud(cloud.terms, (t) => ({ color: t.noResults ? v('cloud-nores') : v('foreground'), cls: t.noResults ? 'is-nores' : '' })) },
-        { name: 'Burgundy top terms', blurb: 'Top 3 in burgundy (the answer colour), the rest in muted grey so burgundy stands out; no-result terms marked as option 2.', vars: { '--cloud-nores': v('status-warning-text') }, swatches: cloudSw(v('brand'), v('muted-foreground-text')), render: () => wordCloud(cloud.terms, (t, i) => ({ color: t.noResults ? v('cloud-nores') : i < topIdx ? v('brand') : v('muted-foreground-text'), cls: t.noResults ? 'is-nores' : '' })) },
-        { name: 'Pink top terms', pink: true, blurb: 'Top 3 in the solid pink, the rest in text colour, no-result terms marked as 7b. Pink only means “most searched”.', vars: { '--cloud-nores': v('status-warning-text') }, swatches: cloudSw(v('pink-solid'), v('foreground')), render: () => wordCloud(cloud.terms, (t, i) => ({ color: t.noResults ? v('cloud-nores') : i < topIdx ? v('pink-solid') : v('foreground'), cls: t.noResults ? 'is-nores' : '' })) },
+        { name: 'As the spec says', now: 'Spec default', blurb: 'Top 3 in teal, no-result terms in orange, the rest in text colour.', vars: { '--chart-no-results': v('status-warning') }, swatches: cloudSw(v('primary'), v('foreground')), render: () => wordCloud(cloud.terms, (t, i) => ({ color: t.noResults ? v('chart-no-results') : i < topIdx ? v('primary') : v('foreground') })) },
+        { name: 'Size only, no results marked', rec: true, blurb: 'Every term in text colour; no-result terms in warning text with a dashed underline. Colour means one thing: “found nothing”.', vars: { '--chart-no-results': v('status-warning-text') }, swatches: cloudSw(v('foreground'), v('foreground')), render: () => wordCloud(cloud.terms, (t) => ({ color: t.noResults ? v('chart-no-results') : v('foreground'), cls: t.noResults ? 'is-nores' : '' })) },
+        { name: 'Burgundy top terms', blurb: 'Top 3 in burgundy (the answer colour), the rest in muted grey so burgundy stands out; no-result terms marked as option 2.', vars: { '--chart-no-results': v('status-warning-text') }, swatches: cloudSw(v('brand'), v('muted-foreground-text')), render: () => wordCloud(cloud.terms, (t, i) => ({ color: t.noResults ? v('chart-no-results') : i < topIdx ? v('brand') : v('muted-foreground-text'), cls: t.noResults ? 'is-nores' : '' })) },
+        { name: 'Pink top terms', pink: true, blurb: 'Top 3 in the solid pink, the rest in text colour, no-result terms marked as 7b. Pink only means “most searched”.', vars: { '--chart-no-results': v('status-warning-text') }, swatches: cloudSw(v('pink-solid'), v('foreground')), render: () => wordCloud(cloud.terms, (t, i) => ({ color: t.noResults ? v('chart-no-results') : i < topIdx ? v('pink-solid') : v('foreground'), cls: t.noResults ? 'is-nores' : '' })) },
       ],
       decision: { q: 'Word cloud: colour for top terms and no results, or no results only?', a: 'No results only, in warning text with a dashed underline', why: 'Size already ranks the terms; one colour with one meaning is quicker to read and passes contrast.' },
     },
@@ -262,16 +262,16 @@ function sections(d) {
   // Round 1 picks (designer, 8 Dec 2026): section index, option index, and any change
   const PICKED = [[0, 0], [1, 4], [2, 3], [3, 3], [4, 0], [5, 3], [6, 1], [7, 1]];
   secs.forEach((sec) => sec.options.forEach((o) => { o.rec = false; }));
-  PICKED.forEach(([si, oi]) => { secs[si].options[oi].picked = true; });
+  PICKED.forEach(([si, oi]) => { secs[si].options[oi].picked = true; secs[si].decided = DECIDED[si][1]; });
   const base = (si, oi, extra) => ({ ...secs[si].options[PICKED[si][1]], now: false, pink: false, picked: false, letter: `${si + 1}${'abcdef'[oi]}`, ...extra });
   const picks = [
     base(0, 0, { name: 'Latest bar on grey', blurb: 'As now: pale grey bars (24%), the teal latest bar, last year dashed.' }),
-    base(1, 4, { name: 'Running total in pink', blurb: 'Bars in the subtle grey of 2b (24%), the latest bar teal, the running total in the solid pink.', vars: {}, swatches: loadSw(v('chart-neutral'), v('chart-accent'), v('pink-solid')), render: (w) => dualBarsLine(load, { width: w, barFill: v('chart-neutral'), latestFill: v('chart-accent'), lineStroke: v('pink-solid') }) }),
+    base(1, 4, { name: 'Running total in pink', blurb: 'Bars in the subtle grey of 2b (24%), the latest bar teal, the running total in the solid pink.', vars: {}, swatches: loadSw(v('chart-context'), v('chart-highlight'), v('pink-solid')), render: (w) => dualBarsLine(load, { width: w, barFill: v('chart-context'), latestFill: v('chart-highlight'), lineStroke: v('pink-solid') }) }),
     base(2, 3, { name: 'Indexed to January', blurb: 'London in teal, All regions in grey with the finer dash: shorter, more of them, square ends.' }),
     base(3, 3, { name: 'Teal, pink, burgundy', blurb: 'Three hues, each line named at its end.' }),
     base(4, 0, { name: 'Quiet band, fine dashed target', blurb: 'The band as now (8% grey); the target and All regions in the finer dash.' }),
     base(5, 3, { name: 'Teal and pink, top 5 + Other', blurb: 'Dark teal, pale teal, solid pink, pale pink, burgundy, grey Other.' }),
-    base(6, 1, { name: 'Size only, no results in pink', blurb: 'Every term in text colour. No-result terms are faded (the solid pink at 80%, the lightest that still passes AA) over a fine dashed underline in the full pink: a gap where a recipe should be.', vars: { '--cloud-nores': mix('pink-solid', 80), '--cloud-nores-line': v('pink-solid') }, swatches: cloudSw(v('foreground'), v('foreground')), render: () => wordCloud(cloud.terms, (t) => ({ color: t.noResults ? v('cloud-nores') : v('foreground'), cls: t.noResults ? 'is-nores' : '' })) }),
+    base(6, 1, { name: 'Size only, no results in pink', blurb: 'Every term in text colour. No-result terms are faded (the solid pink at 80%, the lightest that still passes AA) over a fine dashed underline in the full pink: a gap where a recipe should be.', vars: { '--chart-no-results': mix('pink-solid', 80), '--chart-no-results-line': v('pink-solid') }, swatches: cloudSw(v('foreground'), v('foreground')), render: () => wordCloud(cloud.terms, (t) => ({ color: t.noResults ? v('chart-no-results') : v('foreground'), cls: t.noResults ? 'is-nores' : '' })) }),
     base(7, 1, { name: 'Meaning only', blurb: 'Green and red only where up is good or bad, red for Fail, warning for missing; pale teal row with a teal edge.' }),
   ];
   return { secs, picks };
@@ -420,6 +420,7 @@ function renderSection(sec, n) {
       <div class="sp-section-head">
         <h2 class="sp-title" id="${sec.id}-t"><span class="sp-num">${n}</span> ${esc(sec.title)}</h2>
         ${sec.where ? `<div class="sp-list"><h4>Where</h4><p class="cl-where">${esc(sec.where)}</p><h4>Question</h4><p class="cl-q">${esc(sec.question)}</p></div>` : ''}
+        ${sec.decided ? `<div class="sp-list sp-decided"><h4>Decided</h4><p>${esc(sec.decided)}</p></div>` : ''}
         ${sec.notes.length ? `<div class="sp-list"><h4>What to look at</h4><ul>${sec.notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
       </div>
       <div class="opts opts-${sec.options.length}">
@@ -440,40 +441,38 @@ function renderSection(sec, n) {
 
 function renderPicks(sec) {
   const html = renderSection(sec, '✓');
-  return html.replace('<div class="sp-section-head">', `<div class="sp-section-head"><p class="picks-lede">The designer’s picks from the sections below, with the changes asked for: the 2b grey on 2e, a finer dash on 3d and 5a, and pink for no results on 7b. The solid pink shown is Raspberry. Each option below that was picked is marked <span class="badge badge-rec">Picked</span>.</p>`);
+  return html.replace('<div class="sp-section-head">', `<div class="sp-section-head"><p class="picks-lede">The designer’s picks from the sections below, with the changes asked for: the 2b grey on 2e, a finer dash on 3d and 5a, and pink for no results on 7b. The solid pink is Raspberry. These are now the tokens in <code>styles/tokens.css</code> (spec §8.1), and the prototype uses them. Each option below that was picked is marked <span class="badge badge-rec">Picked</span>.</p>`);
 }
 
+// What round 1 decided, one line per section (also shown in each section's head).
+const DECIDED = [
+  ['1 · Latest value', '1a as now: one teal bar (--chart-highlight) on pale grey (--chart-context, 24%), last year dashed (--chart-comparison).'],
+  ['2 · Recipe loading', '2e with the 2b bars: subtle grey (--chart-context), teal latest bar, running total in the solid pink (--chart-total). Each measure on its own scale, no axis numbers.'],
+  ['3 · Most downloaded', '3d: both lines indexed to January, All regions dashed in grey (--chart-comparison), London in teal.'],
+  ['4 · Three series', '4d: teal, solid pink, burgundy (--chart-series-1/2/3), each named at its end.'],
+  ['5 · Target and band', '5a: band as now (--chart-band, 8% grey), target dashed (--chart-target).'],
+  ['6 · Category mix', '6d: top 5 + Other in dark teal, pale teal, solid pink, pale pink, burgundy, grey (--chart-cat-1…5, --chart-cat-other).'],
+  ['7 · Word cloud', '7b, in pink: every term in text colour; no-result terms faded (--chart-no-results, the solid pink at 80%) over the fine dashed underline in the full pink (--chart-no-results-line).'],
+  ['8 · Tables', '8b: green and red only where up is good or bad, red for Fail, warning for missing; pale teal row (--chart-row-highlight) with a teal edge (--chart-row-edge).'],
+  ['Dashes', 'Finer everywhere: 3 on, 2 off, square ends, 1.5px (--chart-dash, --chart-dash-width). For comparisons, the target and the word cloud’s no-result underline.'],
+  ['The solid pink', 'Raspberry (--pink-solid), because 4d and the pink running total only pass as lines with it (7.2:1). Rose was not picked.'],
+];
+
 function renderDecisions(n) {
-  const decided = [
-    ['1 · Latest value', '1a as now: one teal bar on pale grey (24%), last year dashed.'],
-    ['2 · Recipe loading', '2e with the 2b bars: subtle grey (24%), teal latest bar, running total in the solid pink. Each measure on its own scale, no axis numbers.'],
-    ['3 · Most downloaded', '3d: both lines indexed to January, All regions dashed.'],
-    ['4 · Three series', '4d: teal, solid pink, burgundy, each named at its end.'],
-    ['5 · Target and band', '5a: band as now (8% grey), target dashed.'],
-    ['6 · Category mix', '6d: top 5 + Other in dark teal, pale teal, solid pink, pale pink, burgundy, grey.'],
-    ['7 · Word cloud', '7b, in pink: every term in text colour; no-result terms faded (solid pink at 80%) over the fine dashed underline in the full pink.'],
-    ['8 · Tables', '8b: green and red only where up is good or bad, red for Fail, warning for missing; pale teal row with a teal edge.'],
-    ['Dashes', 'Finer everywhere: 3 on, 2 off, square ends, 1.5px. For comparisons, the target and the word cloud’s no-result underline.'],
-  ];
-  const open = [
-    ['Solid pink: Raspberry?', 'Assumed, because 4d and the pink running total only pass as lines with Raspberry (7.2:1). Rose stays switchable in section 0.'],
-    ['Pink for no results', 'Pink now means a second series or category elsewhere, and “found nothing” in the word cloud. The dashed underline keeps the two apart. Fine, or keep the warning colour there?'],
-  ];
   const li = ([q, a]) => `<li><h3>${esc(q)}</h3><p>${esc(a)}</p></li>`;
   return `
     <section class="sp-section" id="decisions" aria-labelledby="decisions-t">
-      <div class="sp-section-head"><h2 class="sp-title" id="decisions-t"><span class="sp-num">${n}</span> Decided in round 1</h2></div>
-      <ol class="decisions">${decided.map(li).join('')}</ol>
-      <h3 class="decisions-sub">To confirm</h3>
-      <ul class="decisions">${open.map(li).join('')}</ul>
+      <div class="sp-section-head"><h2 class="sp-title" id="decisions-t"><span class="sp-num">${n}</span> Decided in round 1</h2>
+        <p class="picks-lede">The round is closed. The tokens are in <code>styles/tokens.css</code>, their roles and rules in the spec (§8.1), and the decisions in <code>docs/decisions.md</code>.</p></div>
+      <ol class="decisions">${DECIDED.map(li).join('')}</ol>
     </section>`;
 }
 
 // ---------- 0 · The pink: candidates and the switch ----------
 
 const PINKS = [
-  { key: 'raspberry', name: 'Raspberry', token: 'pink-raspberry', use: 'Darker than teal, so it stays apart from it for colour-blind readers. Safe as a line, a bar or text.' },
-  { key: 'rose', name: 'Rose', token: 'pink-rose', use: 'Lighter than teal and closer to the pale pink. Below 3:1, so only for fills and bars with labels, not lines or text.' },
+  { key: 'raspberry', name: 'Raspberry (picked)', token: 'pink-solid', use: 'Darker than teal, so it stays apart from it for colour-blind readers. Safe as a line, a bar or text.' },
+  { key: 'rose', name: 'Rose (not picked)', token: 'pink-rose', use: 'Lighter than teal and closer to the pale pink. Below 3:1, so only for fills and bars with labels, not lines or text.' },
 ];
 
 function pinkSection() {
@@ -488,11 +487,8 @@ function pinkSection() {
         </ul></div>
         <div class="sp-list"><h4>Why two candidates</h4><ul>
           <li>A mid pink sits at the same lightness as our teal, and for protanopia the two then merge (ΔE 3–5). So the solid pink is either darker than teal or lighter</li>
-          <li>Switch between them here: every chart and check on the page redraws</li>
         </ul></div>
-      </div>
-      <div class="pink-pick" role="group" aria-label="Solid pink shown on this page">
-        ${PINKS.map((pk) => `<button type="button" class="btn btn-outline btn-sm" data-pink="${pk.key}" aria-pressed="false">Show ${pk.name}</button>`).join('')}
+        <div class="sp-list sp-decided"><h4>Decided</h4><p>Raspberry, now <code>--pink-solid</code>. Rose stays in the table below as the record.</p></div>
       </div>
       <div class="pink-family" aria-hidden="true">
         ${['brand', 'pink-solid', 'pink', 'primary', 'secondary'].map((t) => `<span class="fam" style="background: var(--${t})"><code>--${t}</code></span>`).join('')}
@@ -519,16 +515,6 @@ function fillPinkTable() {
   el.innerHTML = `<thead><tr><th>Pink</th><th>On --card</th><th>ΔE vs teal: normal · deut. · prot.</th><th>vs burgundy</th><th>vs red (--destructive)</th><th>Use</th></tr></thead><tbody>${rows}</tbody>`;
 }
 
-function setPink(key, redraw = true) {
-  const pk = PINKS.find((x) => x.key === key) ?? PINKS[0];
-  document.documentElement.style.setProperty('--pink-solid', v(pk.token));
-  document.querySelectorAll('[data-pink]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pink === pk.key)));
-  const url = new URL(location.href);
-  if (pk === PINKS[0]) url.searchParams.delete('pink'); else url.searchParams.set('pink', pk.key);
-  history.replaceState(null, '', url);
-  if (redraw) drawCharts();
-}
-
 let SECS = [];
 let PICKS = null;
 function drawCharts() {
@@ -551,8 +537,6 @@ async function start() {
   PICKS = { id: 'picks', title: 'Picked in round 1', fine: true, options: built.picks, notes: [] };
   document.querySelector('[data-toc]').innerHTML = ['<a class="btn btn-outline btn-sm" href="#picks">Picked</a>', '<a class="btn btn-outline btn-sm" href="#pink">0 · The pink</a>', ...SECS.map((s, i) => `<a class="btn btn-outline btn-sm" href="#${s.id}">${i + 1} · ${esc(s.title)}</a>`), `<a class="btn btn-outline btn-sm" href="#decisions">${SECS.length + 1} · Decided</a>`].join('');
   document.querySelector('[data-sections]').innerHTML = renderPicks(PICKS) + pinkSection() + SECS.map((s, i) => renderSection(s, i + 1)).join('') + renderDecisions(SECS.length + 1);
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-pink]'); if (b) setPink(b.dataset.pink); });
-  setPink(new URLSearchParams(location.search).get('pink'), false);
   await document.fonts.ready;
   drawCharts();
   wireTooltips();

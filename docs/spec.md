@@ -133,9 +133,10 @@ Rules:
   - **Recipe loading:** monthly bars, plus a line for the running total on its own scale.
   - **Search findings:** a word cloud.
     - Word size scales with the number of searches.
-    - The top 3 terms use the accent colour; terms with no results use the warning colour.
+    - Every term is in the text colour; size alone says which were searched most.
+    - Terms with no results are faded (`--chart-no-results`, the solid pink at 80%) with a fine dashed underline in the full pink (`--chart-no-results-line`), so the gap reads at a glance. The legend says so (section 8.1).
     - Hovering a word shows a tooltip such as "vegan brunch · 1,420 searches · +12%".
-  - **Recipe popularity:** monthly bars, with the last month highlighted, and a dashed line for the same period last year.
+  - **Recipe popularity:** monthly bars in `--chart-context`, with the last month in `--chart-highlight`, and a fine dashed line in `--chart-comparison` for the same period last year.
 - **Hover on a bar or point:** shows a tooltip with the value.
 
 ### 5.3 Insight card
@@ -193,18 +194,21 @@ From `drawers[<id>]`, top to bottom:
    - **Rule, for every drawer: Showing never repeats the drawer's subject.** The title already names it (the recipe, term or expert), so a subject tag would say the same thing twice. This holds for a recipe chosen from the leaderboard too. Scope notes that aren't the subject (e.g. "Complete recipes", "vs previous 90 days") can stay.
 3. **Summary numbers:** three numbers (`kpis`), each with an optional note, in Lora and **`--brand`** (burgundy). Notes starting with + are green and notes starting with − are red. The numbers stay top-aligned in a row whether or not a number has a note.
 4. **Chart:** title, legend and chart (`chart`), sitting **straight on the drawer background, with no card or border around it**. There's **no Week/Month/Quarter switch.**
-   - **Most downloaded: the selected region versus all regions.** Two lines only: the page's region (e.g. "London", `--primary` teal, the stronger line) and **"All regions"**, the total (solid grey, `--chart-muted`). No average line, and the recipe name isn't in the legend (the title names it). Both lines are **labelled directly at their last point** (name over value). The winter season band stays. **If the page region is "All regions"**, the chart shows the single total line, in teal.
+   - **Most downloaded: the selected region versus all regions.** Two lines only: the page's region (e.g. "London", `--chart-highlight` teal, the stronger line, its end label in bold) and **"All regions"**, the total (dashed grey, `--chart-comparison`). No average line, and the recipe name isn't in the legend (the title names it).
+     - **Both lines are indexed to January (= 100)**, so a region and the much bigger total share one honest scale and you compare their shape. A note under the chart title says so (`chart.index.note`).
+     - Both lines are **labelled directly at their last point**: name over the change since January (e.g. "+38%").
+     - Tooltips and the text alternative keep the real downloads (e.g. "London 69 downloads (+38% since Jan)"). The winter season band stays. **If the page region is "All regions"**, the chart shows the single total line, solid, in teal and not indexed.
    - **Exception: Category mix** has a **Bar | Donut** switch in the top-right of the chart. It opens on Bar.
-     - Bar shows the 11 categories as stacked bars per month.
+     - Bar shows the top 5 categories plus Other as stacked bars per month (section 8.1).
      - Donut shows the share of the library, with "250 complete recipes" in the centre and a list of all 11 categories with their share and count beside it.
      - Hovering a slice shows a tooltip. Only the chart changes.
 5. **Divider**, then the **table**.
    - **Most downloaded: a leaderboard** replaces the monthly table. "Top 10 recipes in <region>" (`leaderboard.title`), ranked, with columns **#** (#1…#10), **Recipe** (a 32 px image thumbnail, `--thumb-size`, then the name), **Downloads**, **Change**, **Views** and **View → download**, from `recipes`. #1 is Smoky bean chilli with 410 downloads, the same as the card.
-     - The **recipe showing is highlighted** (`--accent` row, bold).
+     - The **recipe showing is highlighted**: `--chart-row-highlight` row with a 3 px `--chart-row-edge` teal edge on the left, bold.
      - **Every row is clickable**, and the recipe name in it is a link, so it works from the keyboard (Tab, then Enter). The row darkens on hover or focus.
      - Choosing a row **loads that recipe into the same drawer**: title, image, summary numbers, chart and highlighted row all update, the drawer scrolls back to the top and focus moves to the title. The URL becomes `#/recipe-popularity/most-downloaded/<recipe-slug>` (section 2). The browser back button returns to the previous recipe.
      - Each recipe in `recipes` has its rank, the leaderboard numbers, its three `kpis` and its monthly `series` (`region` and `all`). The page's region is sample data: every region shows the London numbers.
-   - **Other drawers:** `table`, with `highlightRow` highlighted. Values starting with + are green and values starting with − are red; "Fail", "Missing data" and "No results" use the warning colour.
+   - **Other drawers:** `table`, with `highlightRow` highlighted. Values starting with + are green and values starting with − are red, but only where up is good or bad. "Fail" is red (`--destructive`); "Missing data" and "No results" use the warning text colour. The highlighted row uses `--chart-row-highlight` with a teal edge.
 6. **Footer:** `footnote` (or the default "Counts complete recipes only · Data complete 87%") and an **Export CSV** button.
    - Export CSV really downloads the table as a CSV (the leaderboard, on Most downloaded). This is cheap to build and makes the demo feel real.
 
@@ -272,19 +276,47 @@ All copy and numbers are in `data/dashboard.json`. The table below is a summary 
   - `--status-warning-text` (#985d21): warning text, e.g. no-result terms, "Fail" in tables
 
   **Prototype only:** they aren't proposed for the cookbook's design system. Use them **only for small text and chart labels**. Fills, borders, icons, chart marks and big numbers keep the cookbook values. `--destructive` already passes and has no variant. Tags on insight cards are pink with `--brand` text (section 5.3).
-- **Chart colour roles used in the data, mapped to tokens:**
-  - `accent` → `--primary` (teal): the highlighted series
-  - `neutral` → `--chart-neutral`: grey bars, a shade up from `--muted` (`--muted-foreground` mixed 24% into `--card`)
-  - `muted` → `--muted-foreground`: comparison and dashed lines
-  - `warning` → `--status-warning`: no results, worse-than-average
-  - `series-2` → `--secondary` (dark teal), `series-3` → `--brand` (burgundy): extra lines
-  - Chart labels and axis text use `--muted-foreground-text`; the latest-value callout uses `--primary-text`
-  - Deltas: `+` uses `--status-success-text`, `−` uses `--destructive`
-  - For Category mix, use an 11-step scale: teal shades (mixes of `--primary` and `--secondary` with `--card`), then greys, darkest to lightest. Don't add new hues.
+- **Chart colours:** charts use only the `--chart-*` tokens in section 8.1, never a raw value or a design-system token directly. Chart roles in the data (`color`) name a token: `highlight` → `--chart-highlight`, `context` → `--chart-context`, `comparison` → `--chart-comparison`, `series-2` → `--chart-series-2`, and so on.
 - **Chart treatment (Editorial):** wide bars with rounded tops, no grid or y axis; direct labels for the peak, the low and the latest value, and the comparison line's latest value. Every chart keeps its tooltip and text alternative (section 9).
 - **Icons:** in the sidebar nav (section 4), on the page title, on the "Needs action" heading, and in the insight cards' slot when a card has no image (section 5.3). Never in front of a title, and not on chart titles or action cards.
 - **Images:** recipe photos are in `assets/recipes/<recipe-slug>.jpg` and the expert avatar in `assets/experts/`, set by `photo` in the data (on cards and on each leaderboard recipe). They're decorative (`alt=""`), as the name is always beside them. A recipe with no `photo` shows a pale placeholder. Sizes: 48 px beside the card answer, 64 px in the desktop drawer header, 48 px (32 px scrolled) in the mobile header, and 32 px thumbnails in the leaderboard. The same photo stands for the same recipe everywhere.
 - **Prototype panel:** uses its own neutral `--proto-*` tokens and the system font, so it never reads as part of the cookbook (section 5.6).
+
+### 8.1 Chart colour roles
+
+Decided in the chart colour round (8 Dec 2026, recorded in `charts.html` and `docs/decisions.md`). Every token is built from the design-system tokens in `styles/tokens.css`, plus one prototype addition: **`--pink-solid`** (#93355c, "Raspberry"), a solid pink in the same hue as `--brand` and `--pink`, kept away from `--destructive` so it never reads as "bad". Contrast is against `--card` (white). Marks need 3:1 (WCAG 1.4.11) unless they are context and labelled; text needs 4.5:1.
+
+| Token | Built from | On `--card` | What it's for |
+|---|---|---|---|
+| `--chart-highlight` | `--primary` | 4.2:1 | The one thing to look at: the latest bar, the selected region, the main line. Teal means "latest" or "selected", nothing else. |
+| `--chart-context` | `--muted-foreground` 24% into `--card` | 1.3:1 | Bars behind the highlight. Context only; the values are labelled or in the tooltip. |
+| `--chart-comparison` | `--muted-foreground` | 3.5:1 | Comparison lines, always dashed: last year, All regions, an average. |
+| `--chart-target` | `--muted-foreground` | 3.5:1 | Target lines, dashed and labelled. |
+| `--chart-band` | `--muted-foreground` 8% into `--card` | 1.1:1 | Shaded bands behind a line, e.g. the winter season. Labelled. |
+| `--chart-series-1` | `--primary` | 4.2:1 | First line when a chart has several series. |
+| `--chart-series-2` | `--pink-solid` | 7.2:1 | Second series. |
+| `--chart-series-3` | `--brand` | 17.2:1 | Third series. |
+| `--chart-total` | `--chart-series-2` | 7.2:1 | A running total over bars (Recipe loading), on its own scale. |
+| `--chart-cat-1` … `--chart-cat-5` | `--secondary`, `--primary` 15%, `--pink-solid`, `--pink`, `--brand` | 8.0, 1.2, 7.2, 1.3, 17.2:1 | Category mix: the top 5 categories, alternating dark and pale so neighbours always differ in lightness. The pale ones are labelled. |
+| `--chart-cat-other` | `--muted-foreground` 60% into `--card` | 2.0:1 | Category mix: Other. Labelled. |
+| `--chart-no-results` | `--pink-solid` 80% into `--card` | 4.6:1 | Word cloud: terms with no results (faded; the lightest that still passes AA for text). |
+| `--chart-no-results-line` | `--pink-solid` | 7.2:1 | Word cloud: the dashed underline under those terms. |
+| `--chart-row-highlight` | `--accent` | 1.1:1 | Table and leaderboard: the row showing. Background only. |
+| `--chart-row-edge` | `--primary` | 4.2:1 | Table and leaderboard: the 3 px edge on the highlighted row, so it doesn't rely on the pale fill. |
+| `--chart-warning` | `--status-warning` | 2.7:1 | Status only: worse than average. Never a series colour. |
+| `--chart-grid` | `--border` | hairline | The baseline. Decorative. |
+| `--chart-label`, `--chart-label-strong`, `--chart-label-accent` | `--muted-foreground-text`, `--foreground`, `--primary-text` | 5.3, 19.1, 5.3:1 | Chart text: ticks and labels, the strongest label, the latest-value callout. |
+| `--chart-dash`, `--chart-dash-width` | | | The dash: `3 2` (3 on, 2 off), square ends, 1.5 px. Applied with the `.chart-dash` class. |
+
+**Rules**
+
+- **Status colours only for meaning.** Green, red and warning mean good, bad and "needs a look". They are never a series or category colour. In tables, + and − are only green and red where up is good or bad; "Fail" is red; "Missing data" and "No results" use the warning text colour.
+- **One highlight.** A chart has at most one teal mark (or line): the latest or selected value. Everything else is context grey or a comparison.
+- **Direct labels over legends.** Lines are named at their last point; the latest value and comparison have callouts. A legend under the title stays for the hero, but the chart must read without it. Marks below 3:1 (context bars, bands, pale categories) are only allowed when their values are labelled or in the tooltip and text alternative.
+- **Dashes for comparisons and targets.** Last year, All regions, averages and targets are dashed with `--chart-dash` (3 on, 2 off, square ends, 1.5 px), so they read without colour. Legend keys draw the same dash. The word cloud's no-result underline uses the same rhythm.
+- **Comparing a region with the total:** index both to the first month (= 100) rather than plotting raw counts on one axis, and keep the real counts in the tooltip and text alternative (section 6.1).
+- **Many categories:** show the top 5 plus Other (`--chart-cat-1…5`, `--chart-cat-other`), in that order, never more hues. Neighbours alternate between dark and pale so they stay apart for colour-blind readers and in greyscale. The full list goes in the table or the donut's list.
+- **No new hues.** A new colour means a new token built from the design system, agreed with the designer first. Chart code uses `var(--chart-…)` only.
 
 ## 9. Accessibility (minimum)
 

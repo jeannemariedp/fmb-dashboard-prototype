@@ -1,22 +1,31 @@
 // Monthly lines with optional shaded bands, as hand-written SVG.
 // Editorial treatment: no grid or y axis; direct labels for the low and
 // the latest value of the first series, and the latest of the comparison.
-// Colours come from CSS custom properties.
+// Colours come from the chart tokens (spec §8.1).
+//
+// chart.index: with two or more series, every line is indexed to its first
+// month (= 100), so a small region and the much bigger total share one honest
+// scale. End labels then show the change since the first month, and the
+// tooltip and text alternative keep the real counts. Copy: index.change,
+// index.tip, index.tipFirst ({name}, {value}, {change}, {first}).
 
 const fmt = (n) => n.toLocaleString('en-GB');
 const escAttr = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-const ROLE = {
-  accent: 'var(--chart-accent)',
-  neutral: 'var(--chart-neutral)',
-  muted: 'var(--chart-muted)',
-  warning: 'var(--chart-warning)',
-  'series-2': 'var(--chart-series-2)',
-  'series-3': 'var(--chart-series-3)',
-};
+// A colour role from the data (highlight, context, comparison, series-2, …)
+// is its chart token: always var(--chart-<role>), never a raw value (spec §8.1).
+const role = (r, fallback = 'comparison') => `var(--chart-${r || fallback})`;
+const fill = (text, values) => String(text).replace(/\{(\w+)\}/g, (m, k) => values[k] ?? m);
+const signed = (d) => `${d > 0 ? '+' : d < 0 ? '−' : ''}${Math.abs(d)}%`;
 
 export function lineChart(chart, { width = 700, height = 240 } = {}) {
-  const { x, series, bands = [] } = chart;
+  const { x, bands = [] } = chart;
+  const indexed = Boolean(chart.index) && chart.series.length > 1;
+  const series = indexed
+    ? chart.series.map((s) => ({ ...s, raw: s.values, values: s.values.map((v) => (v / s.values[0]) * 100) }))
+    : chart.series.map((s) => ({ ...s, raw: s.values }));
+  // Change since the first month, e.g. "+38%"
+  const change = (s, i) => signed(Math.round((s.raw[i] / s.raw[0]) * 100 - 100));
   const narrow = width < 560;
   // labels: 'end' names every line at its last point (name over value), and drops the low label
   const endLabels = chart.labels === 'end';
@@ -26,7 +35,7 @@ export function lineChart(chart, { width = 700, height = 240 } = {}) {
   const padB = 28;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
-  const max = chart.yMax ?? Math.max(...series.flatMap((s) => s.values));
+  const max = (!indexed && chart.yMax) || Math.max(...series.flatMap((s) => s.values));
   const step = plotW / (x.length - 1);
   const xOf = (i) => padL + step * i;
   const yOf = (v) => padT + plotH - (v / max) * plotH;
@@ -51,10 +60,10 @@ export function lineChart(chart, { width = 700, height = 240 } = {}) {
 
   // Lines, comparison first so the main series sits on top
   [...series].reverse().forEach((s) => {
-    const stroke = ROLE[s.color] || ROLE.muted;
+    const stroke = role(s.color);
     const pts = s.values.map((v, i) => `${xOf(i)},${yOf(v)}`).join(' ');
     const main = s === series[0];
-    out.push(`<polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="${main ? 2.5 : 2}" ${s.dashed ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`);
+    out.push(`<polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="${main ? 2.5 : 2}" ${s.dashed ? 'class="chart-dash"' : ''} stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`);
     out.push(`<circle cx="${xOf(last)}" cy="${yOf(s.values[last])}" r="${main ? 4 : 3}" fill="${stroke}" pointer-events="none"/>`);
   });
 
@@ -73,7 +82,7 @@ export function lineChart(chart, { width = 700, height = 240 } = {}) {
     series.forEach((s, k) => {
       const tx = xOf(last) + 10;
       out.push(`<text x="${tx}" y="${ys[k] - 3}" class="chart-direct${k === 0 ? ' is-name-strong' : ''}">${escAttr(s.name)}</text>`);
-      out.push(`<text x="${tx}" y="${ys[k] + 13}" class="chart-direct${k === 0 ? ' is-strong' : ''}">${fmt(s.values[last])}</text>`);
+      out.push(`<text x="${tx}" y="${ys[k] + 13}" class="chart-direct${k === 0 ? ' is-strong' : ''}">${indexed ? change(s, last) : fmt(s.values[last])}</text>`);
     });
   }
   if (!endLabels) out.push(`<text x="${xOf(last) + 10}" y="${yOf(lv) + 5}" class="chart-direct is-strong">${fmt(lv)}</text>`);
@@ -87,10 +96,14 @@ export function lineChart(chart, { width = 700, height = 240 } = {}) {
 
   // Hit areas, one per month, for the tooltip
   x.forEach((m, i) => {
-    const tip = `${m} · ${series.map((s) => `${s.name} ${fmt(s.values[i])}`).join(' · ')}`;
+    const each = (s) => (indexed
+      ? fill(i === 0 ? chart.index.tipFirst : chart.index.tip, { name: s.name, value: fmt(s.raw[i]), change: change(s, i), first: x[0] })
+      : `${s.name} ${fmt(s.values[i])}`);
+    const tip = `${m} · ${series.map(each).join(' · ')}`;
     out.push(`<rect x="${xOf(i) - step / 2}" y="${padT}" width="${step}" height="${plotH}" fill="transparent" class="chart-hit" data-tip="${escAttr(tip)}"/>`);
   });
 
-  const summary = `${first.name} by month, ${x[0]} to ${x[last]}: lowest ${fmt(Math.min(...first.values))} in ${x[low]}, latest ${fmt(lv)} in ${x[last]}${comp ? `; ${comp.name.toLowerCase()} ${fmt(comp.values[last])}` : ''}.`;
+  const since = (s) => `${s.name} ${fill(chart.index?.change, { change: change(s, last), first: x[0] })} (${fmt(s.raw[0])} to ${fmt(s.raw[last])})`;
+  const summary = indexed ? `${series.map(since).join('; ')}.` : `${first.name} by month, ${x[0]} to ${x[last]}: lowest ${fmt(Math.min(...first.values))} in ${x[low]}, latest ${fmt(lv)} in ${x[last]}${comp ? `; ${comp.name.toLowerCase()} ${fmt(comp.values[last])}` : ''}.`;
   return `<svg class="chart chart-line" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escAttr(summary)}">${out.join('')}</svg>`;
 }

@@ -116,7 +116,8 @@ p { margin: 0; }
 .table thead th { font-weight: 700; font-size: var(--text-xs); color: var(--muted-foreground-text); }
 .table tbody th { font-weight: 400; }
 .table tbody tr:last-child > * { border-bottom: 0; }
-.table .is-highlight > * { background: var(--accent); font-weight: 700; }
+.table .is-highlight > * { background: var(--chart-row-highlight); font-weight: 700; }
+.table .is-highlight > :first-child { box-shadow: inset 3px 0 0 var(--chart-row-edge); } /* an edge, so the row shows without colour */
 .table .is-up { color: var(--status-success-text); }
 .table .is-down { color: var(--destructive); }
 .table .is-warning { color: var(--status-warning-text); }

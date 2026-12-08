@@ -68,10 +68,11 @@
 .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); font-size: var(--text-sm); color: var(--muted-foreground-text); }
 .legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
 .key { display: inline-block; width: 12px; height: 12px; border-radius: var(--radius-sm); }
-.key-neutral { background: var(--chart-neutral); }
-.key-accent { background: var(--chart-accent); }
-.key-dashed { height: 0; width: 18px; border-top: 2px dashed var(--chart-muted); border-radius: 0; }
-.key-line { height: 0; width: 18px; border-top: 2px solid var(--chart-muted); border-radius: 0; }
+.key-context { background: var(--chart-context); }
+.key-highlight { background: var(--chart-highlight); }
+/* The comparison dash, drawn as a stripe so the key matches --chart-dash (3 on, 2 off) */
+.key-dashed { height: var(--chart-dash-width); width: 18px; border-radius: 0; background: repeating-linear-gradient(90deg, var(--chart-comparison) 0 3px, transparent 3px 5px); }
+.key-line { height: 0; width: 18px; border-top: 2px solid var(--chart-comparison); border-radius: 0; }
 
 .chart { width: 100%; height: auto; display: block; overflow: visible; }
 .chart-tick { font-size: var(--chart-text); fill: var(--chart-label); font-family: var(--font-sans); }
@@ -81,6 +82,10 @@
 .chart-direct { font-size: var(--chart-text-direct); fill: var(--chart-label); font-family: var(--font-sans); }
 .chart-direct.is-strong { fill: var(--chart-label-accent); font-weight: 700; font-size: var(--chart-text-callout); }
 .chart-bar { transition: opacity 120ms; }
+/* Comparison and target lines: short, frequent dashes with square ends (spec §8.1) */
+.chart-dash { stroke-dasharray: var(--chart-dash); stroke-width: var(--chart-dash-width); stroke-linecap: butt; }
+.chart-direct.is-name-strong { fill: var(--chart-label-strong); font-weight: 700; }
+.chart-note { margin: 0; font-size: var(--text-sm); color: var(--muted-foreground-text); }
 .chart:has(.chart-hit:hover) .chart-bar { opacity: 0.55; }
 .chart-bar:has(+ .chart-hit:hover) { opacity: 1 !important; }
 
@@ -247,11 +252,12 @@ html.is-locked { overflow: hidden; }
 .lb-link { color: inherit; text-decoration: none; border-radius: var(--radius-sm); }
 .lb-row { cursor: pointer; }
 .lb-row:hover > *, .lb-row:focus-within > * { background: var(--muted); }
-.lb-row.is-highlight > * { background: var(--accent); }
+.lb-row.is-highlight > * { background: var(--chart-row-highlight); }
+.lb-row.is-highlight > :first-child { box-shadow: inset 3px 0 0 var(--chart-row-edge); } /* an edge, so the chosen row shows without colour */
 .lb-row:hover .lb-link, .lb-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .lb-row.is-highlight .lb-rank { color: var(--foreground); }
 .kpi-figure { display: grid; gap: var(--space-1); }
-.key-line-accent { height: 0; width: 18px; border-top: 2px solid var(--chart-accent); border-radius: 0; }
+.key-line-highlight { height: 0; width: 18px; border-top: 2px solid var(--chart-highlight); border-radius: 0; }
 .key-band { background: var(--chart-band); border: 1px solid var(--border); }
 .table-scroll { overflow-x: auto; border-radius: var(--radius-sm); }
 .table-swipe, .table-scrollbar { display: none; }

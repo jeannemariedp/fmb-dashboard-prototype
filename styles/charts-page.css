@@ -53,7 +53,7 @@
 .donut-list .num { font-variant-numeric: tabular-nums; color: var(--muted-foreground-text); }
 .cloud { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: var(--space-1) var(--space-3); padding: var(--space-4) 0; line-height: 1.1; font-family: var(--font-sans); font-weight: 700; }
 .cloud-term { border-radius: var(--radius-sm); }
-.cloud-term.is-nores { text-decoration: underline dashed var(--cloud-nores-line, var(--status-warning)); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.cloud-term.is-nores { text-decoration: underline dashed var(--chart-no-results-line, var(--status-warning)); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .cloud-term:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 /* Tables */
@@ -88,12 +88,13 @@
 .opt-badges { display: inline-flex; gap: var(--space-1); }
 
 /* Round 1 picks: the finer dash (3 on, 2 off, square ends), for comparisons and the target */
-.fine-dash { --lab-dash: 3 2; }
-.fine-dash polyline[stroke-dasharray], .fine-dash line[stroke-dasharray] { stroke-dasharray: var(--lab-dash); stroke-linecap: butt; stroke-width: 1.5px; }
-.fine-dash .key-dashed { border-top: 0; height: 1.5px; background: repeating-linear-gradient(90deg, var(--chart-muted) 0 3px, transparent 3px 5px); }
+.fine-dash polyline[stroke-dasharray], .fine-dash line[stroke-dasharray] { stroke-dasharray: var(--chart-dash); stroke-linecap: butt; stroke-width: var(--chart-dash-width); }
+.fine-dash .key-dashed { border-top: 0; height: 1.5px; background: repeating-linear-gradient(90deg, var(--chart-comparison) 0 3px, transparent 3px 5px); }
 #picks .sp-section-head { grid-template-columns: minmax(0, 1fr); }
 .picks-lede { grid-column: 1 / -1; max-width: 780px; margin: 0; color: var(--muted-foreground-text); order: 2; }
 #picks .sp-title { order: 1; }
 .decisions-sub { font-size: var(--text-base); letter-spacing: 0; margin: var(--space-6) 0 var(--space-3); }
 /* The word cloud's no-result underline in the same fine dash (text-decoration can't set dash length) */
-.fine-dash .cloud-term.is-nores { text-decoration: none; padding-bottom: 4px; background: repeating-linear-gradient(90deg, var(--cloud-nores-line) 0 3px, transparent 3px 5px) left bottom / 100% 1.5px no-repeat; }
+.fine-dash .cloud-term.is-nores { text-decoration: none; padding-bottom: 4px; background: repeating-linear-gradient(90deg, var(--chart-no-results-line) 0 3px, transparent 3px 5px) left bottom / 100% 1.5px no-repeat; }
+.sp-decided { border-left: 3px solid var(--primary); padding-left: var(--space-3); }
+.sp-decided p { margin: 0; }

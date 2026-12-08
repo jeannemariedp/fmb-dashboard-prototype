@@ -4,17 +4,12 @@
 
 const fmt = (n) => n.toLocaleString('en-GB');
 
-const ROLE = {
-  accent: 'var(--chart-accent)',
-  neutral: 'var(--chart-neutral)',
-  muted: 'var(--chart-muted)',
-  warning: 'var(--chart-warning)',
-  'series-2': 'var(--chart-series-2)',
-  'series-3': 'var(--chart-series-3)',
-};
+// A colour role from the data (highlight, context, comparison, series-2, …)
+// is its chart token: always var(--chart-<role>), never a raw value (spec §8.1).
+const role = (r, fallback = 'comparison') => `var(--chart-${r || fallback})`;
 
 const TREATMENTS = {
-  editorial: { h: 260, barShare: 0.7, radius: 6, grid: false, yAxis: 'none', neutral: 'var(--chart-neutral)', lineWidth: 2, labels: 'story' },
+  editorial: { h: 260, barShare: 0.7, radius: 6, grid: false, yAxis: 'none', lineWidth: 2, labels: 'story' },
 };
 
 function niceMax(v) {
@@ -65,7 +60,7 @@ export function barsLine(chart, { treatment = 'editorial', width = 960, unit = '
   // Bars, with a full-height hit area per month for the tooltip
   bars.values.forEach((v, i) => {
     const hi = bars.highlightLast && i === last;
-    const fill = hi ? ROLE.accent : t.neutral;
+    const fill = hi ? role('highlight') : role(bars.color, 'context');
     const y = yOf(v);
     const h = padT + plotH - y;
     const tip = `${x[i]} · ${fmt(v)} ${bars.name.toLowerCase()}${line ? ` · ${line.name.toLowerCase()} ${fmt(line.values[i])}` : ''}`;
@@ -80,8 +75,8 @@ export function barsLine(chart, { treatment = 'editorial', width = 960, unit = '
   // Comparison line
   if (line) {
     const pts = line.values.map((v, i) => `${cx(i)},${yOf(v)}`).join(' ');
-    const stroke = ROLE[line.color] || ROLE.muted;
-    out.push(`<polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="${t.lineWidth}" ${line.dashed ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`);
+    const stroke = role(line.color);
+    out.push(`<polyline points="${pts}" fill="none" stroke="${stroke}" stroke-width="${t.lineWidth}" ${line.dashed ? 'class="chart-dash"' : ''} stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`);
     if (t.labels !== 'none') {
       const lv = line.values[last];
       if (t.labels === 'story') {

@@ -234,8 +234,8 @@ export function legend(items) {
 
 export function heroCard(hero) {
   const c = hero.chart;
-  const items = [[c.bars.name, 'neutral']];
-  if (c.bars.highlightLast) items.push([`${c.x[c.x.length - 1]} (${UI.latest})`, 'accent']);
+  const items = [[c.bars.name, 'context']];
+  if (c.bars.highlightLast) items.push([`${c.x[c.x.length - 1]} (${UI.latest})`, 'highlight']);
   if (c.line) items.push([c.line.name, c.line.dashed ? 'dashed' : 'line']);
   return `
     <section class="chart-card">

@@ -7,13 +7,16 @@ import { icon } from '../icons.js';
 import { UI, esc, tone, legend, recipeMedia } from './components.js';
 import { lineChart } from '../charts/line.js';
 
-const WARNING_CELLS = ['Fail', 'Missing data', 'No results'];
+// Status colours carry meaning only (spec §8.1): Fail is bad (red),
+// Missing data and No results are missing (warning).
+const BAD_CELLS = ['Fail'];
+const MISSING_CELLS = ['Missing data', 'No results'];
 const MOBILE_COLUMNS = 3;
 
-const cellTone = (v) => (WARNING_CELLS.includes(v) ? 'is-warning' : tone(v));
+const cellTone = (v) => (BAD_CELLS.includes(v) ? 'is-down' : MISSING_CELLS.includes(v) ? 'is-warning' : tone(v));
 
 function chartLegend(chart) {
-  const items = chart.series.map((s) => [s.name, s.dashed ? 'dashed' : s.color === 'accent' ? 'line-accent' : 'line']);
+  const items = chart.series.map((s) => [s.name, s.dashed ? 'dashed' : s.color === 'highlight' ? 'line-highlight' : 'line']);
   chart.bands?.filter((b) => b.name).forEach((b) => items.push([b.name, 'band']));
   return legend(items);
 }
@@ -53,7 +56,8 @@ export function resolveDrawer(drawer, { region, recipe } = {}) {
     .map((s) => ({
       name: fill(s.name, { region }),
       values: current.series[s.key],
-      color: allRegions ? 'accent' : s.color,
+      color: allRegions ? 'highlight' : s.color,
+      dashed: !allRegions && s.dashed,
     }));
   return {
     ...drawer,
@@ -143,6 +147,7 @@ export function drawerContent(drawer, ctx) {
         <section class="drawer-chart" aria-labelledby="drawer-chart-title">
           <div class="chart-card-head">
             <h3 class="card-title" id="drawer-chart-title">${esc(drawer.chart.title)}</h3>
+            ${drawer.chart.index && drawer.chart.series.length > 1 ? `<p class="chart-note">${esc(drawer.chart.index.note)}</p>` : ''}
             ${chartLegend(drawer.chart)}
           </div>
           <div class="chart-slot" data-chart="drawer">${lineChart(drawer.chart)}</div>
