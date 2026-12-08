@@ -156,7 +156,7 @@ One per item in `insights`, in a single row on desktop. Kept uncluttered: no cha
 
 Data: each Recipe popularity card has `change: { percent, number }` instead of `value`, `meta` and `delta`. The four cards: Most downloaded +18% / +63 downloads; Most viewed +24% / +159 views; Most added to menus +50% / +4 menus; Top expert +11% / +123 downloads.
 
-**The earlier card is retired for the build.** It was rendered from `value`, `meta` and `delta` (label, subject, big number with the # / % switch on its baseline, meta line and delta, then tag and text button, with the image or icon in a 36 px top-right slot). The prototype's other dashboards still show it, and their data in `dashboard.json` still has those fields, but don't build it: every dashboard's cards are answer cards, as above.
+**The earlier card is retired for the build.** It was rendered from `value`, `meta` and `delta` (label, subject, big number with the # / % switch on its baseline, meta line and delta, then tag and text button, with the image or icon in a 36 px top-right slot). The prototype's other dashboards still show it, and their data in `dashboard.json` still has those fields, but don't build it: every dashboard's cards are answer cards, as above (see section 14.1).
 
 ### 5.4 Needs action (Operational view only)
 - **Section heading:** a burgundy lightning bolt (`bolt`) followed by "Needs action". The bolt reads as a prompt to act rather than a warning. This is the only icon in the section.
@@ -400,3 +400,87 @@ These go onto a separate FigJam page, "Prototype v1 · screenshots". Re-run the 
 - [ ] No console errors; keyboard-only run-through passes
 - [ ] Screenshot script runs and produces the full set, with the Prototype panel hidden except in its own shot
 - [ ] Published to GitHub Pages and the link works
+
+## 14. Building the other dashboards
+
+Recipe popularity is built and is the reference. This section turns the wireframes for **Recipe loading** and **Search findings** (and the two unbuilt Recipe popularity drawers) into code with the component library.
+
+**Sources, in order of authority:** the prototype › `components.html` › this section › FigJam wireframes (lanes 3 and 4, 8 Dec 2026). The wireframes are low-fi: take content from them, never sizes or colours.
+
+**One recipe for every insight:** data in `dashboard.json` › insight card › drawer (header, summary numbers, chart, table) › the mobile modal follows from the drawer with no extra work.
+
+### 14.1 Fix the components first
+
+The library covers Recipe popularity only. Five gaps to close before any screen is built. Add each one to `components.html` with its states.
+
+| # | Component | Change | Why |
+|---|---|---|---|
+| 1 | **Insight card** | Add the **metric variant**: the number is the answer (`72%`, `38%`, `7`), same position and style as the name. Media slot falls back to the card's **icon** in the pale burgundy circle when there's no photo or avatar. Retire the earlier card (`value`, `meta`, big number on the baseline): every dashboard uses the answer card. | 5 of the 8 new cards have no recipe or person |
+| 2 | **Drawer header** | Show the **icon** (white, in an `--on-brand-soft` circle at the media size) when `drawer.image` isn't set. Same on mobile and when shrunk. | Terms, categories and campaigns have no photo |
+| 3 | **Leaderboard** | Make it generic: `items` with `slug`, `name`, `media: photo \| avatar \| none`, `rank` and the columns. Rows load the item into the same drawer at `#/<dashboard>/<insight>/<slug>`, as Most downloaded does. | Used for recipes, experts, terms and impact areas |
+| 4 | **Table: row action** | Optional `rowAction` on a plain table: the whole row is a link with a › at the end, and the row action appears on hover and focus, as on Needs action rows. A toast in the prototype ("Would open the recipe editor"). | BNF is a fix list |
+| 5 | **Charts** | Move the five draft charts from `src/charts/lab.js` into their own modules, built like `line.js` (tokens only, tooltips, text alternative): `bars-total.js` (`dualBarsLine`), `lines.js` (several series, optional dashed target), `stacked.js`, `donut.js` (with the list), `wordcloud.js`. Remove the Draft flags. | All five are drawn but not production code |
+
+### 14.2 Screen map
+
+**Card** = label › answer (variant, media). **Table**: **L** = leaderboard (rows load into the drawer), **T** = plain table, **T→** = plain table with a row action.
+
+#### Recipe loading (filters: Date)
+
+Hero: **bars with a running total** (`bars-total.js`), loaded per month in `--chart-context`, latest in `--chart-highlight`, total in `--chart-total` on its own scale.
+
+| Insight | Card | Drawer title | Chart | Table |
+|---|---|---|---|---|
+| category-mix | Largest category › **Mains** (name, icon) | Category mix | `stacked.js`, top 5 + Other; Bar \| Donut switch (`donut.js`) | **T**: all 11 categories |
+| bnf | Within BNF margins › **72%** (metric, icon) | BNF · recipes within margins | `line.js`, one series | **T→**: recipes, Fail first; opens the recipe |
+| plant-based | Plant-based (vegan) › **38%** (metric, icon) + "Target to confirm" | Plant-based · share against target | `lines.js` with target | **T**: by category, furthest from target highlighted |
+| impact-areas | Most tagged impact area › **Gut health** (name, icon) | {area} · tagged recipes | `lines.js`, 3 series | **L**: impact areas |
+| beans-is-how | Beans is How recipes › **7** (metric, icon) | Beans is How · campaign recipes | `bars-line.js`, latest teal, campaign marker | **L**: campaign recipes, with photos |
+
+Needs action: Incomplete recipes, No expert (as built).
+
+#### Search findings (filters: Region, Date)
+
+Hero: **word cloud** (`wordcloud.js`); mobile keeps the top 12, no-result terms always included.
+
+| Insight | Card | Drawer title | Chart | Table |
+|---|---|---|---|---|
+| top-converting | Top converting search › **vegan brunch** (name, search icon) | {term} · search conversion | `lines.js`: term vs All terms (dashed) | **L**: top 10 converting terms |
+| worst-converting | Worst converting search › **soup** | {term} · search conversion | as above | **L**: weakest 10 terms (selected row teal, not red) |
+| trending | Trending search › **traybake** | {term} · trending | `lines.js`, 3 series | **L**: top 10 rising terms |
+
+The two conversion drawers keep the note "Sample numbers: searches aren't linked to views yet". Needs action: Searches with no results (as built).
+
+#### Recipe popularity, the two drawers not built
+
+| Insight | Drawer | Table |
+|---|---|---|
+| most-viewed | As Most downloaded, with views: {recipe} · views over time | **L**: top 10 recipes by views |
+| top-expert | {expert} · expert performance, avatar in the header | **L**: top 10 experts |
+| most-added-to-menus | As in the data | **T**: sites that added it |
+
+### 14.3 Data changes in `dashboard.json`
+
+- **Cards (Recipe loading, Search findings):** replace `value`, `meta` and `delta` with `answer`, `answerType` (`name` or `metric`) and `change: { percent, number }`, as the Recipe popularity cards have. Labels as in 14.2.
+- **Leaderboard drawers** (impact-areas, beans-is-how, top-converting, worst-converting, trending, most-viewed, top-expert): replace `table` with `items`, one per row, each with its own `kpis` and chart `series`, as `most-downloaded.recipes` does. The card's subject is `#1` (or the selected item).
+- **top-converting:** the table changes from "recipes opened from this search" to the top 10 terms.
+- **top-expert:** the table changes from the expert's recipes to the top 10 experts.
+- **bnf:** add `rowAction: "Open recipe"`; put Fail rows first.
+
+### 14.4 Decisions to confirm (built with the default)
+
+| Question | Default |
+|---|---|
+| Card labels: the question form ("Largest category") or the short form in the data ("Category mix")? | Question form, as on Recipe popularity |
+| Top converting: rank terms, or list the recipes that search opened? | Rank terms (leaderboard) |
+| Top expert: rank experts, or list the expert's recipes? | Rank experts (leaderboard) |
+| BNF rows open the recipe editor? | Yes, as Needs action rows |
+
+### 14.5 Done when
+
+- [ ] The five component changes in 14.1 are in `components.html`, with states
+- [ ] No chart is drawn by `lab.js`
+- [ ] All 12 cards use the answer card; no card uses `value` or `meta`
+- [ ] Every leaderboard loads its rows into the same drawer, by click and keyboard, with a shareable URL and Back
+- [ ] Every drawer header shows a photo, avatar or icon
+- [ ] Screenshots re-run for all 12 drawers, desktop and mobile
