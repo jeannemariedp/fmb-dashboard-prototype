@@ -50,6 +50,12 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 - **Text buttons sit bottom right** on these cards.
 - **Needs action cards use the insight cards' 16px padding** (was 24px), desktop and mobile, so the two sections line up.
 
+## Chart colour, round 1 (8 Dec 2026): open
+- **Open for review on `charts.html`.** An exploration page only: nothing in the prototype has changed. Each chart type (including those the other dashboards will need) is shown 2–4 ways with the sample data, with contrast against `--card`, the closest pair of series (OKLab ΔE), and colour-blind, greyscale and projector previews.
+- **Charts the prototype already draws use its real code** (`bars-line.js`, `line.js`), with chart tokens overridden per option. Stacked bars, donut, word cloud, two-scale and target-line charts are drafts in `src/charts/lab.js`, for this page only.
+- **Found while building it** (not yet acted on): the Recipe loading hero draws the running total on the same scale as the monthly bars, so the bars are flattened; `--chart-neutral` grey bars are 1.3:1 on white; the spec's orange for no-result terms is 2.7:1, below 3:1 even as large text.
+- **Decisions to make** are listed at the end of the page, each with a recommendation. Record the picks here when the round closes.
+
 ## Navigation
 - **The sidebar copies the cookbook's current side nav** (from the designer's screenshot and logo SVG). The client keeps its existing menu exactly as it reads today, with **Dashboard ▾ added at the end**, not at the top.
 - Groups are open by default. There's no Settings item.
