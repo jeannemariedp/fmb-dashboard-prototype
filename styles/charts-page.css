@@ -62,6 +62,8 @@
 .lab-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 .lab-table .has-edge > :first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .lab-table .is-pale-brand > * { background: var(--brand-pale); }
+.opt { --lab-pink-row: color-mix(in srgb, var(--pink) 60%, var(--card)); }
+.lab-table .is-pink > * { background: var(--lab-pink-row); }
 .lab-table .is-left { text-align: left; }
 .lab-table .arrow { font-size: 0.625rem; margin-right: 2px; color: var(--muted-foreground-text); }
 .badge-status { font-size: 0.6875rem; padding: 0 var(--space-2); }
@@ -73,3 +75,14 @@
 .decisions h3 { font-size: var(--text-base); letter-spacing: 0; margin: 0 0 var(--space-1); }
 .decisions p { margin: 0; font-size: var(--text-sm); }
 .decisions .why { color: var(--muted-foreground-text); margin-top: var(--space-1); }
+
+/* 0 · The pink */
+.pink-pick { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); }
+.pink-pick [aria-pressed="true"] { background: var(--brand); color: var(--brand-foreground); border-color: var(--brand); }
+.pink-family { display: flex; max-width: 1040px; border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-4); border: 1px solid var(--border); }
+.fam { flex: 1; height: calc(var(--space-12) * 1.5); display: flex; align-items: flex-end; padding: var(--space-2); }
+.fam code { font-size: var(--text-xs); background: var(--card); border-radius: var(--radius-sm); padding: 0 var(--space-1); }
+.pink-table { max-width: 1040px; }
+.pink-table .sep { white-space: nowrap; }
+.badge-pink { white-space: nowrap; }
+.opt-badges { display: inline-flex; gap: var(--space-1); }
