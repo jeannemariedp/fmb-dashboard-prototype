@@ -15,7 +15,7 @@ import { loadIcons, icon } from './icons.js';
 import { initPrototypePanel } from './prototype-panel.js';
 import { wireTooltips, makeToast } from './ui.js';
 import {
-  UI, setUI, esc, sidebar, navItem, topbar, pageHeader, labelTip, otherUnit,
+  UI, setUI, esc, sidebar, topbar, pageHeader, labelTip, otherUnit,
   insightCard, actionRow, actionCard, needsAction, heroCard, legend, fitAnswers,
 } from './render/components.js';
 import { resolveDrawer, drawerContent, leaderboard, drawerTable, lineChart } from './render/drawer.js';
@@ -289,33 +289,6 @@ const PROPOSED = {
   noAccessButton: 'Back to the cookbook',
 };
 
-const ICONS = [
-  ['home', 'Sidebar: Home'],
-  ['search', 'Sidebar: Search · page icon: Search findings'],
-  ['menu_book', 'Sidebar: Menus, Listed recipes · page icon: Recipe loading'],
-  ['flatware', 'Sidebar: Ingredients'],
-  ['person', 'Sidebar: Experts'],
-  ['spa', 'Sidebar: Impact areas · card slot: Impact areas'],
-  ['favorite', 'Page icon: Recipe popularity'],
-  ['bolt', 'Needs action heading'],
-  ['keyboard_arrow_down', 'Nav group chevron · select chevron'],
-  ['chevron_right', 'Text buttons, View all, action rows'],
-  ['close', 'Drawer ×, mobile menu ×'],
-  ['arrow_back', 'Mobile modal ‹ back'],
-  ['menu', 'Mobile and tablet top bar ☰'],
-  ['download', 'Export CSV'],
-  ['query_stats', 'Card slot fallback'],
-  ['donut_large', 'Card slot: Category mix'],
-  ['nutrition', 'Card slot: BNF'],
-  ['eco', 'Card slot: Plant-based'],
-  ['campaign', 'Card slot: Beans is How'],
-  ['trending_up', 'Card slot: Top converting'],
-  ['trending_down', 'Card slot: Worst converting'],
-  ['local_fire_department', 'Card slot: Trending'],
-  ['info', 'In icon/, not used: the ⓘ was dropped (round 5)', true],
-  ['chevron_left', 'In icon/, not used: ‹ back uses arrow_back', true],
-];
-
 function buildSections(data) {
   const { meta } = data;
   const pop = data.dashboards['recipe-popularity'];
@@ -359,10 +332,6 @@ function buildSections(data) {
   const changeOf = (card, unit) => pick(insightCard({ ...card, defaultUnit: unit }), '.insight-change');
   const regionFilter = pick(pageHeader(meta, 'recipe-popularity', pop), '.filter');
   const groupOf = (open) => { const t = document.createElement('template'); t.innerHTML = sidebar(meta, 'recipe-popularity', { groupsOpen: open }); const g = [...t.content.querySelectorAll('.nav-group')].pop(); return `<div class="sidebar cl-mini-nav"><ul class="nav-list">${g.outerHTML}</ul></div>`; };
-  const miniNav = (item, active = '') => `<div class="sidebar cl-mini-nav"><ul class="nav-list">${navItem(item, active)}</ul></div>`;
-  const home = meta.nav[0];
-  const popItem = meta.nav.find((n) => n.group && n.label === 'Dashboard').children.find((c) => c.route === 'recipe-popularity');
-  const toastHtml = (msg) => { say(msg); const el = document.querySelector('body > .toast'); const out = el.outerHTML; el.classList.remove('is-shown'); return out; };
 
   // ---- charts data
   const heroChart = pop.hero.chart;
@@ -393,39 +362,16 @@ function buildSections(data) {
   const add = (s) => S.push(s);
 
   // ======================= Foundations =======================
-  add({ group: 'Foundations', id: 'f-colour', title: 'Colour tokens', intro: 'Every colour in <code>styles/tokens.css</code>, read from the file itself, so this table always matches it. Contrast is measured on the surface the colour is used on: <code>--card</code> and <code>--background</code> for most, <code>--brand</code> for the on-brand tokens, <code>--dark</code> for the nav and <code>--proto-surface</code> for the Prototype panel. 4.5:1 is AA for text, 3:1 for large text, chart marks and UI parts.',
+  add({ group: 'Foundations', id: 'f-colour', title: 'New colour tokens', intro: 'Only the colours this handover adds to <code>styles/tokens.css</code>. The cookbook\'s own palette (<code>docs/design-system.md</code>) isn\'t repeated: reuse yours. Chart colours are under <a href="#ch-roles">Charts</a>. Read from the file itself, so the table always matches it. Contrast is measured on the surface the colour is used on: <code>--card</code> and <code>--background</code> for most, <code>--brand</code> for the on-brand tokens. 4.5:1 is AA for text, 3:1 for large text and UI parts.',
     body: '<div data-colour-table></div>',
-    use: ['Use the semantic token (<code>--primary</code>, <code>--muted-foreground-text</code>), never a hex value: only <code>tokens.css</code> holds raw colours', 'Small text in a cookbook colour that fails AA uses its <code>*-text</code> variant (prototype only)', 'Charts use the <code>--chart-*</code> roles only'],
-    avoid: ['Adding a hue: a new colour is a new token built from the design system, agreed with the designer first', 'Status colours (green, red, warning) for anything but good, bad and "needs a look"', 'The <code>*-text</code> variants for fills, borders, icons or big numbers'] });
+    use: ['Use the token, never a hex value', 'Small text in a cookbook colour that fails AA uses its <code>*-text</code> variant'],
+    avoid: ['Adding a hue: a new colour is a new token, agreed with the designer first', 'The <code>*-text</code> variants for fills, borders, icons or big numbers'] });
 
-  add({ group: 'Foundations', id: 'f-type', title: 'Type scale', intro: 'Lora for the page title, the drawer title and short emphasis lines (answers, big numbers); Lato for everything else. Sizes, weights and tracking are read live from the rendered element. Lato is loaded at 400 and 700 only, so the h3 and h4 weight of 600 renders at 700.',
+  add({ group: 'Foundations', id: 'f-type', title: 'New type styles', intro: 'Only the styles this handover adds on top of the cookbook\'s scale (h1–h4 and body text in <code>docs/design-system.md</code>): the card answers, numbers, the mobile titles and the chart labels. Sizes, weights and tracking are read live from the rendered element.',
     body: '<div data-type-table></div>',
-    tokens: tokens('--font-serif', '--font-sans', '--h1-size', '--h2-size', '--h3-size', '--h4-size', '--text-lg', '--text-base', '--text-sm', '--text-xs', '--card-answer-size', '--card-answer-size-long', '--number-size', '--h1-size-mobile'),
-    use: ['h1 and h2 in Lora for the most prominent titles; h3 and h4 in Lato for card, chart and section titles', 'Sentence case throughout', 'Lora for short emphasis: card answers, summary numbers, action counts'],
-    avoid: ['More than four heading levels', 'Lora for body copy, labels or table text', 'Raw sizes: use the size tokens'] });
-
-  add({ group: 'Foundations', id: 'f-space', title: 'Spacing', intro: 'A 4 px scale, and the layout tokens built from it.',
-    body: '<div class="cl-scale" data-scale="space"></div>',
-    tokens: tokens('--page-padding', '--page-padding-mobile', '--section-gap', '--card-padding', '--insight-card-padding', '--card-gap', '--row-padding-y', '--tap-target'),
-    use: ['16px inside insight and Needs action cards (<code>--insight-card-padding</code>), 8px between their parts', '20px between sections and cards (<code>--section-gap</code>)', '44px minimum touch targets on mobile (<code>--tap-target</code>), with negative margins so the layout doesn\'t grow'],
-    avoid: ['Values off the scale', 'Tightening touch targets below 44px on mobile'] });
-
-  add({ group: 'Foundations', id: 'f-radius', title: 'Radius', intro: 'The design system\'s scale, based on <code>--radius</code> (10px).',
-    body: '<div class="cl-radii" data-radii></div>',
-    use: ['<code>--radius-lg</code> for cards (<code>--card-radius</code>)', '<code>--radius-md</code> for buttons, selects and tooltips', '<code>--radius-sm</code> for thumbnails, focus targets and small fills', 'Fully round for chips, avatars, icon buttons and the heading icon'],
-    avoid: ['Square corners on components', 'Mixing radii inside one component'] });
-
-  add({ group: 'Foundations', id: 'f-elevation', title: 'Elevation', intro: 'Flat by design: cards have a hairline border and no shadow. Only dialogs (the drawer and the mobile modal) have a shadow, over the scrim.',
-    body: '<div class="cl-elev"><div class="cl-elev-box" style="border: 1px solid var(--border)">Card<br><code>--border</code>, no shadow</div><div class="cl-elev-box" style="box-shadow: var(--shadow-dialog)">Dialog<br><code>--shadow-dialog</code></div><div class="cl-elev-box" style="background: var(--scrim); color: var(--dark-foreground)">Scrim<br><code>--scrim</code></div></div>',
-    tokens: tokens('--shadow-dialog', '--scrim', '--border', '--z-topbar', '--z-nav', '--z-drawer', '--z-tip', '--z-toast', '--proto-z'),
-    use: ['A shadow on the drawer and mobile modal only', 'Stacking order: page, top bar, nav panel, drawer, tooltip and toast, Prototype panel'],
-    avoid: ['Shadows on cards, buttons, chips or the top bar (it uses a bottom border)', 'Hover lift on cards: insight cards have no hover state'] });
-
-  add({ group: 'Foundations', id: 'f-icons', title: 'Icons in use', intro: 'Material Symbols Outlined, as inlined SVGs from <code>icon/</code> with <code>fill="currentColor"</code>, sized in em so they follow the text. Inside a <code>.btn</code> they are fixed at 1rem.',
-    body: `<div class="cl-icons">${ICONS.map(([n, where, unused]) => `<div class="cl-icon${unused ? ' is-unused' : ''}">${icon(n)}<div><code>${n}</code><span>${esc(where)}</span></div></div>`).join('')}</div>`,
-    use: ['In the sidebar nav, on page titles (white in a 40px burgundy circle), on the Needs action heading, and in the insight card slot when there\'s no image', 'New icons from the same set (<code>@material-symbols/svg-400</code>), saved in <code>icon/</code> under their Material Symbols name'],
-    avoid: ['An icon in front of a card, chart or action-card title', 'Icons from a CDN or another set', 'Icon-only buttons without an <code>aria-label</code>'] });
-
+    tokens: tokens('--card-answer-size', '--card-answer-size-long', '--number-font', '--number-size', '--h1-size-mobile', '--drawer-title-size-mobile', '--chart-text', '--chart-text-direct', '--chart-text-callout'),
+    use: ['Lora for short emphasis: card answers, summary numbers, action counts', 'Chart labels at their own sizes, in Lato'],
+    avoid: ['Lora for body copy, labels or table text', 'Raw sizes: use the size tokens'] });
   add({ group: 'Foundations', id: 'f-breakpoints', title: 'Breakpoints', intro: 'Three layouts. Media queries can\'t read custom properties, so the values are in <code>styles/app.css</code> (<code>max-width: 1239.98px</code> and <code>767.98px</code>) and in <code>src/main.js</code> (<code>matchMedia</code>).',
     body: `<div class="cl-bp"><div><strong>Mobile</strong><br>below 768px</div><div><strong>Tablet</strong><br>768–1239px</div><div><strong>Desktop</strong><br>1240px and wider</div></div>
       <table class="cl-table"><thead><tr><th>Part</th><th>Desktop (1240+)</th><th>Tablet (768–1239)</th><th>Mobile (below 768)</th></tr></thead><tbody>
@@ -442,25 +388,23 @@ function buildSections(data) {
     avoid: ['New breakpoints for single components'] });
 
   // ======================= Components =======================
-  add({ group: 'Components', id: 'c-nav', title: 'Sidebar nav item and group', intro: 'Matches the cookbook\'s own side nav: logo, icon and label items, collapsible groups, a light pill for the current page. The cookbook\'s menu stays as it is, with the Dashboard group added at the end.',
+  add({ group: 'Components', id: 'c-nav', title: 'Dashboard nav group', intro: 'The one addition to the cookbook\'s own side nav: a Dashboard group at the end, with one item per dashboard. The rest of the nav, the logo and the mobile menu stay as the cookbook has them, so they aren\'t shown here.',
     col: '15rem',
     states: [
-      state('Item, default', miniNav(home), { live: true, stage: 'is-dark' }),
-      state('Item, hover', force(miniNav(home), ['.nav-link', 'is-hover']), { stage: 'is-dark', note: '<code>--nav-hover</code> pill' }),
-      state('Item, focus', force(miniNav(home), ['.nav-link', 'is-focus']), { stage: 'is-dark', note: 'White ring on <code>--dark</code>' }),
-      state('Item, current', miniNav(popItem, 'recipe-popularity'), { stage: 'is-dark', note: '<code>--nav-active</code> pill, bold, <code>aria-current="page"</code>' }),
-      state('Item, current and focus', force(miniNav(popItem, 'recipe-popularity'), ['.nav-link', 'is-focus']), { stage: 'is-dark' }),
-      state('Group, open', groupOf(true), { live: true, stage: 'is-dark', note: 'The default. <code>aria-expanded="true"</code>' }),
-      state('Group, closed', groupOf(false), { stage: 'is-dark', note: 'Chevron turns to point right' }),
-      state('Group heading, hover', force(groupOf(true), ['.nav-group-toggle', 'is-hover']), { stage: 'is-dark', note: 'The heading turns white' }),
-      state('Whole sidebar', sidebar(meta, 'recipe-popularity'), { live: true, stage: 'is-dark is-flush', note: 'Desktop, 200px' }),
-      state('Mobile menu, open', phone(`<div class="app">${topbar(meta)}<div class="shell">${force(sidebar(meta, 'recipe-popularity'), ['.sidebar', 'is-open'])}<div class="nav-scrim scrim is-shown"></div><main class="main">${pageHeader(meta, 'recipe-popularity', pop)}</main></div></div>`, { h: '40rem' }), { span: 2, note: 'Tablet and mobile: a panel from the left over a dimmed page, with ×. Focus is trapped in it; Esc, × or the scrim close it' }),
+      state('Open, Recipe popularity current', groupOf(true), { live: true, stage: 'is-dark', note: 'The default. <code>aria-expanded="true"</code>; the current page is a <code>--nav-active</code> pill, bold, <code>aria-current="page"</code>' }),
+      state('Closed', groupOf(false), { stage: 'is-dark', note: 'Chevron turns to point right' }),
+      state('Heading, hover', force(groupOf(true), ['.nav-group-toggle', 'is-hover']), { stage: 'is-dark', note: 'The heading turns white' }),
+      state('Heading, focus', force(groupOf(true), ['.nav-group-toggle', 'is-focus']), { stage: 'is-dark', note: 'White ring on <code>--dark</code>' }),
+      state('Item, hover', force(groupOf(true), ['.nav-sub .nav-link', 'is-hover']), { stage: 'is-dark', note: '<code>--nav-hover</code> pill' }),
+      state('Item, focus', force(groupOf(true), ['.nav-sub .nav-link', 'is-focus']), { stage: 'is-dark' }),
+      state('Current item, focus', force(groupOf(true), ['.nav-sub .nav-link[aria-current]', 'is-focus']), { stage: 'is-dark' }),
+      state('Tablet and mobile', `<div class="cl-mobile">${groupOf(true).replace('<ul class="nav-list">', '<div class="app"><ul class="nav-list">').replace(/<\/ul><\/div>$/, '</ul></div></div>')}</div>`, { stage: 'is-dark', note: 'In the cookbook\'s nav panel: 44px rows' }),
     ],
-    anatomy: ['Logo (Baxter Storey, white, 84px, with a text alternative)', 'Item: icon and label (<code>.nav-link</code>)', 'Divider under Menus (<code>.nav-divider</code>)', 'Group heading: label and chevron (<code>.nav-group-toggle</code>, a button)', 'Group items, indented (<code>.nav-sub</code>)', 'Current page pill (<code>.is-active</code>)', 'Mobile only: × close (<code>.sidebar-close</code>)'],
-    tokens: tokens('--dark', '--dark-foreground', '--nav-active', '--nav-hover', '--nav-divider', '--nav-heading', '--nav-font-size', '--nav-heading-size', '--nav-icon-size', '--nav-item-height', '--nav-indent', '--nav-logo-width', '--sidebar-width', '--nav-panel-width', '--scrim'),
-    use: ['Every dashboard page, as the cookbook\'s own nav', 'All groups open by default; each can collapse', 'The current dashboard is the pill'],
-    avoid: ['Reordering or renaming the cookbook\'s items', 'A Settings item', 'Burgundy for the current pill (that was the earlier direction)'],
-    snippet: sidebar(meta, 'recipe-popularity') });
+    anatomy: ['Group heading: label and chevron (<code>.nav-group-toggle</code>, a button with <code>aria-expanded</code>)', 'Items, indented: icon and label (<code>.nav-sub .nav-link</code>)', 'Current page pill (<code>.is-active</code>, <code>aria-current="page"</code>)'],
+    tokens: tokens('--nav-active', '--nav-hover', '--nav-heading', '--nav-heading-size', '--nav-font-size', '--nav-icon-size', '--nav-item-height', '--nav-indent', '--tap-target'),
+    use: ['At the end of the cookbook\'s nav, open by default', 'The current dashboard is the pill'],
+    avoid: ['Reordering or renaming the cookbook\'s own items', 'Burgundy for the current pill (that was the earlier direction)'],
+    snippet: groupOf(true).replace(/^<div class="sidebar cl-mini-nav"><ul class="nav-list">|<\/ul><\/div>$/g, '') });
 
   add({ group: 'Components', id: 'c-header', title: 'Page header', intro: 'The page icon, the title (h1, Lora) and the sub-line on the left; the filters on the right. No view switch: in the product the view comes from permissions.',
     col: '24.5rem',
@@ -486,7 +430,7 @@ function buildSections(data) {
   ];
   const BTN_COLS = [['Default', ''], ['Hover', 'is-hover'], ['Focus', 'is-focus'], ['Pressed', 'is-hover is-pressed'], ['Disabled', '@disabled']];
   add({ group: 'Components', id: 'c-buttons', title: 'Buttons', intro: 'From the cookbook\'s <code>ui.css</code>: <code>.btn</code> with a variant. The first column is live.',
-    body: `<table class="cl-matrix" data-state-table><thead><tr><th></th>${BTN_COLS.map(([c]) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${BTN_ROWS.map(([name, note, html, cell, mobile]) => `<tr><th>${name}<small>${note}</small></th>${BTN_COLS.map(([c, cls], k) => `<td class="${cell ?? ''}"${k ? ' inert' : ''} data-state="${name} · ${c}">${mobile ? '<div class="cl-mobile">' : ''}${cls ? force(html, [null, cls]) : html}${mobile ? '</div>' : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
+    body: `<div class="cl-scroll-x"><table class="cl-matrix" data-state-table><thead><tr><th></th>${BTN_COLS.map(([c]) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${BTN_ROWS.map(([name, note, html, cell, mobile]) => `<tr><th>${name}<small>${note}</small></th>${BTN_COLS.map(([c, cls], k) => `<td class="${cell ?? ''}"${k ? ' inert' : ''} data-state="${name} · ${c}">${mobile ? '<div class="cl-mobile">' : ''}${cls ? force(html, [null, cls]) : html}${mobile ? '</div>' : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
     callout: '<strong>Pressed:</strong> <code>ui.css</code> has no <code>:active</code> style, so a pressed button looks like its hover state. <strong>Disabled:</strong> 50% opacity and no pointer events; only Export CSV is ever disabled (empty state).',
     anatomy: ['Container (<code>.btn</code>), 36px tall (32px <code>.btn-sm</code>, 44px <code>.btn-lg</code>)', 'Label, Lato 700, 14px', 'Optional icon, fixed at 1rem, before the label', 'Text button: label and › chevron that stays with the last word'],
     tokens: tokens('--primary', '--primary-foreground', '--secondary', '--primary-text', '--card', '--border', '--muted', '--accent', '--radius-md', '--radius-full', '--ring', '--on-brand-soft', '--on-brand-hover', '--on-brand-border', '--tap-target'),
@@ -526,7 +470,7 @@ function buildSections(data) {
 
   const tipLabel = labelTip(md.label, md.tooltip);
   add({ group: 'Components', id: 'c-tooltip', title: 'Tooltip', intro: 'On a label with a faint dotted underline (no ⓘ). Opens on hover and keyboard focus, toggles on tap, and Esc closes it. One floating tooltip for the page, from <code>wireTooltips()</code> in <code>src/ui.js</code>.',
-    col: '17rem',
+    col: '18rem',
     states: [
       state('Closed', tipLabel, { live: true, note: 'Dotted underline at rest. Hover or tab to it' }),
       state('Hover', pin(force(tipLabel, [null, 'is-active']), md.tooltip), { stage: 'is-tall', note: 'Underline turns solid, text darkens' }),
@@ -648,20 +592,6 @@ function buildSections(data) {
     use: ['The data behind a drawer\'s chart, and what Export CSV downloads'],
     avoid: ['Colour without a sign or word: + and − stay', 'Zebra stripes or vertical rules'],
     snippet: tbl('bnf') });
-
-  add({ group: 'Components', id: 'c-toast', title: 'Toast', intro: 'A short status message, bottom centre, for 2 seconds (<code>makeToast()</code> in <code>src/ui.js</code>, <code>role="status"</code>).',
-    col: '20rem',
-    states: [
-      state('Not in this review', toastHtml(UI.notInReview), { stage: 'is-contained', h: '6rem', note: 'Anything outside review v1' }),
-      state('Not in this prototype', toastHtml(UI.notInPrototype), { stage: 'is-contained', h: '6rem', note: 'Cookbook nav items' }),
-      state('Would open the recipe editor', toastHtml(UI.rowToast), { stage: 'is-contained', h: '6rem', note: 'Needs action rows' }),
-      state('Try it', `<button class="btn btn-outline" type="button" data-cl-toast>${esc(UI.notInReview)}</button>`, { live: true }),
-    ],
-    anatomy: ['<code>--dark</code> pill, white 14px text', 'Slides up from the bottom edge'],
-    tokens: tokens('--dark', '--dark-foreground', '--radius-md', '--z-toast'),
-    use: ['To say an action has no destination in the prototype'],
-    avoid: ['Errors the reader has to act on (use the error state)', 'Links or buttons inside'],
-    snippet: toastHtml(UI.notInReview) });
 
   add({ group: 'Components', id: 'c-empty', title: 'Empty state', flags: [['spec', 'Spec §6.4, not built in review v1']], intro: 'When the page filters give no data, the drawer keeps its title, sub-line and Showing tags; the rest becomes a short message and Close, and Export CSV is disabled. Styles in <code>styles/proposals.css</code> until it\'s built.',
     col: '24.5rem',
@@ -835,7 +765,7 @@ function buildSections(data) {
 
   // ======================= Checks =======================
   add({ group: 'Checks', id: 'a11y', title: 'Accessibility check', intro: 'Keyboard focus and WCAG AA contrast for every state on this page. The contrast and focus-ring figures are measured live in your browser from the rendered states above, so they stay current. The findings below were checked on 8 Dec 2026 with a keyboard run-through of the prototype (desktop, mobile and the drawer) and these figures.',
-    body: '<div data-audit></div><h4 style="margin: var(--space-6) 0 var(--space-3)">Findings</h4><ol class="cl-findings" data-findings></ol><h4 style="margin: var(--space-6) 0 var(--space-2)">Every text and focus check</h4><div class="cl-audit-wrap" data-audit-table></div>' });
+    body: '<div data-audit-summary></div><h4 style="margin: var(--space-6) 0 var(--space-3)">Findings</h4><ol class="cl-findings" data-findings></ol><h4 style="margin: var(--space-6) 0 var(--space-2)">Every text and focus check</h4><div class="cl-audit-wrap" data-audit-table></div>' });
 
   return S;
 }
@@ -845,7 +775,7 @@ function buildSections(data) {
 // ==========================================================================
 
 const GROUPS = {
-  Foundations: 'The tokens everything is built from: <code>styles/tokens.css</code>, from the cookbook\'s design system (<code>docs/design-system.md</code>).',
+  Foundations: 'Only what this handover adds to the cookbook\'s design system (<code>docs/design-system.md</code>). Its own palette, type scale, spacing, radius, elevation and icons aren\'t repeated: reuse yours.',
   Components: 'The parts of the review v1 scope (Recipe popularity and the Most downloaded drawer), plus the cards and tables the other dashboards will use.',
   Charts: 'Each chart type with its colour roles from the spec (§8.1), its hover tooltip, and what to do and not do.',
   Proposals: 'Recommended for the build. <strong>Not in the prototype</strong> and not in the spec: for the build team to decide on.',
@@ -853,12 +783,14 @@ const GROUPS = {
 };
 
 function docs(s) {
-  if (!s.anatomy && !s.tokens && !s.use) return '';
-  return `<div class="cl-docs">
-    <div>${s.anatomy ? `<h4>Anatomy</h4><ol>${s.anatomy.map((a) => `<li>${a}</li>`).join('')}</ol>` : ''}</div>
-    <div>${s.tokens ? `<h4>Tokens</h4><ul class="cl-tokens">${s.tokens.map(tokenItem).join('')}</ul>` : ''}</div>
-    <div class="cl-use">${s.use ? `<h4>When to use</h4><ul>${s.use.map((a) => `<li>${a}</li>`).join('')}</ul>` : ''}${s.avoid ? `<h4 class="is-not">When not to</h4><ul>${s.avoid.map((a) => `<li>${a}</li>`).join('')}</ul>` : ''}</div>
-  </div>`;
+  const blocks = [
+    s.anatomy && `<div><h4>Anatomy</h4><ol>${s.anatomy.map((a) => `<li>${a}</li>`).join('')}</ol></div>`,
+    s.tokens && `<div><h4>Tokens</h4><ul class="cl-tokens">${s.tokens.map(tokenItem).join('')}</ul></div>`,
+    (s.use || s.avoid) && `<div class="cl-use">${s.use ? `<h4>When to use</h4><ul>${s.use.map((a) => `<li>${a}</li>`).join('')}</ul>` : ''}${s.avoid ? `<h4 class="is-not">When not to</h4><ul>${s.avoid.map((a) => `<li>${a}</li>`).join('')}</ul>` : ''}</div>`,
+  ].filter(Boolean);
+  if (!blocks.length) return '';
+  // Only the blocks a section has: one block runs two columns, not one of three
+  return `<div class="cl-docs"${blocks.length < 3 ? ` style="--cl-docs-cols: repeat(${blocks.length === 1 ? '1, minmax(0, 40rem)' : '2, minmax(0, 1fr)'})"` : ''}>${blocks.join('')}</div>`;
 }
 
 function roleTable(names) {
@@ -874,7 +806,7 @@ function roleTable(names) {
 function renderSection(s) {
   const flags = (s.flags ?? []).map(([k, t]) => flag(k, t)).join(' ');
   const states = s.states ? `<div class="cl-states" style="--cl-col: ${s.col ?? '13rem'}">${s.states.map((st) => `
-    <figure class="cl-state${st.wide ? ' is-wide' : ''}"${st.span ? ` style="grid-column: span ${st.span}"` : ''}>
+    <figure class="cl-state${st.wide ? ' is-wide' : ''}"${st.span ? ' style="grid-column: 1 / -1"' : ''}>
       <div class="cl-stage ${st.stage ?? ''}"${st.h ? ` style="height: ${st.h}"` : ''}${st.live ? '' : ' inert'} data-state="${esc(`${s.title} · ${st.label}`)}"${st.audit === false ? ' data-audit="skip"' : ''}>${st.html}</div>
       <figcaption><strong>${st.live ? '<span class="cl-live">Live</span> · ' : ''}${st.label}</strong>${st.note ?? ''}</figcaption>
     </figure>`).join('')}</div>` : '';
@@ -908,6 +840,16 @@ function render(sections) {
 
 // ---------- Foundations that need the live page ----------
 
+// The cookbook's own tokens, named in its design system file: not repeated here.
+// Chart roles have their own table under Charts; the nav recreates the
+// cookbook's; the Prototype panel isn't product; --pink-rose is a record only.
+let COOKBOOK = new Set();
+async function readCookbook() {
+  const text = await fetch('docs/design-system.md').then((r) => (r.ok ? r.text() : '')).catch(() => '');
+  COOKBOOK = new Set(text.match(/--[a-z][a-z0-9-]*[a-z0-9]/g) ?? []);
+}
+const isNew = (name) => !COOKBOOK.has(name) && !/^--(chart|proto|nav)-/.test(name) && name !== '--pink-rose';
+
 function colourTable() {
   const card = solid('--card');
   const page = solid('--background');
@@ -921,7 +863,7 @@ function colourTable() {
   let group = null;
   TOKENS.forEach((t) => {
     const c = colorOf(t.name);
-    if (!c) return;
+    if (!c || !isNew(t.name)) return;
     if (t.group !== group) { group = t.group; rows.push(`<tr class="cl-group-row"><th colspan="5">${esc(group)}</th></tr>`); }
     const [surface, bgs] = on(t.name);
     const ratios = bgs.map((b) => contrast(blend(c, b), b));
@@ -929,44 +871,39 @@ function colourTable() {
     const use = min >= 4.5 ? '<span class="cl-pass">Text</span>' : min >= 3 ? '<span class="cl-pass">Large text, marks</span>' : '<span class="cl-na">Fills only</span>';
     rows.push(`<tr><td><span class="cl-swatch" style="background: var(${t.name})"></span></td><td><code>${t.name}</code><br><span class="note">${esc(t.raw)}</span></td><td class="num">${hexA(c)}</td><td class="num">${surface ? `on <code>${surface}</code> ${ratios[0].toFixed(1)}:1` : `card ${ratios[0].toFixed(1)} · page ${ratios[1].toFixed(1)}`}<br>${use}</td><td class="note">${esc(t.desc)}</td></tr>`);
   });
-  document.querySelector('[data-colour-table]').innerHTML = `<table class="cl-table"><thead><tr><th></th><th>Token</th><th>Hex</th><th>Contrast</th><th>Notes from tokens.css</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  document.querySelector('[data-colour-table]').innerHTML = `<div class="cl-scroll-x"><table class="cl-table"><thead><tr><th></th><th>Token</th><th>Hex</th><th>Contrast</th><th>Notes from tokens.css</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
+// Only the styles the handover adds: the cookbook's h1–h4 and body aren't repeated.
+// Mobile rows sit in a .cl-mobile frame so the prototype's mobile rules apply;
+// data-t marks the element that is measured.
+const mobile = (html) => `<div class="cl-mobile">${html}</div>`;
+const svgLabel = (cls, text) => `<svg width="220" height="24" aria-hidden="true"><text data-t class="${cls}" x="0" y="17">${text}</text></svg>`;
 const TYPE_ROWS = [
-  ['h1 · page title', '<h1>Recipe popularity</h1>'],
-  ['h2 · drawer title', '<h2>Smoky bean chilli · downloads over time</h2>'],
-  ['h3 · section title', '<h3>Top 10 recipes in London</h3>'],
-  ['h4 · card and chart titles', '<h4>Downloads over time</h4>'],
   ['Card answer', '<p class="insight-answer-name">Smoky bean chilli</p>'],
   ['Card answer, long', '<p class="insight-answer-name is-long">Harissa chicken traybake</p>'],
   ['Big number (other dashboards)', '<span class="insight-number">410</span>'],
-  ['Summary number', '<span class="kpi-value">410</span>'],
+  ['Summary number (drawer)', '<span class="kpi-value">410</span>'],
   ['Action count', '<p class="action-count">8 recipes</p>'],
-  ['Change', '<p class="insight-change"><span class="delta is-up">+18%</span></p>'],
-  ['Body', '<p>How often this recipe was downloaded, month by month.</p>'],
-  ['Label, sub-line, meta', '<p class="kpi-label">Downloads in London</p>'],
-  ['Small: tags, table heads, footnotes', '<p class="page-footer" style="padding: 0">Sample data only.</p>'],
+  ['Change', '<p class="insight-change"><span class="delta is-up" data-t>+18%</span></p>'],
+  ['Page title, mobile', mobile('<div class="app"><h1 data-t>Recipe popularity</h1></div>')],
+  ['Drawer title, mobile', mobile('<div class="modal-head"><div class="modal-head-titles"><h2 class="modal-head-title" data-t>Smoky bean chilli</h2></div></div>')],
+  ['Chart labels: axis and values', svgLabel('chart-tick', 'Jan  Feb  Mar  ·  1,240')],
+  ['Chart labels: line names', svgLabel('chart-direct', 'All regions +12%')],
+  ['Chart labels: the latest-value callout', svgLabel('chart-direct is-strong', 'London +18%')],
 ];
 
 function typeTable() {
   document.querySelector('[data-type-table]').innerHTML = `<div class="cl-type">${TYPE_ROWS.map(([name, html]) => `<div class="cl-type-row"><div class="cl-type-meta"><b>${name}</b><span data-type-meta></span></div><div>${html}</div></div>`).join('')}</div>`;
   document.querySelectorAll('.cl-type-row').forEach((row) => {
     const el = row.children[1].firstElementChild;
-    const target = el.querySelector('.delta') ?? el;
+    const target = el.querySelector('[data-t]') ?? el;
     const cs = getComputedStyle(target);
     const px = parseFloat(cs.fontSize);
     const family = cs.fontFamily.split(',')[0].replace(/"/g, '');
     const track = cs.letterSpacing === 'normal' ? '0' : `${(parseFloat(cs.letterSpacing) / px).toFixed(2)}em`;
     row.querySelector('[data-type-meta]').textContent = `${family} ${cs.fontWeight} · ${px}px (${+(px / 16).toFixed(4)}rem) · line ${(parseFloat(cs.lineHeight) / px || 1.5).toFixed(2)} · tracking ${track}`;
   });
-}
-
-function scales() {
-  const px = (name) => { const d = document.createElement('div'); d.style.width = `var(${name})`; document.body.append(d); const w = d.getBoundingClientRect().width; d.remove(); return w; };
-  const space = [...TOKENS.keys()].filter((n) => /^--space-\d+$/.test(n));
-  document.querySelector('[data-scale="space"]').innerHTML = space.map((n) => `<div class="cl-scale-row"><code>${n}</code><span class="num">${px(n)}px</span><span class="cl-bar" style="width: var(${n})"></span></div>`).join('');
-  const radii = [['--radius-sm', 'Thumbnails, focus targets'], ['--radius-md', 'Buttons, selects, tooltips'], ['--radius-lg', 'Cards (--card-radius)'], ['--radius-xl', 'Large frames'], ['--radius-full', 'Chips, avatars, icon buttons']];
-  document.querySelector('[data-radii]').innerHTML = radii.map(([n, use]) => `<div class="cl-radius"><span class="cl-radius-box" style="border-radius: var(${n})"></span><code>${n}</code><span class="num">${n === '--radius-full' ? 'round' : `${px(n)}px`}</span><span class="note">${use}</span></div>`).join('');
 }
 
 function chartRoles() {
@@ -1070,7 +1007,7 @@ function audit() {
   });
   const fails = rows.filter((r) => r.result === 'fail');
   const count = (k, res) => rows.filter((r) => r.kind === k && (!res || r.result === res)).length;
-  document.querySelector('[data-audit]').innerHTML = `<div class="cl-audit-summary">
+  document.querySelector('[data-audit-summary]').innerHTML = `<div class="cl-audit-summary">
     <div><b>${count('Text')}</b>text checks</div><div><b>${count('Text', 'fail')}</b>below AA</div>
     <div><b>${count('Focus ring')}</b>focus rings</div><div><b>${count('Focus ring', 'fail')}</b>below 3:1</div>
     <div><b>${count('Text', 'exempt')}</b>exempt (disabled)</div></div>
@@ -1128,7 +1065,6 @@ function wire() {
       group.parentElement.classList.toggle('is-open', open);
       return;
     }
-    if (t.closest('[data-cl-toast]')) { say(UI.notInReview); return; }
     if (t.closest('a')) { e.preventDefault(); say(UI.notInPrototype); return; }
     if (t.closest('[data-drawer]')) { say('In the prototype, this opens the drawer'); return; }
     if (t.closest('.action-row')) { say(UI.rowToast); return; }
@@ -1185,19 +1121,19 @@ async function start() {
   await prepareStyles();
   ICON_NAMES = [...new Set(['keyboard_arrow_down', 'chevron_right', 'chevron_left', 'arrow_back', 'close', 'bolt', 'favorite', 'menu_book', 'search', 'home',
     'flatware', 'person', 'spa', 'info', 'menu', 'download', 'query_stats', 'donut_large', 'nutrition', 'eco', 'campaign', 'trending_up',
-    'trending_down', 'local_fire_department', ...ICONS.map(([n]) => n)])];
+    'trending_down', 'local_fire_department'])];
   const [data] = await Promise.all([
     fetch('data/dashboard.json').then((r) => r.json()),
     loadIcons(ICON_NAMES),
     loadIcons(['baxterstorey-logo'], 'assets/'),
     readTokens(),
+    readCookbook(),
   ]);
   ICON_NAMES.push('baxterstorey-logo');
   setUI(data.meta.ui);
   say = makeToast();
   render(buildSections(data));
   colourTable();
-  scales();
   chartRoles();
   prototypePanel(data.meta);
   await document.fonts.ready;
