@@ -133,6 +133,23 @@
 }
 .unit-btn:hover, .unit-btn.is-hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 0.2em; }
 
+/* Answer card (spec §5.3): what is this > answer > change */
+.insight-label-row { display: flex; align-items: center; gap: var(--space-1); }
+.info-tip {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  padding: 2px; border: 0; border-radius: var(--radius-full); background: none;
+  color: var(--muted-foreground-text); font-size: 1rem; cursor: help;
+}
+.info-tip:hover, .info-tip:focus-visible, .info-tip.is-active { color: var(--foreground); background: var(--muted); }
+.insight-hero { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.insight-answer-name {
+  min-width: 0; color: var(--brand);
+  font-family: var(--font-serif); font-size: var(--card-answer-size); font-weight: 600; line-height: 1.2; letter-spacing: var(--h3-tracking);
+}
+.insight-answer .media { width: var(--card-answer-media-size); height: var(--card-answer-media-size); }
+.insight-change { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); font-size: var(--text-lg); }
+.insight-change .unit-btn { font-size: var(--text-sm); }
+
 /* ---------- Needs action ---------- */
 .needs-action { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
 .needs-action-title { font-size: var(--h4-size); display: flex; align-items: center; gap: var(--space-2); }
@@ -171,7 +188,10 @@
   background: var(--drawer-band);
   color: var(--brand-foreground);
 }
-.drawer-titles { display: grid; gap: var(--space-1); }
+.drawer-head.has-media { grid-template-columns: auto minmax(0, 1fr) auto; }
+.drawer-titles { display: grid; gap: var(--space-1); align-content: center; }
+.drawer-media { width: var(--drawer-media-size); height: var(--drawer-media-size); border-color: var(--on-brand-border); }
+.drawer-title:focus { outline: none; }
 .drawer-title { font-size: var(--h2-size); }
 .drawer-subline { color: var(--on-brand-muted); }
 .drawer-close { font-size: 1.25rem; color: var(--brand-foreground); }
@@ -186,7 +206,7 @@
 .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
 .kpi { display: grid; align-content: start; gap: var(--space-1); padding: 0 var(--space-4); border-left: 2px solid var(--border); }
 .kpi-label { font-size: var(--text-sm); color: var(--muted-foreground-text); }
-.kpi-value { font-family: var(--number-font); font-size: var(--h3-size); font-weight: 700; line-height: 1.1; }
+.kpi-value { font-family: var(--number-font); font-size: var(--h3-size); font-weight: 700; line-height: 1.1; color: var(--brand); }
 .kpi-note { font-size: var(--text-sm); font-weight: 700; color: var(--muted-foreground-text); }
 
 /* ==========================================================================
@@ -212,8 +232,22 @@ html.is-locked { overflow: hidden; }
 }
 .drawer-layer.is-open .drawer { transform: none; }
 .drawer-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-.modal-bar { display: none; }
-.drawer-body { display: grid; gap: var(--space-6); }
+.modal-head { display: none; }
+.drawer-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+/* The chart sits on the drawer background, with no card around it */
+.drawer-chart { display: grid; gap: var(--space-4); }
+/* Leaderboard: a divider from the chart, then the ranked top 10 */
+.leaderboard { display: grid; gap: var(--space-3); padding-top: var(--space-6); border-top: 1px solid var(--border); }
+.table-leaderboard .lb-rank { width: var(--lb-rank-col); color: var(--muted-foreground-text); }
+.table-leaderboard .lb-recipe { text-align: left; white-space: normal; }
+.lb-recipe-inner { display: flex; align-items: center; gap: var(--space-3); }
+.media-thumb { width: var(--thumb-size); height: var(--thumb-size); border-radius: var(--radius-sm); }
+.lb-link { color: inherit; text-decoration: none; border-radius: var(--radius-sm); }
+.lb-row { cursor: pointer; }
+.lb-row:hover > *, .lb-row:focus-within > * { background: var(--muted); }
+.lb-row.is-highlight > * { background: var(--accent); }
+.lb-row:hover .lb-link, .lb-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.lb-row.is-highlight .lb-rank { color: var(--foreground); }
 .kpi-figure { display: grid; gap: var(--space-1); }
 .key-line-accent { height: 0; width: 18px; border-top: 2px solid var(--chart-accent); border-radius: 0; }
 .key-band { background: var(--chart-band); border: 1px solid var(--border); }
@@ -272,6 +306,7 @@ html.is-locked { overflow: hidden; }
   .app .insight-cta { min-height: var(--tap-target); padding-block: var(--space-2); margin-block: calc(var(--space-2) * -1); }
   .app .unit-btn { padding: var(--space-3) var(--space-2); margin: calc(var(--space-3) * -1) calc(var(--space-2) * -1); }
   .app .insight .label-tip, .app .card-title .label-tip { padding-block: var(--space-3); margin-block: calc(var(--space-3) * -1); }
+  .app .info-tip { padding: var(--space-3); margin: calc(var(--space-3) * -1); }
   .app .action-viewall { padding-block: var(--space-3); margin-block: calc(var(--space-3) * -1); }
   .app .chart-card { padding: var(--space-4); }
   .app .insight-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
@@ -285,21 +320,35 @@ html.is-locked { overflow: hidden; }
 
   /* Drawer becomes a full-screen modal with a fixed top bar (spec §6.3) */
   .drawer-layer .drawer { width: 100%; box-shadow: none; }
-  .modal-bar {
-    display: flex; align-items: center; gap: var(--space-1); flex: none;
-    height: var(--topbar-height); padding: 0 var(--space-2);
-    background: var(--card); border-bottom: 1px solid transparent;
+  /* One burgundy header: ‹ back, image, label and recipe. On scroll the
+     chips scroll away and it shrinks to one fixed line (spec §6.3) */
+  .modal-head {
+    display: flex; align-items: center; gap: var(--space-3); flex: none;
+    padding: var(--space-3) var(--space-4) var(--space-3) var(--space-2);
+    background: var(--brand); color: var(--brand-foreground);
+    transition: padding var(--duration-drawer) var(--ease-out);
   }
-  .drawer.is-scrolled .modal-bar { border-bottom-color: var(--border); }
-  .modal-back { width: var(--tap-target); height: var(--tap-target); font-size: var(--h3-size); color: var(--foreground); background: var(--muted); }
-  .modal-back:hover { background: color-mix(in srgb, var(--muted-foreground) 24%, var(--card)); }
-  .modal-bar { gap: var(--space-3); }
-  .modal-bar-titles { display: grid; min-width: 0; line-height: 1.25; }
-  .modal-bar-dashboard { font-size: var(--text-xs); color: var(--muted-foreground-text); }
-  .modal-bar-insight { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modal-back { flex: none; width: var(--tap-target); height: var(--tap-target); font-size: var(--h3-size); color: var(--brand-foreground); background: var(--on-brand-soft); }
+  .modal-back:hover { background: var(--on-brand-border); }
+  .modal-back:focus-visible { outline-color: var(--brand-foreground); }
+  .modal-head .drawer-media {
+    width: var(--modal-media-size); height: var(--modal-media-size);
+    transition: width var(--duration-drawer) var(--ease-out), height var(--duration-drawer) var(--ease-out);
+  }
+  .modal-head-titles { display: grid; gap: 2px; min-width: 0; }
+  .modal-head-label { font-size: var(--text-xs); color: var(--on-brand-muted); }
+  .modal-head-title {
+    font-size: var(--drawer-title-size-mobile); line-height: 1.2;
+    transition: font-size var(--duration-drawer) var(--ease-out);
+  }
+  .modal-head-title:focus { outline: none; }
+  .drawer.is-condensed .modal-head { padding-block: var(--space-1); }
+  .drawer.is-condensed .modal-head .drawer-media { width: var(--modal-media-size-condensed); height: var(--modal-media-size-condensed); }
+  .drawer.is-condensed .modal-head-title { font-size: var(--text-base); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Under the header, in the scrolling content: the chips only */
+  .drawer-layer .drawer-head .drawer-media, .drawer-layer .drawer-titles { display: none; }
   .drawer-layer .drawer-close { display: none; }
-  .drawer-layer .drawer-head { grid-template-columns: minmax(0, 1fr); padding: var(--space-5) var(--space-4); }
-  .drawer-layer .drawer-title { font-size: var(--drawer-title-size-mobile); }
+  .drawer-layer .drawer-head { grid-template-columns: minmax(0, 1fr); padding: var(--space-1) var(--space-4) var(--space-4); background: var(--brand); }
   .drawer-layer .drawer-body { padding: var(--space-4); gap: var(--space-5); }
   .drawer-layer .drawer-banner { margin: var(--space-4) var(--space-4) 0; }
   /* Summary numbers become full-width rows */
@@ -307,7 +356,7 @@ html.is-locked { overflow: hidden; }
   .drawer-layer .kpi { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; padding: var(--space-3) 0; border-left: 0; border-bottom: 1px solid var(--border); }
   .drawer-layer .kpi-figure { display: flex; align-items: baseline; gap: var(--space-2); }
   .drawer-layer .kpi-value { font-size: var(--h4-size); }
-  .drawer-layer .chart-card { padding: var(--space-4); }
+  .drawer-layer .leaderboard { padding-top: var(--space-5); }
   /* Tables show the first 3 columns; swipe for the rest */
   /* The table runs off the right edge of the screen, so the 4th column peeks in */
   .drawer-layer .table-scroll { margin-right: calc(var(--space-4) * -1); border-radius: 0; scrollbar-width: none; }
@@ -315,6 +364,11 @@ html.is-locked { overflow: hidden; }
   .drawer-layer .table { table-layout: fixed; width: calc((100% + var(--table-peek)) * var(--table-columns) / 4); min-width: 100%; }
   .drawer-layer .table th, .drawer-layer .table td { white-space: normal; }
   .drawer-layer .table th:last-child, .drawer-layer .table td:last-child { padding-right: var(--space-4); }
+  /* Leaderboard: rank, recipe and downloads fit; the change column peeks in at the edge */
+  .drawer-layer .table-leaderboard { width: calc(100% - var(--lb-peek) + 3 * var(--lb-num-col)); }
+  .drawer-layer .table-leaderboard thead th:not(.lb-rank):not(.lb-recipe) { width: var(--lb-num-col); }
+  .drawer-layer .table-leaderboard .lb-rank { padding-right: 0; }
+  .drawer-layer .lb-recipe-inner { gap: var(--space-2); }
   /* A thin scroll bar under the table, visible without scrolling */
   .table-scrollbar { display: block; position: relative; height: var(--scrollbar-size); margin-top: var(--space-2); border-radius: var(--radius-full); background: var(--scrollbar-track); overflow: hidden; }
   .table-scrollbar[hidden] { display: none; }

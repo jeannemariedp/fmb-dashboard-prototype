@@ -18,8 +18,10 @@ const ROLE = {
 export function lineChart(chart, { width = 700, height = 240 } = {}) {
   const { x, series, bands = [] } = chart;
   const narrow = width < 560;
+  // labels: 'end' names every line at its last point (name over value), and drops the low label
+  const endLabels = chart.labels === 'end';
   const padL = 12;
-  const padR = narrow ? 44 : 64;
+  const padR = endLabels ? (narrow ? 76 : 96) : narrow ? 44 : 64;
   const padT = 28;
   const padB = 28;
   const plotW = width - padL - padR;
@@ -59,14 +61,29 @@ export function lineChart(chart, { width = 700, height = 240 } = {}) {
   // Direct labels
   const [first, comp] = series;
   const lv = first.values[last];
-  out.push(`<text x="${xOf(last) + 10}" y="${yOf(lv) + 5}" class="chart-direct is-strong">${fmt(lv)}</text>`);
-  if (comp) {
+  if (endLabels) {
+    // Name over value at each line's last point, nudged apart if they would overlap
+    const ys = series.map((s) => yOf(s.values[last]));
+    if (ys.length === 2 && Math.abs(ys[0] - ys[1]) < 34) {
+      const mid = (ys[0] + ys[1]) / 2;
+      const up = ys[0] <= ys[1] ? 0 : 1;
+      ys[up] = mid - 17;
+      ys[1 - up] = mid + 17;
+    }
+    series.forEach((s, k) => {
+      const tx = xOf(last) + 10;
+      out.push(`<text x="${tx}" y="${ys[k] - 3}" class="chart-direct${k === 0 ? ' is-name-strong' : ''}">${escAttr(s.name)}</text>`);
+      out.push(`<text x="${tx}" y="${ys[k] + 13}" class="chart-direct${k === 0 ? ' is-strong' : ''}">${fmt(s.values[last])}</text>`);
+    });
+  }
+  if (!endLabels) out.push(`<text x="${xOf(last) + 10}" y="${yOf(lv) + 5}" class="chart-direct is-strong">${fmt(lv)}</text>`);
+  if (comp && !endLabels) {
     let cy = yOf(comp.values[last]) + 5;
     if (Math.abs(cy - (yOf(lv) + 5)) < 16) cy = yOf(lv) + 21; // keep clear of the main label
     out.push(`<text x="${xOf(last) + 10}" y="${cy}" class="chart-direct">${fmt(comp.values[last])}</text>`);
   }
   const low = first.values.reduce((m, v, i, a) => (v < a[m] ? i : m), 0);
-  out.push(`<text x="${xOf(low)}" y="${yOf(first.values[low]) + 18}" text-anchor="middle" class="chart-value is-quiet">${fmt(first.values[low])}</text>`);
+  if (!endLabels) out.push(`<text x="${xOf(low)}" y="${yOf(first.values[low]) + 18}" text-anchor="middle" class="chart-value is-quiet">${fmt(first.values[low])}</text>`);
 
   // Hit areas, one per month, for the tooltip
   x.forEach((m, i) => {

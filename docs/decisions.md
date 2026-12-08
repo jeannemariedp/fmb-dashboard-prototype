@@ -12,7 +12,32 @@ Decisions from the look & feel review rounds that the spec doesn't record, or re
 - **Heading icon:** white icon in a 40 px burgundy circle, copied from the brand's own heading style (designer's screenshot).
 - **Needs action icon:** the filled `bolt`, in burgundy. The earlier warning icon (`assignment_late`, orange) read as a warning rather than a prompt to act.
 - **# / % switch:** a quiet "Show % / Show #" text toggle, modelled on a password field's Show / Hide. A round outlined `#` button was tried first and rejected.
-- **Insight cards:** a top-right slot (image, avatar, or an icon in a pale circle) was preferred over leading with the image. The card itself isn't clickable; only the text button opens the drawer. The ⓘ icons were dropped: labels carry the tooltip, with a dotted underline.
+- **Insight cards:** a top-right slot (image, avatar, or an icon in a pale circle) was preferred over leading with the image. The card itself isn't clickable; only the text button opens the drawer. The ⓘ icons were dropped: labels carry the tooltip, with a dotted underline. *(Reversed for Recipe popularity on 8 Dec: see below.)*
+
+## Review v1, round 4 (8 Dec 2026): Recipe popularity and Most downloaded
+- **Insight cards read "what is this > answer > change".** Label with an ⓘ, then the recipe or expert name as the hero (Lora, `--card-answer-size`, `--brand`) with its image beside it, then the change only. The big count (410) is off the card; it's in the drawer.
+- **The ⓘ is back** on these cards, after the label, carrying the tooltip. The label no longer has the dotted underline. The other dashboards keep the earlier card until it's decided whether they move too.
+- **The # / % switch now swaps the change**, not a count: +18% ↔ +63 downloads, with "Show #" / "Show %" at the end of the change line. Cards open on %, so the first thing you read is the relative change.
+- **The image sits beside the answer** (right), at 48 px, rather than in a 36 px slot beside the label.
+- **Burgundy is the hero colour** for the card answer and the drawer's three summary numbers. `--brand` on white is about 16:1 (AA needs 4.5:1).
+- **Showing never repeats the drawer's subject**, for any drawer: the title names it. The recipe, term and expert tags were taken out of every drawer's `showing` in the data, not only Most downloaded.
+- **Desktop drawer header:** the recipe image (64 px) sits left of the title, inside the burgundy band.
+- **Leaderboard replaces the monthly table** on Most downloaded: top 10 by downloads in the page's region, each row clickable and loading that recipe into the same drawer. Each choice is a history entry, so Back returns to the previous recipe; ×, Esc and the scrim still close in one go.
+- **Drawer chart:** the selected region (teal) against all regions (solid grey), each labelled at its last point; no average line and no recipe in the legend. With the page on "All regions" it's one line, in teal.
+- **The drawer chart has no card around it.** A divider separates it from the leaderboard.
+- **Mobile header is one burgundy section:** ‹ back, image, the insight name and the recipe. The chips scroll away and the header shrinks to one line. The dashboard eyebrow, sub-line and recipe chip are gone.
+
+### Guessed in this round (check in review)
+- **Sample data for the 10 recipes** (names, numbers, monthly shapes) is made up. Totals add up: each London series sums to the recipe's downloads, and view → download is downloads ÷ views. "All regions" is roughly 3–4× London.
+- **The change is "on the period before"**: the tooltips now say so; the actual comparison period isn't specified.
+- **Rank notes** ("was #3") and view → download notes for recipes 2–10.
+- **"Rank in all regions"** and "Top 10 recipes in all regions" when the page shows All regions; other regions reuse the London numbers (sample data).
+- **The leaderboard row shows the recipe link as the keyboard stop**; the whole row is a click target. Choosing a recipe scrolls to the top and moves focus to the title.
+- **Export CSV exports the leaderboard**, not the chosen recipe's monthly numbers, and names the file after the recipe showing.
+- **On mobile, the Showing label stays** in front of the chips, and the shrunk header stacks the small label above the heading in one row, rather than running them together on one text line.
+- **The chart's low label is dropped** on this chart: the end labels carry it, and a low label on the flat London line would sit on the month names.
+- **Mobile leaderboard:** #, Recipe and Downloads fit, and Change is cut by the edge (`--lb-peek` is wider than `--table-peek` because the values sit right in their column).
+- **New size tokens** (no new colours): `--card-answer-size`, `--card-answer-media-size`, `--drawer-media-size`, `--modal-media-size`, `--modal-media-size-condensed`, `--thumb-size`, `--lb-rank-col`, `--lb-num-col`, `--lb-peek`.
 
 ## Navigation
 - **The sidebar copies the cookbook's current side nav** (from the designer's screenshot and logo SVG). The client keeps its existing menu exactly as it reads today, with **Dashboard ▾ added at the end**, not at the top.

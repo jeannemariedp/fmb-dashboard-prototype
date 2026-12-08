@@ -7,7 +7,7 @@ import { initPrototypePanel } from './prototype-panel.js';
 import { wireTooltips, makeToast, trapFocus, focusables, reducedMotion } from './ui.js';
 import { setUI, UI, esc, otherUnit, sidebar, pageHeader, heroCard, insightCard, needsAction } from './render/components.js';
 import { barsLine } from './charts/bars-line.js';
-import { drawerContent, lineChart, tableCsv } from './render/drawer.js';
+import { drawerContent, resolveDrawer, exportTable, lineChart, tableCsv } from './render/drawer.js';
 
 // What this review covers. Everything else shows the "Not in this review" toast.
 const REVIEW = { route: 'recipe-popularity', drawers: ['most-downloaded'] };
@@ -16,22 +16,26 @@ const COLLAPSED_NAV = window.matchMedia('(max-width: 1239.98px)');
 
 let data;
 let say;
-const state = { filters: {}, drawer: null, opener: null, pushed: false, untrap: null };
+// depth: how many history entries the open drawer has pushed (opening it,
+// then each recipe chosen from the leaderboard), so closing can undo them all.
+const state = { filters: {}, drawer: null, recipe: null, resolved: null, opener: null, depth: 0, closing: false, untrap: null };
 
 // ---------- Routing (hash, so GitHub Pages needs no server) ----------
 
 function parseRoute() {
-  const [route, insight] = window.location.hash.replace(/^#\/?/, '').split('/');
-  return { route, insight };
+  const [route, insight, recipe] = window.location.hash.replace(/^#\/?/, '').split('/');
+  return { route, insight, recipe };
 }
 
-function pageUrl(insight) {
+// #/recipe-popularity[/<insight>[/<recipe-slug>]]
+function pageUrl(insight, recipe) {
   const { pathname, search } = window.location;
-  return `${pathname}${search}#/${REVIEW.route}${insight ? `/${insight}` : ''}`;
+  return `${pathname}${search}#/${REVIEW.route}${insight ? `/${insight}` : ''}${insight && recipe ? `/${recipe}` : ''}`;
 }
+const hashFor = (insight, recipe) => `#/${REVIEW.route}/${insight}/${recipe}`;
 
 function onRoute() {
-  const { route, insight } = parseRoute();
+  const { route, insight, recipe } = parseRoute();
   if (route !== REVIEW.route) {
     // The default route and the other dashboards land on Recipe popularity in this review
     if (route) say(UI.notInReview);
@@ -40,7 +44,8 @@ function onRoute() {
     return;
   }
   if (insight && REVIEW.drawers.includes(insight)) {
-    if (state.drawer !== insight) openDrawer(insight);
+    if (state.drawer !== insight) openDrawer(insight, recipe);
+    else if ((recipe ?? null) !== state.recipe) showRecipe(recipe ?? null); // Back to the previous recipe
   } else {
     if (insight) { say(UI.notInReview); window.history.replaceState(null, '', pageUrl()); }
     if (state.drawer) closeDrawer({ fromHistory: true });
@@ -77,7 +82,7 @@ function renderCharts() {
   if (hero?.clientWidth) hero.innerHTML = barsLine(data.dashboards[REVIEW.route].hero.chart, { width: hero.clientWidth, lastYear: UI.lastYear });
   const drawerSlot = document.querySelector('[data-chart="drawer"]');
   if (drawerSlot?.clientWidth && state.drawer) {
-    drawerSlot.innerHTML = lineChart(data.drawers[state.drawer].chart, { width: drawerSlot.clientWidth, height: MOBILE.matches ? 220 : 240 });
+    drawerSlot.innerHTML = lineChart(state.resolved.chart, { width: drawerSlot.clientWidth, height: MOBILE.matches ? 220 : 240 });
   }
   updateTableScrollbar();
 }
@@ -113,38 +118,71 @@ function openerFor(id) {
   return document.querySelector(`.insight-cta[data-drawer="${id}"]`);
 }
 
-function openDrawer(id) {
+function renderDrawer() {
   const dash = data.dashboards[REVIEW.route];
-  const card = dash.insights.find((c) => c.drawer === id);
-  const drawer = data.drawers[id];
+  const card = dash.insights.find((c) => c.drawer === state.drawer);
+  const drawer = data.drawers[state.drawer];
+  const panel = document.querySelector('[data-drawer-layer] .drawer');
+  state.resolved = resolveDrawer(drawer, { region: state.filters.region, recipe: state.recipe });
+  panel.innerHTML = drawerContent(state.resolved, {
+    insightLabel: card.label,
+    // The page filters in force only: the title already names the subject (spec §6.1)
+    showing: [state.filters.region, state.filters.date].filter(Boolean),
+    footnote: drawer.footnote ?? UI.defaultFootnote.replace('{dataComplete}', data.meta.dataComplete),
+    hrefFor: (slug) => hashFor(state.drawer, slug),
+  });
+  renderCharts();
+
+  // The table's scroll bar (mobile) follows the swipe
+  panel.querySelector('.table-scroll')?.addEventListener('scroll', updateTableScrollbar, { passive: true });
+
+  // Mobile: once content scrolls, the chips scroll away and the header
+  // shrinks to one fixed line (spec §6.3)
+  const scroller = panel.querySelector('.drawer-scroll');
+  scroller.addEventListener('scroll', () => {
+    panel.classList.toggle('is-scrolled', scroller.scrollTop > 0);
+    if (scroller.scrollTop > 24) panel.classList.add('is-condensed');
+    else if (scroller.scrollTop <= 0) panel.classList.remove('is-condensed');
+  }, { passive: true });
+}
+
+function openDrawer(id, recipe = null) {
   const layer = document.querySelector('[data-drawer-layer]');
   const panel = layer.querySelector('.drawer');
   state.drawer = id;
+  state.recipe = recipe;
   state.opener = openerFor(id);
-
-  panel.innerHTML = drawerContent(drawer, {
-    dashboardTitle: dash.title,
-    insightLabel: card.label,
-    // The page filters in force, then the card's subject (spec §6.1)
-    showing: [state.filters.region, state.filters.date, card.subject].filter(Boolean),
-    footnote: drawer.footnote ?? UI.defaultFootnote.replace('{dataComplete}', data.meta.dataComplete),
-  });
+  panel.classList.remove('is-scrolled', 'is-condensed');
 
   state.opener?.closest('.insight').classList.add('is-opener');
   document.querySelector('[data-app]').inert = true;
   document.documentElement.classList.add('is-locked');
   layer.hidden = false;
-  renderCharts();
+  renderDrawer();
   requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add('is-open')));
   state.untrap = trapFocus(panel);
   focusables(panel)[0]?.focus({ preventScroll: true });
+}
 
-  // The table's scroll bar (mobile) follows the swipe
-  panel.querySelector('.table-scroll')?.addEventListener('scroll', updateTableScrollbar, { passive: true });
+// Loads another recipe from the leaderboard into the same drawer: title,
+// image, summary numbers, chart and highlighted row all update.
+function showRecipe(slug) {
+  state.recipe = slug;
+  const panel = document.querySelector('[data-drawer-layer] .drawer');
+  panel.classList.remove('is-scrolled', 'is-condensed');
+  renderDrawer();
+  // Back to the top, so the new title and numbers are in view, and focus
+  // the title so screen readers hear which recipe is showing.
+  panel.querySelector('.drawer-scroll').scrollTop = 0;
+  const title = MOBILE.matches ? panel.querySelector('.modal-head-title') : panel.querySelector('.drawer-title');
+  title?.focus({ preventScroll: true });
+}
 
-  // The mobile top bar gets its bottom border once content scrolls under it
-  const scroller = panel.querySelector('.drawer-scroll');
-  scroller.addEventListener('scroll', () => panel.classList.toggle('is-scrolled', scroller.scrollTop > 0), { passive: true });
+function chooseRecipe(slug) {
+  if (!state.resolved?.recipes || slug === state.resolved.recipe.slug) return;
+  state.depth += 1;
+  window.history.pushState({ drawerDepth: state.depth }, '', pageUrl(state.drawer, slug));
+  showRecipe(slug);
 }
 
 // A drawn scroll bar, always visible: iOS hides its own until you scroll
@@ -163,15 +201,18 @@ function updateTableScrollbar() {
 function closeDrawer({ fromHistory = false } = {}) {
   if (!state.drawer) return;
   if (!fromHistory) {
-    // Undo our own history entry so Back doesn't reopen the drawer;
-    // a drawer opened from a shared link has none, so replace instead.
-    if (state.pushed) { state.pushed = false; window.history.back(); return; }
+    // Undo our own history entries (opening, and each recipe chosen) so Back
+    // doesn't reopen the drawer. A drawer opened from a shared link has no
+    // entry of its own, so its URL is replaced once we're back on it.
+    if (state.depth > 0) { state.closing = true; window.history.go(-state.depth); return; }
     window.history.replaceState(null, '', pageUrl());
   }
-  state.pushed = false;
+  state.depth = 0;
   const layer = document.querySelector('[data-drawer-layer]');
   const opener = state.opener;
   state.drawer = null;
+  state.recipe = null;
+  state.resolved = null;
   state.untrap?.();
   layer.classList.remove('is-open');
   document.querySelector('[data-app]').inert = false;
@@ -182,11 +223,11 @@ function closeDrawer({ fromHistory = false } = {}) {
 }
 
 function exportCsv() {
-  const t = data.drawers[state.drawer].table;
+  const t = exportTable(state.resolved);
   const url = URL.createObjectURL(new Blob([tableCsv(t)], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = `${REVIEW.route}-${state.drawer}.csv`;
+  a.download = `${REVIEW.route}-${state.drawer}${state.resolved.recipes ? `-${state.resolved.recipe.slug}` : ''}.csv`;
   document.body.append(a);
   a.click();
   a.remove();
@@ -201,6 +242,10 @@ function wireEvents() {
 
     if (t.closest('[data-drawer-close]') || t.closest('.drawer-scrim')) { closeDrawer(); return; }
     if (t.closest('[data-export-csv]')) { exportCsv(); return; }
+
+    // Leaderboard: the whole row is clickable; its recipe link is the keyboard stop
+    const row = t.closest('[data-recipe-row]');
+    if (row) { e.preventDefault(); chooseRecipe(row.dataset.recipeRow); return; }
 
     const unit = t.closest('[data-unit-toggle]');
     if (unit) {
@@ -218,8 +263,8 @@ function wireEvents() {
     if (cta) {
       const id = cta.dataset.drawer;
       if (!REVIEW.drawers.includes(id)) { say(UI.notInReview); return; }
-      state.pushed = true;
-      window.history.pushState(null, '', pageUrl(id));
+      state.depth = 1;
+      window.history.pushState({ drawerDepth: 1 }, '', pageUrl(id));
       openDrawer(id);
       return;
     }
@@ -257,7 +302,16 @@ function wireEvents() {
     if (document.getElementById('sidebar')?.classList.contains('is-open')) setNav(false);
   });
 
-  window.addEventListener('popstate', () => { state.pushed = false; onRoute(); });
+  window.addEventListener('popstate', (e) => {
+    state.depth = e.state?.drawerDepth ?? 0;
+    if (state.closing) {
+      state.closing = false;
+      if (parseRoute().insight) window.history.replaceState(null, '', pageUrl());
+      closeDrawer({ fromHistory: true });
+      return;
+    }
+    onRoute();
+  });
   window.addEventListener('hashchange', onRoute);
   COLLAPSED_NAV.addEventListener('change', () => { if (!COLLAPSED_NAV.matches) setNav(false); });
 

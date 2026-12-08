@@ -8,6 +8,7 @@ import {
   UI, setUI, esc, otherUnit, sidebar, pageHeader, labelTip, unitButton,
   insightCard, actionRow, needsAction, heroCard, drawerHeader,
 } from './render/components.js';
+import { resolveDrawer } from './render/drawer.js';
 
 // ---------- Section content ----------
 
@@ -65,7 +66,8 @@ function type() {
       <div><span class="spec-tag">h3 · Lato 600 · 1.5rem</span><h3>Downloads over time</h3></div>
       <div><span class="spec-tag">h4 · Lato 600 · 1.25rem · card, chart and section titles</span><h4>Needs action</h4></div>
       <div><span class="spec-tag">Big number · Lora 700 · 2.75rem</span><span class="insight-number">410 · 18% · 13 of 50</span></div>
-      <div><span class="spec-tag">Subject · Lora 600 · 1.125rem</span><span class="insight-subject">Harissa chicken traybake</span></div>
+      <div><span class="spec-tag">Insight card answer · Lora 600 · 1.5rem · --brand</span><span class="insight-answer-name">Harissa chicken traybake</span></div>
+      <div><span class="spec-tag">Subject (other dashboards) · Lora 600 · 1.125rem</span><span class="insight-subject">Mains</span></div>
       <div><span class="spec-tag">Body · Lato 400 · 1rem</span><p>How often this recipe was downloaded, month by month.</p></div>
       <div><span class="spec-tag">Label and meta · Lato 400 · 0.875rem · --muted-foreground-text</span><p class="insight-meta">downloads <span class="delta is-up">+18%</span> · <span class="delta is-down">−3 pts</span></p></div>
     </div>`;
@@ -109,7 +111,7 @@ function actions(data) {
 function drawers(data) {
   return `
     <p class="frame-caption">Most downloaded</p>
-    <div class="frame frame-drawer">${drawerHeader(data.drawers['most-downloaded'])}</div>
+    <div class="frame frame-drawer">${drawerHeader(resolveDrawer(data.drawers['most-downloaded'], { region: data.dashboards['recipe-popularity'].filters.region }))}</div>
     <p class="frame-caption">Most added to menus · with the “Tracking to build” banner</p>
     <div class="frame frame-drawer">${drawerHeader(data.drawers['most-added-to-menus'])}</div>`;
 }
@@ -123,7 +125,7 @@ function states(data) {
       <div class="state">
         <span class="state-caption">Show # / Show % toggle, hover or focus</span>
         <div class="state-demo">
-          <span class="insight-number">${esc(card.value[u])}</span>
+          <span class="insight-change"><span class="delta is-up">${esc(card.change[u])}</span></span>
           ${unitButton(u, ' is-hover')}
         </div>
       </div>

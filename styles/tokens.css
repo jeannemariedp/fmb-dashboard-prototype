@@ -120,6 +120,19 @@
   --label-size: var(--text-sm);
   --card-media-size: 36px;
   --card-media-icon: 1.25rem;
+  /* Insight card answer (spec §5.3): the recipe or expert name is the hero */
+  --card-answer-size: var(--h3-size);
+  --card-answer-media-size: 48px;
+  /* Recipe images in the drawer: desktop header, mobile header (and its one-line
+     scrolled state), and leaderboard thumbnails */
+  --drawer-media-size: 64px;
+  --modal-media-size: 48px;
+  --modal-media-size-condensed: 32px;
+  --thumb-size: 32px;
+  /* Mobile leaderboard columns: rank, then each number column */
+  --lb-rank-col: 2.75rem;
+  --lb-num-col: 5.5rem;
+  --lb-peek: 4.75rem;  /* how much of the change column shows at the screen edge (its values sit right, so more than --table-peek) */
   --nav-item-padding-y: var(--space-2);
   --row-padding-y: var(--space-3);
 

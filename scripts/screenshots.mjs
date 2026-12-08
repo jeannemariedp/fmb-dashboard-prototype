@@ -68,7 +68,7 @@ async function open(browser, device, path) {
 }
 
 async function drawerOpen(page) {
-  await page.waitForSelector('[data-drawer-layer].is-open .drawer-title');
+  await page.waitForSelector('[data-drawer-layer].is-open .drawer-scroll');
   await page.waitForTimeout(100);
 }
 
@@ -87,17 +87,17 @@ async function reviewShots(browser) {
   await shot(page, 'desktop-page.png');
   await shot(page, 'desktop-page-full.png', { fullPage: true });
 
-  // 4 One card hovered (its label, so the tooltip shows) with the unit switched to %
+  // 4 One card with its ⓘ tooltip open and the change switched from % to #
   const card = page.locator('.insight').first();
   await card.locator('[data-unit-toggle]').click();
-  await card.locator('.label-tip').hover();
+  await card.locator('.info-tip').hover();
   await page.waitForSelector('#floating-tip:not([hidden])');
   const box = await card.boundingBox();
   const tip = await page.locator('#floating-tip').boundingBox();
   const pad = 24;
   const x = Math.min(box.x, tip.x) - pad;
   const y = Math.min(box.y, tip.y) - pad;
-  await shot(page, 'desktop-card-hover-unit-percent.png', {
+  await shot(page, 'desktop-card-tooltip-unit-number.png', {
     clip: { x, y, width: Math.max(box.x + box.width, tip.x + tip.width) + pad - x, height: box.y + box.height + pad - y },
   });
   await page.context().close();
@@ -108,6 +108,13 @@ async function reviewShots(browser) {
   await drawerOpen(page);
   await page.mouse.move(0, 0);
   await shot(page, 'desktop-drawer-most-downloaded.png');
+
+  // 3b #2 chosen from the leaderboard: the same drawer, loaded with that recipe
+  await page.locator('[data-recipe-row]').nth(1).click();
+  await page.waitForFunction(() => /\/most-downloaded\/[^/]+$/.test(window.location.hash));
+  await page.evaluate(() => document.activeElement.blur());
+  await page.mouse.move(0, 0);
+  await shot(page, 'desktop-drawer-most-downloaded-rank-2.png');
   await page.context().close();
 
   // 5 Leadership view: Needs action is hidden
@@ -125,7 +132,7 @@ async function reviewShots(browser) {
   await shot(page, 'mobile-menu.png');
   await page.context().close();
 
-  // 9–10 Mobile modal, then scrolled to the table with the top bar still showing
+  // 9–10 Mobile modal, then scrolled to the leaderboard with the header shrunk to one line
   page = await open(browser, MOBILE, PAGE);
   await page.locator('.insight-cta[data-drawer="most-downloaded"]').tap();
   await drawerOpen(page);
@@ -136,7 +143,8 @@ async function reviewShots(browser) {
     const table = document.querySelector('.drawer .table-wrap');
     scroller.scrollTop = table.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 8;
   });
-  await page.waitForSelector('.drawer.is-scrolled');
+  await page.waitForSelector('.drawer.is-condensed');
+  await page.waitForTimeout(100);
   await shot(page, 'mobile-modal-scrolled.png');
   await page.context().close();
 }

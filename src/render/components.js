@@ -90,7 +90,7 @@ export function unitButton(unit, extra = '') {
 // card has one, otherwise its icon in a pale circle.
 const FALLBACK_CARD_ICON = 'query_stats';
 
-function cardMedia(card) {
+export function cardMedia(card) {
   if (card.image === 'recipe') return '<span class="media media-recipe" aria-hidden="true"></span>';
   if (card.image === 'avatar') return '<span class="media media-avatar" aria-hidden="true"></span>';
   return `<span class="media media-icon" aria-hidden="true">${icon(card.icon) || icon(FALLBACK_CARD_ICON)}</span>`;
@@ -103,7 +103,35 @@ function ctaLabel(text) {
   return `${head}<span class="nowrap">${esc(text.slice(i + 1))}${icon('chevron_right')}</span>`;
 }
 
+// Label with its ⓘ: the ⓘ carries the tooltip (spec §5.3)
+export function infoTip(label, tip) {
+  return `<button class="info-tip" type="button" data-tip="${esc(tip)}" aria-label="${esc(UI.about.replace('{label}', label))}">${icon('info')}</button>`;
+}
+
+// Reads "what is this > answer > change" (spec §5.3): the label and its ⓘ,
+// the answer as the hero with its image beside it, then the change only,
+// with the # / % toggle at the end of that line.
+function answerCard(card) {
+  const u = card.defaultUnit;
+  return `
+    <article class="insight insight-answer" data-unit="${u}" aria-label="${esc(card.label)}">
+      <p class="insight-label-row"><span class="insight-label">${esc(card.label)}</span>${infoTip(card.label, card.tooltip)}</p>
+      <div class="insight-hero">
+        <p class="insight-answer-name">${esc(card.subject)}</p>
+        ${cardMedia(card)}
+      </div>
+      <p class="insight-change">
+        <span class="delta ${tone(card.change[u])}" data-number="${esc(card.change.number)}" data-percent="${esc(card.change.percent)}">${esc(card.change[u])}</span>
+        ${unitButton(u)}
+      </p>
+      ${card.tag ? `<div><span class="badge badge-pink">${esc(card.tag)}</span></div>` : ''}
+      <div class="insight-spacer"></div>
+      <button class="btn btn-link insight-cta" type="button" data-drawer="${esc(card.drawer)}">${ctaLabel(card.cta)}</button>
+    </article>`;
+}
+
 export function insightCard(card) {
+  if (card.change) return answerCard(card);
   const u = card.defaultUnit;
   return `
     <article class="insight" data-unit="${u}" aria-label="${esc(card.label)}">
@@ -186,7 +214,8 @@ export function drawerHeader(drawer) {
     </div>`).join('');
   return `
     <aside class="drawer" role="dialog" aria-label="${esc(drawer.title)}">
-      <header class="drawer-head">
+      <header class="drawer-head${drawer.image ? ' has-media' : ''}">
+        ${drawer.image ? '<span class="media media-recipe drawer-media" aria-hidden="true"></span>' : ''}
         <div class="drawer-titles">
           <h2 class="drawer-title">${esc(drawer.title)}</h2>
           <p class="drawer-subline">${esc(drawer.subline)}</p>
