@@ -1,7 +1,7 @@
 # Handover · FMB culinary dashboard
 
 ## What this is
-A clickable prototype of the culinary reporting dashboard for the FMB cookbook, with three dashboards: Recipe loading, Search findings and Recipe popularity. Each insight card opens a drawer (a full-screen modal on mobile) with the wider data behind it. Recipe popularity and its Most downloaded drawer are built in full and are the reference; the rest is specified for the build in [spec §14](docs/spec.md#14-building-the-other-dashboards). It runs on sample data and connects to nothing.
+A clickable prototype of the culinary reporting dashboard for the FMB cookbook, with three dashboards: Recipe loading, Search findings and Recipe popularity. Each insight card opens a drawer (a full-screen modal on mobile) with the wider data behind it. Recipe popularity and its Most downloaded drawer are built in full and are the reference; the rest is specified for the build in [spec §14](docs/spec.md#14-building-the-other-dashboards). It runs on placeholder data and connects to nothing.
 
 ## Where to find what
 
@@ -18,8 +18,8 @@ A clickable prototype of the culinary reporting dashboard for the FMB cookbook, 
 Build from the components, take content from the wireframes, and take behaviour from the spec. The wireframes are low-fi: take what they say, never their sizes or colours. **When they disagree, the prototype wins**, then `components.html`, then the spec, then the wireframes.
 
 ## What's not real yet
-- **Sample data.** Every name, number, photo and region is made up. Changing a filter changes the labels, not the numbers.
-- **Tracking that doesn't exist yet:** recipes added to site menus, and the link from a search to the recipe viewed. Those numbers are sample data until the tracking is built; the card tooltips say so. See [metrics](docs/metrics.md) for the rest.
+- **Placeholder data.** Every name, number, photo and region in `data/dashboard.json` is made up, to show the shape and scale of each screen. The development team plugs in real data from the cookbook; the JSON shows what each card, chart, drawer and table needs. [Metrics](docs/metrics.md) lists every number, its likely source, and what to confirm.
+- **Tracking that doesn't exist yet:** recipes added to site menus, and the link from a search to the recipe viewed. Those numbers stay placeholders until the tracking is built; the card tooltips say so.
 
 ## Open decisions (built with the default)
 
